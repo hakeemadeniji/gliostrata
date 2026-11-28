@@ -230,7 +230,7 @@ def figure_dose() -> None:
 def figure_survival() -> None:
     params = load_parameters()
     grid = rs.time_grid(params)
-    # A baseline of the shape the rehearsal produced: RMST24 near 13.8 months.
+    # An exponential baseline with RMST24 of about 13.3 months, close to the rehearsal (14.2).
     baseline = np.exp(-0.055 * grid)
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
 
@@ -320,7 +320,7 @@ def figure_gains() -> None:
         mean = float(gains.mean())
         ax.plot([mean], [index], marker="|", markersize=26, markeredgewidth=2.4,
                 color=TEXT_PRIMARY, zorder=6)
-        ax.annotate(f"mean {mean:.2f} mo", xy=(mean, index), xytext=(0, 17),
+        ax.annotate(f"mean {mean:.2f} mo", xy=(mean, index), xytext=(0, 22),
                     textcoords="offset points", ha="center", fontsize=8,
                     color=TEXT_PRIMARY)
         labels.append(f"{label}\nn={gains.size}")

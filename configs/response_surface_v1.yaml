@@ -47,7 +47,12 @@ survival_model:
   covariates: [age, sex, arm]
   estimator: "gliostrata.prediction.cox.CoxPHModel (Breslow)"
   fitted_on: "TCGA, all complete-case patients with an outcome"
-  baseline_arm: "RT+TMZ"       # item 11(a): the Stupp baseline
+  # Item 11(a): the Stupp baseline is radiotherapy plus temozolomide. The fitted model's
+  # arm levels are harmonised labels (ChemoRadiation, MonoTherapy, NoAdjuvant), so the
+  # baseline is named by its EXACT level. ChemoRadiation is the only level combining
+  # chemotherapy with radiotherapy; the harmonised field does not record the agent.
+  baseline_arm: "RT+TMZ"
+  baseline_arm_level: "ChemoRadiation"
   external_validation:
     c_index: 0.5385
     c_index_ci: [0.4994, 0.5807]
@@ -67,22 +72,20 @@ delivery:
     HB1_F3_line: [CXCL12, VEGFA, PLAU, CCL2]
     MSC: [TGFB1]
   tropism_reference:
-    # The standardisation of the tropism score uses a frozen TCGA mean and SD, never a
-    # CGGA cohort statistic, so that the sealed cohort cannot leak into the transform.
-    # Scale is log2(FPKM + 1), matching CGGA's RSEM FPKM release rather than CPM. A CPM
-    # reference offsets every patient's score by -1.36 SD (NSC panel) and -1.47 SD (TGFB1),
-    # which alone would cut the engrafted-dose factor by about a third. Item 11(h) names no
-    # normalisation, so matching the scoring cohort stays inside the registered design.
-    source: "TCGA-GBM log2(FPKM + 1), 284 samples, GDC fpkm_unstranded, frozen; plus the
-      modifier mean and SD (tme_immune, state_mes) over 155 TCGA patients"
+    # The tropism score and the patient modifiers are standardised against a frozen TCGA
+    # mean and SD, never a statistic of the cohort being scored.
+    # Scale, fixed 2026-11-28: log2(CPM + 1) from counts over the 33,212-symbol universe of
+    # configs/t2_comparator/gene_universe.txt, on BOTH sides. That universe is known to exist
+    # in both TCGA and CGGA (ledger entry 17) and is how T2's comparator already reads CGGA.
+    # An FPKM build (2026-11-27) is superseded: for CGGA's FPKM archives neither the gene
+    # list nor the presence of the five tropism genes was ever established.
+    source: "TCGA-GBM log2(CPM + 1) from counts, 284 samples, frozen; tropism genes and
+      raw modifier enrichment scores"
     file: "configs/response_surface_v1_tropism_reference.json"
     present: true
-    sha256: "b5839ad3fe29df229bc905ad65d0b9061fbce1ed612a97729a68d10326b5380a"
+    sha256: "3a1380b2bfe9e98e92a3ccfb3da6c0ebf20ac71e5455f28106a03f4e90c98e43"
     built_by: "scripts/t4t5_tropism_reference.py build"
-    scale_caveat: >-
-      TCGA's FPKM here is GDC's STAR-derived fpkm_unstranded; CGGA's is RSEM FPKM. Both are
-      length-normalised, so the first-order gene-length offset is gone, but a second-order
-      pipeline difference remains. It is reported, not corrected.
+    cohort_read_as: "counts -> log2(CPM + 1) over the same universe (item 11(p))"
 
   # f_k: fraction of injected cells surviving to act.
   cell_fraction_acting:
@@ -214,10 +217,10 @@ response:
       source: "none; sign assumed"
       range: "0 to 0.3"
       applies_to: [CRAd, prodrug_enzyme, CAR]
-    # Standardisation: the slopes are per SD, so u is z-scored against the FROZEN TCGA
-    # reference above (modifier_reference block), never against the cohort being scored.
-    # Only the tropism half of that reference existed until 2026-11-28; a modifier SD taken
-    # from the scoring cohort would have been the leakage the reference exists to prevent.
+    # What u is (item 11(p)): the RAW single-sample ssGSEA enrichment score of the immune
+    # and MES-like signatures, z-scored against the frozen TCGA reference above. Not the
+    # profiling layer's "fractions": those standardise across whatever cohort they are
+    # given, so a patient's value would depend on the other patients scored.
     standardised_against: "configs/response_surface_v1_tropism_reference.json"
     # No MGMT modifier: 5-FU and SN-38 act through antimetabolite and topoisomerase
     # mechanisms, not through MGMT (a mechanistic argument, not a measured effect).
@@ -311,11 +314,9 @@ open_questions:
     a confirmed untreated control, so none is yet known to be in the item 11(i.7) primary set.
     They are recorded in docs/t4t5_emax_search/screening/ and must not be entered here.
   tropism_scale: >-
-    RESOLVED 2026-11-27, before any T4 or T5 number existed. The reference was first built on
-    TCGA log2(CPM + 1), which left a measured offset of -1.36 SD for the NSC panel and -1.47 SD
-    for TGFB1 against CGGA's RSEM FPKM release -- about a third of the engrafted-dose factor,
-    for every patient. Rebuilt on TCGA log2(FPKM + 1) from GDC's fpkm_unstranded column, so the
-    reference and the scoring cohort share a normalisation. Item 11(h) requires a frozen TCGA
-    mean and SD and names no normalisation, so this is an implementation choice inside the
-    registered design, not an amendment to it. The remaining second-order difference between
-    GDC's STAR-derived FPKM and CGGA's RSEM FPKM is disclosed, not corrected.
+    RESOLVED 2026-11-28. Both sides are read from counts as log2(CPM + 1) over the T2 gene
+    universe, so the reference and the cohort share one normalisation and one gene list. The
+    history: a first CPM reference was replaced by an FPKM one on 2026-11-27, on the reasoning
+    that CGGA's release is FPKM and a CPM reference would be offset against it (-1.36 SD,
+    measured). That offset was real but came from mixing the two scales; CGGA also publishes
+    counts, which removes it without relying on archives whose gene list was never checked.

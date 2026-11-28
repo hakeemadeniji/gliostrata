@@ -256,18 +256,20 @@ def control_tcga(params: ParameterSet, budget: int = 60, max_patients: int = 50)
         return {"control": "tcga_rehearsal", "passed": False,
                 "skipped": "no complete-case held-out TCGA patients"}
 
-    # Stupp baseline: the same encoding the fit used, with the arm set to RT+TMZ.
+    # Stupp baseline (item 11(a)): the arm is set to the fitted model's EXACT level, named in
+    # the parameter file. An earlier version searched the level names for "tmz", "temo" or
+    # "rt"; the levels are harmonised labels, nothing matched, and each patient silently kept
+    # their own arm. Now an absent level stops the control.
+    arm_levels = [str(lvl) for lvl in fitted.categorical_levels.get("treatment_arm", [])]
+    target = params.stupp_arm_level
+    if target not in arm_levels:
+        raise ValueError(f"Stupp arm level {target!r} is not among the fitted levels "
+                         f"{arm_levels}; item 11(a) cannot be applied")
     stupp = frame.copy()
-    arm_levels = fitted.categorical_levels.get("treatment_arm", [])
-    target = next((lvl for lvl in arm_levels if "tmz" in str(lvl).lower()
-                   or "temo" in str(lvl).lower()), None)
-    if target is None:
-        target = next((lvl for lvl in arm_levels if "rt" in str(lvl).lower()), None)
-    if target is not None:
-        stupp["treatment_arm"] = target
-    design, _, _, report = module.build_design_matrix(stupp, module.VARIANT_2, impute="drop")
-    design = pd.DataFrame(design, columns=report.feature_names).reindex(
-        columns=fitted.design_columns, fill_value=0.0).to_numpy()
+    stupp["treatment_arm"] = target
+    design, unseen = module.design_external(stupp, fitted)
+    if unseen.any():
+        raise ValueError("a held-out TCGA patient carries a level the TCGA fit never saw")
     log_hazard = fitted.model.predict_log_hazard(design)
 
     grid = rs.time_grid(params)
@@ -303,7 +305,8 @@ def control_tcga(params: ParameterSet, budget: int = 60, max_patients: int = 50)
             "reference_scale": reference.source,
             "survival_model": {"features": list(module.VARIANT_2),
                                "n_fit": fitted.n_fit,
-                               "internal_cindex": fitted.internal_cindex},
+                               "internal_cindex": fitted.internal_cindex,
+                               "stupp_arm_level": target},
             "n_patients": int(len(rows)),
             "mean_baseline_rmst_months": float(np.mean([r["baseline_rmst"] for r in rows])),
             "t4_distinct_configs_top5": len(

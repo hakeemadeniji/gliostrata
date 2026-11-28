@@ -582,13 +582,19 @@ arm — the "transferable" variant of Part 2, chosen over a variant additionally
 MGMT status. **This was a deliberate choice against discrimination.** The molecular variant
 scores a higher external C-index (0.5915 vs 0.5385), but requires an IDH and an MGMT call for
 every patient, which the external partition's registered eligibility rule never demanded; on
-CGGA the equivalent complete-case cohort falls from 283 to 241. Using it would have scored the
-end-to-end test on fewer than the 218 patients its scoring set registers. A 0.05 gain in
-C-index, on a model that fails the threshold either way, did not justify shrinking a sealed
-population (section 2.2 item 11(g)).
+CGGA the equivalent complete-case cohort falls from 283 to 241. The transferable variant needs
+only age and sex per patient, because the arm is overwritten by the baseline described next, so
+it can only lose fewer of the 218 patients the end-to-end test's scoring set registers. It may
+still lose some: a patient lacking age or sex is excluded and counted, never imputed, and
+whether any of the 218 does is not known before the registered read (item 11(g), (p.4)). A 0.05
+gain in C-index, on a model that fails the threshold either way, did not justify the larger
+loss from a sealed population.
 
 A patient's **Stupp baseline** is this model's prediction with the arm set to radiotherapy plus
-temozolomide and no stem-cell configuration (item 11(a)). Predicted survival is evaluated on a
+temozolomide and no stem-cell configuration (item 11(a)). In the fitted model that is the
+harmonised arm level `ChemoRadiation`, the only one of its three levels that combines
+chemotherapy with radiotherapy; the harmonised field does not record the agent, so temozolomide
+is the standard-of-care reading of that level. Predicted survival is evaluated on a
 fixed 0.1-month grid from 0 to τ = 24 months, and restricted mean survival time (RMST) is the
 trapezoidal area under that curve. A configuration's **gain** is its RMST minus the baseline's.
 
@@ -608,15 +614,19 @@ carriers, TGFB1 for mesenchymal stem cells.
 
 **Standardisation uses a frozen TCGA reference, never a statistic of the cohort being scored.**
 A per-cohort z-score would let the sealed external cohort leak into its own transform. The
-reference is TCGA-GBM, 284 samples, log2(FPKM+1) from GDC's `fpkm_unstranded`, checksummed in
-section 8 at the freeze.
+reference is TCGA-GBM, 284 samples, as log2(CPM+1) from counts, with the library size summed
+over a 33,212-symbol gene universe present in both cohorts. The external cohort is read from
+its own counts in the same way (item 11(p.1)), and the reference is checksummed in section 8 at
+the freeze.
 
-The scale matters more than it looks. The reference was first built on log2(CPM+1); measured on
-the same 284 samples, that leaves a systematic offset of −1.36 SD for the NSC panel and −1.47 SD
-for TGFB1 against an FPKM-normalised cohort, which alone would reduce every patient's engrafted
-dose by about a third. Rebuilding on FPKM removes the gene-length component. **A second-order
-difference remains and is not corrected**: TCGA's FPKM here is GDC's STAR-derived, CGGA's is
-RSEM.
+The scale matters more than it looks. A CPM reference set against an FPKM-normalised cohort
+leaves a systematic offset, measured on the same 284 samples at −1.36 SD for the NSC panel and
+−1.47 SD for TGFB1, which alone would reduce every patient's engrafted dose by about a third. An
+interim build put the reference on FPKM to match the external cohort's FPKM release. Reading
+both sides from counts removes the mismatch at its source, and it relies on a gene list already
+verified in both cohorts, which the FPKM release's was not. **A residual difference remains and
+is not corrected**: the two cohorts' counts come from different processing pipelines, and the
+external cohort's two RNA-seq batches were themselves processed independently.
 
 The engrafted, acting count is *n*<sub>eff</sub> = *N* · *f*<sub>k</sub> ·
 logistic(*a*<sub>k</sub> + *g*<sub>k</sub>*z*), with spatial coverage 1 − exp(−*n*/*n*₀) over
@@ -634,8 +644,13 @@ The log-hazard reduction for payload *p* is
 > *E* = *E*<sub>max,p</sub> · *m*<sub>p</sub>(*i*) · σ(*s*) · cov(*n*) ·
 > *n*<sub>eff</sub><sup>h</sup> / (*n*<sub>eff</sub><sup>h</sup> + ED50<sup>h</sup>)
 
-with a patient modifier *m* = exp(**w**′**u**) over a standardised immune-microenvironment score
-and mesenchymal-like state fraction. The prodrug payloads receive no MGMT modifier: 5-FU and
+with a patient modifier *m* = exp(**w**′**u**) over two standardised scores: the raw
+single-sample enrichment score (ssGSEA) of an immune-microenvironment signature and of a
+mesenchymal-like state signature, each computed from the patient's own expression and z-scored
+against the same frozen TCGA reference. Raw scores are used, not the profiling layer's state and
+microenvironment "fractions", because a fraction is standardised across the cohort it is
+computed on, so a patient's value would depend on which other patients were scored (item
+11(p.2)). The prodrug payloads receive no MGMT modifier: 5-FU and
 SN-38 act through antimetabolite and topoisomerase mechanisms, not through MGMT — a mechanistic
 argument, not a measured effect.
 
@@ -741,6 +756,10 @@ no-modifier control, which must collapse the optimiser's answer to a single conf
 null-payload control, which must give a benefit term of exactly zero and a gain equal to the
 toxicity term's alone; a synthetic end-to-end run of the evaluation script itself; and a
 rehearsal of the whole pipeline on a held-out development split. All four passed. The
+synthetic run goes through the cohort loader on files in the external cohort's formats,
+including a repeated patient identifier and patients missing age, sex or outcome; an earlier
+version that built its patients in memory was found not to exercise the loader and was
+replaced before the read. The
 null-payload control gave a benefit of exactly 0 across 120 configurations and 20 patients and
 matched the toxicity-only gain to within 10⁻¹² in all 2,400 pairs — and **could not have passed
 as the control was first written**, which required a gain of exactly zero, unreachable while the

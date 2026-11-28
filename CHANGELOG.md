@@ -7,6 +7,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed — the T4/T5 loader could not have run as registered (2026-11-28)
+- Three suspicions about the loader, written down for the secondary review, were checked
+  before handing them over. **All three were real**, and checking them found more. Nothing
+  here touched CGGA: the defects were found by reading the code against the recorded schema
+  (ledger entry 23) and by tests on synthetic data.
+- **Baselines would have gone to the wrong patients, silently.** Rows with a missing outcome
+  were dropped from one table and not the other. An id present in two batches was not
+  reduced to one row. The design matrix was re-indexed with zeros, not built by the T2
+  helper that refuses unseen categories. Now `gliostrata.evaluation.t4t5_cohort` keeps one
+  row per patient, takes complete cases on age and sex (counted, never imputed), builds the
+  design with `design_external`, and asserts the rows are in step.
+- **The run would have crashed after the read was recorded.** The deconvolution output was
+  addressed by column names it does not have. That failure would have come after the ledger
+  entry, spending the registered read. Every check that needs no cohort value now runs
+  before `record_access`.
+- **The modifiers leaked the cohort into each patient's score.** The profiling layer's
+  "fractions" standardise across the cohort they are given. The modifiers are now the raw
+  per-sample ssGSEA scores, z-scored against TCGA; a test shows a patient's score is the
+  same scored alone or with others.
+- **Expression is read from counts as log2(CPM + 1) on both sides**, over the 33,212-symbol
+  T2 universe. The FPKM reference of 2026-11-27 is superseded. Reference rebuilt on 284 TCGA
+  samples, sha256 `3a1380b2…8e43`.
+- **The Stupp arm was never applied in the TCGA rehearsal.** It searched the arm levels for
+  "tmz", "temo" or "rt", matched none of `ChemoRadiation` / `MonoTherapy` / `NoAdjuvant`, and
+  left each patient's own arm. The level is now named exactly in the parameter file and its
+  absence is an error. Re-run on Stupp baselines: mean baseline RMST
+  14.21 months, gains 0.27 to 1.37
+  months, regret reduction 100.0%
+  (saturated). All four controls pass.
+- **The earlier dry run did not satisfy section 3.8.** It built patients in memory and never
+  called the loader. It is kept as `docs/dry_runs/t4t5_metrics_dry_run_60.json` and says so.
+  The dry run now writes a synthetic cohort in the real file formats (a repeated id, a
+  missing age, a missing sex, a missing outcome, shuffled rows) and runs the same function
+  the real read runs. `evaluate` refuses a dry-run file that did not exercise the loader.
+- **Something the new dry run showed.** Its random counts carry no signature structure, so
+  the synthetic patients' modifier z-scores sit at about -9.5
+  and -5.7 against the TCGA reference, and every
+  gain is slightly negative. With the modifiers at zero the same patients gain 0.3 to 0.4
+  months, as in the rehearsal. So **T5's verdict depends on where the cohort's scores fall
+  relative to TCGA's**, and the loader now reports that distribution with the result
+  (`standardised_score_summary`). Nothing is re-centred on the cohort.
+- Pre-registration: item 11(p) rewritten as (p.1) to (p.5); 11(g)'s unverified claim that
+  every one of the 218 has age, sex and arm withdrawn; 11(a) names the level; two rows in
+  section 8. T5's scoring set can now fall below 218, declared before the read.
+- `tests/test_t4t5_cohort.py`: 21 tests. The alignment test was checked by mutation: shifting
+  the predictions by one row fails it for 12 of 12 patients.
+
 ### Added — tier 1 of the sensitivity plan, run at full scale (2026-11-28)
 - `scripts/t4t5_sensitivity.py`, and `docs/dry_runs/t4t5_sensitivity_tier1.json`: 60
   synthetic patients, 18 swept parameters, 1000 Latin-hypercube draws. **14.1 s**, against a

@@ -408,7 +408,13 @@ resolutions are pre-registered rather than chosen after the data is seen.
     resolution:*
     (a) *Stupp baseline.* For each patient, the predicted survival under standard therapy
     is the survival model's prediction with the treatment arm set to radiotherapy plus
-    temozolomide, and no stem-cell configuration.
+    temozolomide, and no stem-cell configuration. (Recorded 2026-11-28, before the read; see
+    section 8. The fitted model's arm variable takes three harmonised levels,
+    `ChemoRadiation`, `MonoTherapy` and `NoAdjuvant`. The Stupp baseline is its level
+    **`ChemoRadiation`**, named exactly in the parameter file. It is the only level that
+    combines chemotherapy with radiotherapy. The harmonised field does not record the agent,
+    so "temozolomide" is the standard-of-care reading of that level and not something the
+    field states.)
     (b) *Predicted RMST.* The restricted mean survival time to tau = 24 months, the area
     under the predicted survival curve from 0 to 24 months. The gain of a configuration is
     RMST(configuration) minus RMST(Stupp).
@@ -437,7 +443,13 @@ resolutions are pre-registered rather than chosen after the data is seen.
     against 0.5385): it requires an IDH and an MGMT call for every patient, which the
     partition's eligibility rule (item 7) never required, so T5 would run on fewer than the
     218 patients its scoring set registers. On CGGA as a whole the equivalent complete-case
-    drop is 283 to 241. Every one of the 218 has age, sex and arm. Variant 2 failed external
+    drop is 283 to 241. (Corrected 2026-11-28, before the read; see section 8. This
+    paragraph first said that every one of the 218 has age, sex and arm. That was never
+    checked, and it is withdrawn: whether any of the 218 lacks age or sex is not known and is
+    not looked up before the registered read. The rule that applies if one does is (p.4). The
+    case for variant 2 stands in a weaker form: it needs two fields per patient where variant
+    3 needs four, so it can only lose fewer patients, and it may still lose some. The arm is
+    not needed at all, because (a) overwrites it.) Variant 2 failed external
     validation (C-index 0.5385, 95% CI 0.4994 to 0.5807; Brier 0.2617); that failure is
     stated wherever a T4 or T5 number is reported, together with the proportional-hazards
     test of section 3.8.
@@ -654,21 +666,48 @@ resolutions are pre-registered rather than chosen after the data is seen.
     Constants are not kept in the module source, so that the registered checksum cannot be
     broken by an edit that changes no parameter.
 
-    (p) *Where the patient modifiers come from, declared 2026-11-28 before the read.* The
-    modifiers of (the response surface) are a standardised immune-microenvironment score and
-    a mesenchymal-like state fraction. The external cohort's clinical table carries columns of
-    both names, but whether they are populated is not established: in that table an `object`
-    dtype on a numeric column has meant every value is null (KPS is that shape, and the cohort
-    records no KPS at all). Rather than let the answer decide the method on the day, both
-    cases are covered now. **Per patient: the clinical table's own values where BOTH are
-    non-null for that patient; otherwise BOTH are deconvolved from that patient's expression.**
-    Mixing the two within one patient is refused, because an immune score from the table and a
-    state fraction from deconvolution are not on comparable scales. The table is preferred
-    because it is the cohort's own curated value. **The source used is recorded for every
-    patient and reported with the result**, so a reader is told which applied rather than left
-    to infer it. Both are standardised against the frozen TCGA reference of (h), never against
-    the cohort being scored; that reference gained its modifier half on 2026-11-28, having
-    previously covered only the tropism genes.
+    (p) *How each patient's inputs are read, declared 2026-11-28 before the read.*
+    (Rewritten on the day it was first written, before the freeze and before any T4 or T5
+    read; see section 8. The first wording took the two modifiers from the clinical table's
+    own columns where both were populated and deconvolved them from expression otherwise. It
+    is withdrawn. The profiling layer's state and microenvironment "fractions", which the
+    deconvolution route would have supplied, are standardised across whatever cohort they are
+    computed on, so a patient's value depends on the other patients scored, and they are not
+    on the scale of a frozen reference.)
+
+    (p.1) *Expression.* Read from the cohort's counts table as log2(CPM + 1), with the
+    library size summed over the 33,212 gene symbols of
+    `configs/t2_comparator/gene_universe.txt`. This is the reading item 2(c) registers for
+    T2's comparator, on a universe built to exist in both cohorts. Rows sharing a symbol are
+    summed. The frozen reference of (h) is built from TCGA counts in the same way (284
+    samples), so the reference and the cohort share one normalisation and one gene list.
+
+    (p.2) *Modifiers.* The raw single-sample enrichment score (ssGSEA) of the
+    immune-microenvironment signature and of the mesenchymal-like state signature, each
+    computed from that patient's expression alone and standardised against the TCGA mean and
+    SD of the same raw score in the frozen reference. The clinical table's columns of similar
+    name are not used, whether or not they are populated. Where the response surface speaks
+    of a "standardised immune score" and a "mesenchymal-like state fraction", these two
+    standardised scores are what it means.
+
+    (p.3) *Tropism.* Every registered gene of a carrier's panel must be present. A score on
+    part of a panel is refused and not computed.
+
+    (p.4) *Who is scored.* One row per patient: where an id appears in more than one batch,
+    the first row in stored order is kept, the rule T2 fixed. A patient needs age and sex to
+    be given the baseline of (a). A patient lacking either is **excluded and counted, never
+    imputed**, and so is a patient whose sex category the TCGA fit never saw. The treatment
+    arm and the outcome are not required: (a) overwrites the arm, and no outcome enters T4 or
+    T5. If any patient is excluded, T5 is scored on fewer than the 218 patients of its
+    registered scoring set; the number excluded and the reason for each are reported with the
+    verdict. T4's fifty stay the first fifty by sorted patient id (item 7). One of them that
+    cannot be scored is excluded and counted, **not replaced** by the fifty-first.
+
+    (p.5) *No silent fallback.* A patient without an expression column, a universe gene
+    absent from the counts table, a score that is not finite, a modifier with no frozen
+    reference, or a reference on a different scale stops the run. Every check that needs no
+    cohort value runs before the access is recorded, so that a preventable failure does not
+    spend the read.
 
     (o) *Controls, extending section 3.8.* Before the CGGA read, and reported with the
     result: (i) a *no-modifier control* — every patient modifier set to zero, which must
@@ -1296,6 +1335,8 @@ threshold-table checksum plus the partition manifests are what make it a checkab
 | 2026-11-28 | 2.2 item 5 (a saturation recorded; nothing changed) | **Made before any T4 or T5 read of CGGA, and before the freeze of item 11(e) and (m).** T4's regret metric measures each method's regret against the best value found by **either** method, so a method that attains that best for every patient has a regret of identically zero and the metric is exactly 100% whatever its margin. The percentile bootstrap of a vector of zeros is zeros, so the CI is degenerate at 100% and the threshold "25% lower regret" **cannot fail**. The registered rehearsal on the held-out TCGA split showed precisely this: GP-EI attained the per-patient best for all 50 patients, the metric read 100%, and the advantage it conceals was 0.21 months of RMST. The existing tie rule does not catch it, being written for patients whose regret is zero under *both* methods. **The metric, its threshold, its bootstrap and its Wilcoxon test are unchanged.** What is added is disclosure: this threshold is reported together with whether the regret saturated, whether GP-EI attained the per-patient best for every patient, and the mean advantage in months as a non-saturating exploratory quantity under section 3.6. No threshold, decisive bound, decision rule, partition or scoring set changed. | A confirmatory threshold that cannot fail is not a test of anything, and this one is structurally the vacuous harm row that item 11(k) was written to avoid. But the honest remedy here is disclosure rather than revision: the metric was registered before the data, the defect was found by running it on development data, and rewriting a metric once its behaviour has been measured is the pattern a pre-registration exists to make visible — even where, as here, the revision would make the threshold harder to pass rather than easier. Recorded now rather than in the paper's limitations so that the date shows it was known before the read and not offered afterwards as an excuse. Chosen by the project lead from written options that included amending the metric. | **No.** No CGGA value has been read for T4 or T5. The saturation was observed on synthetic patients and on the held-out TCGA split, which is development data; its numbers are a rehearsal under item 11(o)(iv) and are not reported as results. |
 | 2026-11-28 | 2.2 item 11(i.7) (a thin set recorded; no value changed) | **Made before the freeze and before any T4 or T5 read of CGGA, with the study counts and the Emax values already known.** CAR's primary qualifying set rests on a single study. The cause is the registered criteria, not an omission: P2 excludes its only other inert-controlled study (PMID 25962108) for a subcutaneous model, P3 excludes three whose medians are not obtainable, and the (i.7) narrowing excludes five whose controls are irrelevant-specificity CAR products or are never described. **No minimum study count is introduced and no registered value changes.** What is added is reporting: wherever a payload's Emax rests on fewer than three studies the thinness is stated with the number, and two exploratory readings are reported beside it under section 3.6 — the literal (i.3) set, and the set admitting its P2-excluded studies. For CAR these are n=4 with a hazard ratio of 0.6529 and n=2 with 0.7124, against the registered n=1 with 0.6096. The entry also records that the registered reading is the **most favourable of the three**. No threshold, decisive bound, decision rule, criterion, partition or scoring set changed. | The project lead judged a prior resting on one study too thin to leave unremarked, and asked for a second CAR study in the evidence base. There is none to add: every candidate is excluded by P2, P3 or the control narrowing, so admitting one would mean relaxing a criterion rather than fetching a paper. A minimum-n rule was considered and rejected: it would be payload-neutral in wording but CAR-only in effect, and composed with CAR's count and Emax visible. Reporting the alternatives answers the robustness question without changing a registered input, and stating that the registered reading is the most favourable removes any advantage the thinness could have conferred. Chosen by the lead from written options that included the amendment and reopening the search. | **No.** No CGGA value has been read for T4 or T5. The counts and ratios quoted come from the literature extraction in `docs/t4t5_emax_search/`, not from any cohort. |
 | 2026-11-28 | 2.2 item 11(p) added; item 11(h)'s reference extended | **Made before the freeze and before any T4 or T5 read of CGGA.** Two gaps found while writing the loader against the cohort's real column names, taken under a `schema` access (ledger entry 23: column names and dtypes only, no values; the guard gates `values` alone). First, item 11 applies the patient-modifier slopes **per standard deviation** but the frozen reference of (h) covered only the tropism genes, so the modifier standard deviation would have been taken from the cohort being scored — the leakage that reference exists to prevent, and invisible, since the arithmetic works either way. The reference now also carries TCGA mean and standard deviation for both modifiers over 155 patients, and a test refuses any modifier that lacks one. Second, (p) declares **where the modifiers come from**: the clinical table's own values where both are non-null for a patient, otherwise both deconvolved from that patient's expression, never mixed within a patient, with the source recorded per patient and reported. No threshold, decisive bound, decision rule, partition or scoring set changed. | A standardised quantity with no declared reference is not specified, and the registration had applied slopes “per SD” without saying whose SD. Declaring the modifier source now covers both cases rather than letting whichever holds decide the method on the day, which matters because whether those columns are populated for this cohort is still unknown: an availability read that would have settled it was declined by the environment and not retried. | **No.** No cohort value has been read for T4 or T5. The schema access read column names and dtypes only; no value, outcome or identifier was read. The modifier reference is built from TCGA, which is development data. |
+| 2026-11-28 | 2.2 item 11(p) rewritten; 11(h)'s reference rebuilt; 11(a) and 11(g) corrected | **Made before the freeze of item 11(e) and (m), and before any T4 or T5 read of CGGA.** A review of the T4/T5 loader before the read found that it could not have run as registered, and that parts of what was registered were wrong. Four changes. (1) **Modifiers (p.2).** The first (p), written earlier the same day, took the modifiers from the clinical table or from deconvolved "fractions". Those fractions are standardised across the cohort they are computed on, so a patient's value would have depended on the other patients scored, which is the leakage the frozen reference exists to prevent. The modifiers are now the raw per-sample enrichment scores, standardised against TCGA. The reference's modifier half is rebuilt to match: the same raw scores over 284 TCGA samples, replacing fractions over 155 patients. (2) **Expression scale (p.1).** Both sides are read from counts as log2(CPM + 1) over the T2 gene universe. An interim reference built on FPKM on 2026-11-27 is superseded: for the cohort's FPKM release neither the gene list nor the presence of the five tropism genes was ever established, whereas the counts table's gene names were (ledger entry 17). (3) **Who is scored (p.4), and item 11(g).** Item 11(g) asserted that every one of the 218 has age, sex and arm. That was never checked and is withdrawn. The rule is now complete cases on age and sex, counted and reported, nothing imputed, one row per patient, and T4's fifty not replaced. **This can make T5's scoring set smaller than the 218 that item 7 registers**; if it does, that is a departure from item 7's count, declared here before the read, and the number is reported with the verdict. (4) **Stupp level, item 11(a).** The baseline is the fitted model's level `ChemoRadiation`. The registered text says "radiotherapy plus temozolomide"; the model's arm levels are harmonised labels that do not name the agent. The new SHA-256 values of the parameter file and the reference are recorded at the freeze. No threshold, decisive bound, decision rule, partition, seed or analysis budget changed. | The loader was written against assumptions, and checking three of them showed all three wrong. The missing-outcome filter dropped rows from one table and not the other, so baselines would have been assigned to the wrong patients without an error. The deconvolution output was addressed by column names it does not have, which would have crashed the run after the access was already recorded, spending the registered read. And the earlier synthetic dry run built its patients in memory and never called the loader, so it did not satisfy section 3.8 item 3 for this script, although it was treated as if it had. The dry run is redone through the loader on files in the cohort's formats, including a repeated id, a missing age, a missing sex and a missing outcome, and the evaluation refuses a dry-run file that did not exercise the loader. The choices in (1) to (3) were made by the project lead from written options. For (2) this reverses the lead's own earlier choice of FPKM, which had been made without the counts option on the table. | **No.** No CGGA value has been read for T4 or T5. The loader's defects were found by reading its code against the schema of ledger entry 23 (column names and dtypes only) and by tests on synthetic data. Whether any of the 218 lacks age or sex remains unknown. The reference is built from TCGA, which is development data. |
+| 2026-11-28 | 2.2 item 11(o)(iv) (a defect in the rehearsal disclosed; nothing registered changed) | **Made before the freeze and before any T4 or T5 read of CGGA.** The TCGA rehearsal of item 11(o)(iv) was meant to give each patient the Stupp baseline of (a). It searched the model's arm levels for "tmz", "temo" or "rt", matched none of the harmonised labels, and left each patient's own arm in place without an error. The rehearsal recorded earlier on 2026-11-28 therefore ran on own-arm baselines, not Stupp baselines. It now sets the exact level `ChemoRadiation` and stops if that level is absent, and it is re-run; `docs/dry_runs/t4t5_controls.json` is replaced by the re-run. The saturation recorded for item 5 was observed in that earlier rehearsal; the re-run on Stupp baselines gives a mean baseline RMST of 14.21 months over 50 patients, gains of 0.27 to 1.37 months (mean 0.59), a regret reduction of 100.0% and a mean advantage of 0.21 months, and the regret **saturated again**, so the item 5 entry stands as written. No threshold, decisive bound, decision rule, partition or scoring set changed. | A rehearsal that does not apply the registered baseline is not a rehearsal of the registered pipeline, and its numbers had been quoted in this log. They are rehearsal numbers on development data either way, and none is a result. Found by the same review as the entry above. | **No.** The rehearsal uses the held-out TCGA split, which is development data, with simulated tropism and modifier inputs. No CGGA path is opened by it. |
 
 ---
 

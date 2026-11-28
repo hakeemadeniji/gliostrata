@@ -87,6 +87,23 @@ class ParameterSet:
     def grid_step_months(self) -> float:
         return float(_value(self.doc["horizon"]["grid_step_months"], "horizon.grid_step"))
 
+    # -- survival model -------------------------------------------------------------------
+
+    @property
+    def stupp_arm_level(self) -> str:
+        """The fitted model's own level name for the Stupp baseline (item 11(a)).
+
+        An exact level, never a pattern: the model's arm levels are harmonised labels
+        ("ChemoRadiation", "MonoTherapy", "NoAdjuvant"), and a search for "TMZ" in them
+        matches nothing, which once left the arm silently un-overwritten in a rehearsal.
+        """
+        level = self.doc["survival_model"].get("baseline_arm_level")
+        if not level:
+            raise ParameterError(
+                "survival_model.baseline_arm_level is not set; the Stupp baseline of item "
+                "11(a) needs the fitted model's exact level name")
+        return str(level)
+
     # -- delivery -------------------------------------------------------------------------
 
     def tropism_genes(self, carrier: str) -> tuple[str, ...]:
