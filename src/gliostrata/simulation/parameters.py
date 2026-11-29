@@ -60,7 +60,8 @@ class ParameterSet:
 
     @property
     def frozen(self) -> bool:
-        return bool(self.doc.get("frozen", False))
+        # Only the YAML boolean true: a quoted "false" is a non-empty string and would pass.
+        return self.doc.get("frozen", False) is True
 
     def require_frozen(self, what: str) -> None:
         """Refuse a registered computation while the parameter file is still a draft."""

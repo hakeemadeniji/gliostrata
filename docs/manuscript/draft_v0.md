@@ -594,7 +594,10 @@ A patient's **Stupp baseline** is this model's prediction with the arm set to ra
 temozolomide and no stem-cell configuration (item 11(a)). In the fitted model that is the
 harmonised arm level `ChemoRadiation`, the only one of its three levels that combines
 chemotherapy with radiotherapy; the harmonised field does not record the agent, so temozolomide
-is the standard-of-care reading of that level. Predicted survival is evaluated on a
+is the standard-of-care reading of that level. Where a patient also has a record in the
+external cohort's microarray batch, the record used is the one from the RNA-seq batch that made
+them eligible, so that covariates and expression come from the same record (item 11(p.4)).
+Predicted survival is evaluated on a
 fixed 0.1-month grid from 0 to τ = 24 months, and restricted mean survival time (RMST) is the
 trapezoidal area under that curve. A configuration's **gain** is its RMST minus the baseline's.
 
@@ -750,6 +753,17 @@ what happened. The metric is unchanged — rewriting it once its behaviour had b
 would be worse than reporting that it saturates — and it is reported together with whether it
 saturated and with the mean advantage in months, which does not saturate. [LEAD: this paragraph
 belongs in Results as well if the confirmatory run saturates too.]
+
+**A property of the personalisation count, also recorded before the read.** The count is
+taken over the patients' top fives, and one patient's own top five already holds more than one
+configuration (1 to 3 in the control). With every modifier and tropism score set to
+zero, so that nothing distinguishes one patient from another, the count across 20 synthetic
+patients was 4 with a single optimiser seed and 3 with a seed per patient, against the
+threshold of 3; the count of distinct single best configurations was 1. The metric is unchanged.
+Its result is reported beside this null value and beside the best-only count, and a count that
+does not exceed its null value is not read as personalisation. Its bootstrap interval can also
+lie below the count itself, because resampling patients can only lose configurations; the
+verdict is decided by the lower bound, as registered, and the interval is reported as computed.
 
 **Four controls run before any held-out patient is scored** and a failure stops the read: a
 no-modifier control, which must collapse the optimiser's answer to a single configuration; a

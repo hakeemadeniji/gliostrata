@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed — what the secondary review found in the T4/T5 read path (2026-11-28)
+- The review prompt written for Cline was run by Claude instead, at the lead's request. The
+  report is `docs/reviews/secondary_review_2026-11-28.md`: thirteen findings, each with a
+  reproduction on synthetic data. It is a self-review and says so.
+- **A breached tie rule was reported as FAIL.** Item 5 registers INCONCLUSIVE when more than
+  20 patients are tied. Fixed.
+- **The read guard would have refused the read.** The script declared an analysis name the
+  guard does not know. It now declares the four registered metrics on the sealed partition,
+  checks all four before recording any, and the dry run rehearses the declarations.
+- **A verdict step that raised would have lost the read.** Per-patient results are written
+  as they are produced and again before any verdict, and a registry refusal is recorded as
+  an outcome. `--repeat-reason` lets an interrupted read be repeated as a declared repeat.
+- **T4's personalisation count does not read 1 when nothing differs between patients.** In
+  the no-modifier control it reads 4 (one seed) and 3 (a seed per patient) across
+  20 patients, against a threshold of 3, because one patient's top five already holds
+  1 to 3 configurations. The control had counted single best configurations, which
+  does read 1. **Disclosed, metric unchanged:** the control reports both, and the T4 result
+  is reported beside the null value and the best-only count.
+- **The count's bootstrap interval can sit below the count.** A six-patient test run gave 24
+  with an interval of 11 to 22. Decided before the read: the lower bound decides, as item 4
+  registers, and the interval is reported as computed.
+- **Which clinical record is used.** For a patient who also has a record in the microarray
+  batch, T4 and T5 now use the record of the batch that made them eligible. Item 11(p.4)
+  amended; T2 keeps its own rule.
+- Smaller: a missing count is refused where it used to be read as zero; a non-finite age or
+  expression value stops the run; `frozen` must be the boolean `true`; the dry-run gate
+  requires the same parameter file and the same code; `evaluate` checks the reference's
+  recorded checksum and the tropism genes before the access; GP surrogate failures are
+  counted and reported.
+- Tests: `tests/test_t4t5_cohort.py` 32, new `tests/test_t4t5_evaluate.py` 14.
+- Not changed: the shared seed of the two optimisers (registered; no shared evaluated point
+  in six paired runs).
+
 ### Fixed — the T4/T5 loader could not have run as registered (2026-11-28)
 - Three suspicions about the loader, written down for the secondary review, were checked
   before handing them over. **All three were real**, and checking them found more. Nothing

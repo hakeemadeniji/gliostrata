@@ -320,3 +320,24 @@ run.
 
 No repository file other than this report was created or modified during the review, no
 sealed path was opened, and no forbidden command was run.
+
+## Disposition (added after the review, 2026-11-28)
+
+The review above was committed unchanged as `0909ecb` before anything was fixed. What
+followed, all before the freeze and before any T4 or T5 read:
+
+| Finding | Outcome |
+| --- | --- |
+| F1 tie rule | Fixed. A breached tie rule gives INCONCLUSIVE. Tested. |
+| F2 T4 count with no personalisation | Disclosed, metric unchanged (project lead). The control reports the registered count in the null setting: 4 with one seed and 3 with a seed per patient over 20 patients, against a threshold of 3. Item 4 and section 8 record it. |
+| F3 guard refuses the declaration | Fixed. Four registered metrics declared on the sealed partition, all checked before any is recorded; the dry run rehearses the declarations. Tested. |
+| F4 verdict step can raise | Fixed. Results are written before verdicts; a registry refusal is an outcome. For the count whose interval lies below it, the lower bound decides (project lead; item 4). Tested. |
+| F5 nothing written during the run | Fixed. One line per finished patient; `--repeat-reason` for a declared repeat. Tested. |
+| F6 which batch's record | Amended (project lead). The record of the batch that made the patient eligible; item 11(p.4). T2 keeps its rule. Tested. |
+| F7 dry-run gate | Fixed. The dry run must match the parameter file and the code. |
+| F8 freeze flag and reference checksum | Fixed. Only the boolean `true` freezes; the reference's checksum is checked before the access. Tested. The freeze remains a flag in the file, backed by the checksum section 8 will record. |
+| F9 missing count read as zero | Fixed. Refused. Tested. |
+| F10 non-finite age | Fixed. Refused; a non-finite gain makes T5's fractions undefined instead of being counted as neither. Tested. |
+| F11 swallowed surrogate failure | Counted and reported with T4 and T5. The fallback itself is unchanged. |
+| F12 shared random stream | Not changed. The seed is registered and no effect was observed. |
+| F13 untested guards | Three of the six now have tests (no `gene_name`, duplicate partition ids, duplicate expression columns). The two non-finite-score checks now sit behind a new, tested check on the expression matrix. A missing signature is still untested. |

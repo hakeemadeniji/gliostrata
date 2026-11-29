@@ -1,17 +1,24 @@
 {
  "what": "T4 and T5 end-to-end evaluation",
  "registered_under": "docs/preregistration.md 2.2 items 4, 5, 7 and 11",
- "run_at_utc": "2026-11-28T21:50:23Z",
+ "run_at_utc": "2026-11-29T03:59:56Z",
  "synthetic": true,
  "exercised_loader": true,
  "parameter_file": "configs/response_surface_v1.yaml",
  "parameter_sha256": "f3483f98713d3ed8989f13d25050f9abe26651b8140e6377d2cbdcb6b2d0e6fa",
  "parameters_frozen": false,
+ "code_sha256": {
+  "scripts/t4t5_evaluate.py": "8c80427b8d3fc490c6776e1dd51d757191c4447d5564ceaecdf2184863761c8f",
+  "scripts/t4t5_controls.py": "41e95b30e0e22ce1a4bae52c34811a48037eec8c4f92f5693c7dcf87340e94be",
+  "src/gliostrata/evaluation/t4t5_cohort.py": "e6bfd488e8807465dd9a324af614e865fff19d4c136c765934869eec704f5c38"
+ },
  "budget_per_patient_per_method": 60,
  "cohort": {
   "n_partition": 14,
   "n_scored": 12,
-  "n_duplicate_rows_dropped_in_table": 1,
+  "n_patients_with_a_row_in_another_batch": 3,
+  "n_rows_from_another_batch_ignored": 3,
+  "n_repeated_rows_within_the_eligible_batch_dropped": 0,
   "n_excluded_missing_age_or_sex": 2,
   "excluded_missing_age_or_sex": [
    "SYN_0001",
@@ -19,7 +26,7 @@
   ],
   "n_excluded_category_unseen_in_tcga": 0,
   "excluded_category_unseen_in_tcga": [],
-  "rule": "one row per patient, first in stored order; complete cases on age and sex, nothing imputed; treatment arm overwritten with the Stupp level; a categorical value unseen in the TCGA fit is excluded, never coded as the reference level",
+  "rule": "one row per patient, the row of the batch that made the patient eligible; complete cases on age and sex, nothing imputed; treatment arm overwritten with the Stupp level; a categorical value unseen in the TCGA fit is excluded, never coded as the reference level",
   "scored_patient_ids": [
    "SYN_0000",
    "SYN_0003",
@@ -39,44 +46,44 @@
    "tropism": {
     "iPSC-NSC": {
      "n": 12,
-     "mean": -0.21792717217199864,
-     "sd": 0.08178138956717425,
-     "min": -0.3269582775724541,
-     "max": -0.017541949948616742,
+     "mean": -0.05286691044752071,
+     "sd": 0.06141083039046074,
+     "min": -0.1559034702151051,
+     "max": 0.05793975177199935,
      "n_beyond_3_sd": 0
     },
     "MSC": {
      "n": 12,
-     "mean": -1.16909991171385,
-     "sd": 0.3169963882212274,
-     "min": -1.6511014210984034,
-     "max": -0.7413056651544251,
+     "mean": 0.45614292478733914,
+     "sd": 0.17746109563542567,
+     "min": 0.03735961968186798,
+     "max": 0.7182288279269439,
      "n_beyond_3_sd": 0
     },
     "HB1_F3_line": {
      "n": 12,
-     "mean": -0.21792717217199864,
-     "sd": 0.08178138956717425,
-     "min": -0.3269582775724541,
-     "max": -0.017541949948616742,
+     "mean": -0.05286691044752071,
+     "sd": 0.06141083039046074,
+     "min": -0.1559034702151051,
+     "max": 0.05793975177199935,
      "n_beyond_3_sd": 0
     }
    },
    "modifiers": {
     "mes_like_slope_per_sd": {
      "n": 12,
-     "mean": -9.452827818915774,
-     "sd": 0.21999543667289045,
-     "min": -9.754479497097243,
-     "max": -9.007915865055503,
+     "mean": -9.467736833261997,
+     "sd": 0.43463714708092854,
+     "min": -10.100562035244762,
+     "max": -8.583557987526069,
      "n_beyond_3_sd": 12
     },
     "immune_tme_slope_per_sd": {
      "n": 12,
-     "mean": -5.684212033357244,
-     "sd": 0.36811812873688954,
-     "min": -6.31513961075893,
-     "max": -5.082562526496304,
+     "mean": -5.362003050502096,
+     "sd": 0.3190561384451544,
+     "min": -5.961945349285917,
+     "max": -4.9577425074507016,
      "n_beyond_3_sd": 12
     }
    },
@@ -103,24 +110,27 @@
  },
  "t4": {
   "n_patients": 12,
-  "distinct_configs_top5": 7,
+  "distinct_configs_top5": 8,
   "distinct_ci": [
-   5,
-   7
+   6,
+   8
   ],
-  "mean_regret_gp": 1.368438533540702e-05,
-  "mean_regret_random": 0.019249539120036168,
-  "regret_reduction_pct": 99.92891058196213,
+  "distinct_best_only": 2,
+  "mean_regret_gp": 0.0,
+  "mean_regret_random": 0.019527180219091722,
+  "regret_reduction_pct": 100.0,
   "regret_reduction_ci": [
-   99.68193735255706,
+   100.0,
    100.0
   ],
-  "regret_saturated": false,
-  "gp_won_every_patient": false,
-  "mean_advantage_months": 0.01923585473470076,
-  "wilcoxon_p": 0.0009765625,
+  "n_bootstrap_resamples_undefined": 0,
+  "regret_saturated": true,
+  "gp_won_every_patient": true,
+  "mean_advantage_months": 0.019527180219091722,
+  "wilcoxon_p": 0.00048828125,
   "n_tied_both_zero": 0,
   "tie_rule_breached": false,
+  "n_surrogate_failures": 0,
   "n_registered_fifty": 14,
   "n_of_the_fifty_unscorable_not_replaced": 2
  },
@@ -136,7 +146,8 @@
    1.0,
    1.0
   ],
-  "mean_gain_months": -0.02221505727259032
+  "mean_gain_months": -0.019335763683207514,
+  "n_surrogate_failures": 0
  },
  "t4_per_patient": [
   {
@@ -148,9 +159,9 @@
      6
     ],
     [
-     "iPSC-NSC",
+     "HB1_F3_line",
      "prodrug_enzyme",
-     6
+     7
     ],
     [
      "iPSC-NSC",
@@ -158,7 +169,14 @@
      8
     ]
    ],
-   "advantage_months": 0.020597850523225603
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.02395375959189039,
+   "advantage_months": 0.02395375959189039
   },
   {
    "patient_id": "SYN_0003",
@@ -166,12 +184,7 @@
     [
      "HB1_F3_line",
      "prodrug_enzyme",
-     7
-    ],
-    [
-     "HB1_F3_line",
-     "prodrug_enzyme",
-     8
+     6
     ],
     [
      "iPSC-NSC",
@@ -179,7 +192,14 @@
      8
     ]
    ],
-   "advantage_months": 0.006293255003942733
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.00628501974903628,
+   "advantage_months": 0.00628501974903628
   },
   {
    "patient_id": "SYN_0004",
@@ -187,7 +207,7 @@
     [
      "HB1_F3_line",
      "prodrug_enzyme",
-     7
+     6
     ],
     [
      "HB1_F3_line",
@@ -200,7 +220,14 @@
      8
     ]
    ],
-   "advantage_months": 0.011374286745496676
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.01521770436768577,
+   "advantage_months": 0.01521770436768577
   },
   {
    "patient_id": "SYN_0005",
@@ -208,7 +235,7 @@
     [
      "HB1_F3_line",
      "prodrug_enzyme",
-     7
+     6
     ],
     [
      "HB1_F3_line",
@@ -218,38 +245,25 @@
     [
      "iPSC-NSC",
      "prodrug_enzyme",
-     7
-    ],
-    [
-     "iPSC-NSC",
-     "prodrug_enzyme",
      8
     ]
    ],
-   "advantage_months": 0.020133010558566866
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.020519134587914323,
+   "advantage_months": 0.020519134587914323
   },
   {
    "patient_id": "SYN_0006",
    "top5": [
     [
-     "HB1_F3_line",
-     "prodrug_enzyme",
-     6
-    ],
-    [
-     "HB1_F3_line",
-     "prodrug_enzyme",
-     7
-    ],
-    [
-     "HB1_F3_line",
-     "prodrug_enzyme",
+     "MSC",
+     "combo",
      8
-    ],
-    [
-     "iPSC-NSC",
-     "prodrug_enzyme",
-     6
     ],
     [
      "iPSC-NSC",
@@ -257,7 +271,14 @@
      8
     ]
    ],
-   "advantage_months": 0.04810762459825568
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.04399432054324137,
+   "advantage_months": 0.04399432054324137
   },
   {
    "patient_id": "SYN_0007",
@@ -273,10 +294,50 @@
      8
     ]
    ],
-   "advantage_months": 0.015353754079933779
+   "best": [
+    "HB1_F3_line",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.013697483698155821,
+   "advantage_months": 0.013697483698155821
   },
   {
    "patient_id": "SYN_0008",
+   "top5": [
+    [
+     "HB1_F3_line",
+     "prodrug_enzyme",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "prodrug_enzyme",
+     6
+    ],
+    [
+     "iPSC-NSC",
+     "prodrug_enzyme",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "prodrug_enzyme",
+     8
+    ]
+   ],
+   "best": [
+    "HB1_F3_line",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.021431611158124753,
+   "advantage_months": 0.021431611158124753
+  },
+  {
+   "patient_id": "SYN_0009",
    "top5": [
     [
      "HB1_F3_line",
@@ -287,22 +348,11 @@
      "HB1_F3_line",
      "prodrug_enzyme",
      8
-    ]
-   ],
-   "advantage_months": 0.018745200824366037
-  },
-  {
-   "patient_id": "SYN_0009",
-   "top5": [
-    [
-     "HB1_F3_line",
-     "prodrug_enzyme",
-     6
     ],
     [
-     "HB1_F3_line",
+     "iPSC-NSC",
      "prodrug_enzyme",
-     8
+     7
     ],
     [
      "iPSC-NSC",
@@ -310,7 +360,14 @@
      8
     ]
    ],
-   "advantage_months": -0.00016421262402488424
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 8.360157049125405e-05,
+   "advantage_months": 8.360157049125405e-05
   },
   {
    "patient_id": "SYN_0010",
@@ -331,7 +388,14 @@
      8
     ]
    ],
-   "advantage_months": 0.021339050642268376
+   "best": [
+    "HB1_F3_line",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.01600342524564269,
+   "advantage_months": 0.01600342524564269
   },
   {
    "patient_id": "SYN_0011",
@@ -339,7 +403,7 @@
     [
      "HB1_F3_line",
      "prodrug_enzyme",
-     5
+     7
     ],
     [
      "HB1_F3_line",
@@ -349,15 +413,17 @@
     [
      "iPSC-NSC",
      "prodrug_enzyme",
-     7
-    ],
-    [
-     "iPSC-NSC",
-     "prodrug_enzyme",
      8
     ]
    ],
-   "advantage_months": 0.021464107745551075
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.02332521863140613,
+   "advantage_months": 0.02332521863140613
   },
   {
    "patient_id": "SYN_0012",
@@ -365,19 +431,8 @@
     [
      "HB1_F3_line",
      "prodrug_enzyme",
-     8
+     7
     ],
-    [
-     "iPSC-NSC",
-     "prodrug_enzyme",
-     8
-    ]
-   ],
-   "advantage_months": 0.02458483909265574
-  },
-  {
-   "patient_id": "SYN_0013",
-   "top5": [
     [
      "HB1_F3_line",
      "prodrug_enzyme",
@@ -394,138 +449,173 @@
      8
     ]
    ],
-   "advantage_months": 0.023001489626171434
+   "best": [
+    "HB1_F3_line",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.02343714157568577,
+   "advantage_months": 0.02343714157568577
+  },
+  {
+   "patient_id": "SYN_0013",
+   "top5": [
+    [
+     "HB1_F3_line",
+     "prodrug_enzyme",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "prodrug_enzyme",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "prodrug_enzyme",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.026377741909826113,
+   "advantage_months": 0.026377741909826113
   }
  ],
  "t5_per_patient": [
   {
    "patient_id": "SYN_0000",
-   "gain_months": -0.027207366554360846,
+   "gain_months": -0.01796314680660238,
    "config": {
     "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 43856735,
+    "dose_cells": 39486219,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0003",
-   "gain_months": -0.018650353244840545,
+   "gain_months": -0.01755191592302907,
    "config": {
     "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 41244059,
+    "dose_cells": 42560132,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0004",
-   "gain_months": -0.02435329416520915,
+   "gain_months": -0.013455001467729488,
    "config": {
-    "cell_type": "HB1_F3_line",
+    "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 35775710,
+    "dose_cells": 42355894,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0005",
-   "gain_months": -0.02171374096063161,
+   "gain_months": -0.011705076974511286,
    "config": {
-    "cell_type": "HB1_F3_line",
+    "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 36388918,
+    "dose_cells": 35863656,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0006",
-   "gain_months": -0.025678939584063087,
+   "gain_months": -0.024548880209957602,
    "config": {
     "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 40786690,
+    "dose_cells": 50000000,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0007",
-   "gain_months": -0.015133971181040096,
+   "gain_months": -0.029348137501362004,
    "config": {
     "cell_type": "HB1_F3_line",
     "payload": "prodrug_enzyme",
-    "dose_cells": 41210664,
+    "dose_cells": 40052591,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0008",
-   "gain_months": -0.02010798890032106,
+   "gain_months": -0.007011741347291434,
    "config": {
     "cell_type": "HB1_F3_line",
     "payload": "prodrug_enzyme",
-    "dose_cells": 41750970,
+    "dose_cells": 50000000,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0009",
-   "gain_months": -0.026723177841475376,
+   "gain_months": -0.024962645037103215,
    "config": {
-    "cell_type": "HB1_F3_line",
+    "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 42250966,
+    "dose_cells": 39682453,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0010",
-   "gain_months": -0.019009653929732195,
+   "gain_months": -0.02936367871646972,
    "config": {
     "cell_type": "HB1_F3_line",
     "payload": "prodrug_enzyme",
-    "dose_cells": 35373194,
+    "dose_cells": 39965115,
     "n_injection_sites": 8,
-    "schedule": "fractionated_x3"
+    "schedule": "fractionated_x2"
    }
   },
   {
    "patient_id": "SYN_0011",
-   "gain_months": -0.024454454355343103,
+   "gain_months": -0.01814297968159906,
    "config": {
-    "cell_type": "HB1_F3_line",
+    "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 39117233,
+    "dose_cells": 38787031,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0012",
-   "gain_months": -0.021191854984424552,
+   "gain_months": -0.023847191667234924,
    "config": {
     "cell_type": "HB1_F3_line",
     "payload": "prodrug_enzyme",
-    "dose_cells": 41419169,
+    "dose_cells": 40513918,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
   },
   {
    "patient_id": "SYN_0013",
-   "gain_months": -0.02235589156964224,
+   "gain_months": -0.014128768865599994,
    "config": {
-    "cell_type": "HB1_F3_line",
+    "cell_type": "iPSC-NSC",
     "payload": "prodrug_enzyme",
-    "dose_cells": 38728342,
+    "dose_cells": 40610058,
     "n_injection_sites": 8,
     "schedule": "fractionated_x3"
    }
@@ -537,14 +627,14 @@
    "test_id": "T4",
    "metric": "Personalization variance (distinct configs in top-5 across 50 patients)",
    "status": "PASS",
-   "point_estimate": 7.0,
-   "ci_lower": 5.0,
-   "ci_upper": 7.0,
+   "point_estimate": 8.0,
+   "ci_lower": 6.0,
+   "ci_upper": 8.0,
    "threshold": 3.0,
    "direction": "gte",
    "ci_bound": "lower",
-   "decisive_value": 5.0,
-   "reason": "PASS: 95% CI lower bound 5 >= 3.",
+   "decisive_value": 6.0,
+   "reason": "PASS: 95% CI lower bound 6 >= 3.",
    "justification": "Proves the optimizer has not converged to a universal recommendation.",
    "auxiliary_requirement": null,
    "auxiliary_satisfied": null
@@ -554,20 +644,20 @@
    "test_id": "T4",
    "metric": "Optimizer beats random search (regret reduction)",
    "status": "PASS",
-   "point_estimate": 99.92891058196213,
-   "ci_lower": 99.68193735255706,
+   "point_estimate": 100.0,
+   "ci_lower": 100.0,
    "ci_upper": 100.0,
    "threshold": 25.0,
    "direction": "gte",
    "ci_bound": "lower",
-   "decisive_value": 99.68193735255706,
-   "reason": "PASS: 95% CI lower bound 99.6819 >= 25; auxiliary requirement 'Wilcoxon signed-rank p < 0.01' holds.",
+   "decisive_value": 100.0,
+   "reason": "PASS: 95% CI lower bound 100 >= 25; auxiliary requirement 'Wilcoxon signed-rank p < 0.01' holds.",
    "justification": "A statistical test, not a point estimate, must carry the claim.",
    "auxiliary_requirement": "Wilcoxon signed-rank p < 0.01",
    "auxiliary_satisfied": true,
    "auxiliary": {
-    "requirement": "Wilcoxon signed-rank p < 0.01",
-    "p_value": 0.0009765625,
+    "requirement": "Wilcoxon signed-rank p < 0.01, two-sided",
+    "p_value": 0.00048828125,
     "satisfied": true,
     "n_tied_both_zero": 0,
     "tie_rule_breached": false
@@ -611,21 +701,101 @@
  "reported_with_the_verdicts": {
   "t5_scoring_set": "12 of the partition's 14 patients were scored. A patient lacking age or sex cannot be given a baseline and is excluded and counted, never imputed (item 11(p)).",
   "t4_regret_saturates": "Item 5, recorded 2026-11-28: regret is measured against the best value found by either method, so if GP-EI attains it for every patient its regret is identically zero, the metric is exactly 100% whatever the margin, its CI is degenerate, and the threshold cannot fail. The mean advantage in months is reported beside it.",
+  "t4_personalisation_null_value": {
+   "why": "Item 4, recorded 2026-11-28: the registered metric counts distinct configurations across the patients' top fives, and one patient's own top five already holds more than one. The count is therefore read against its value when nothing distinguishes the patients, and beside the count of distinct single best configurations.",
+   "distinct_single_best_configurations": 2,
+   "null_setting": {
+    "available": true,
+    "source": "docs/dry_runs/t4t5_controls.json",
+    "n_patients_in_control": 20,
+    "one_seed_for_every_patient": 4,
+    "a_seed_per_patient_as_the_evaluation_uses": 3,
+    "distinct_in_one_patients_top5_one_seed": [
+     1,
+     1,
+     1,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     3,
+     1,
+     1,
+     2,
+     2,
+     1
+    ],
+    "distinct_in_one_patients_top5_seed_per_patient": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     3,
+     2,
+     1,
+     2,
+     2,
+     3,
+     2,
+     2
+    ],
+    "registered_threshold": 3,
+    "reading": "with every modifier and tropism score at zero, nothing distinguishes one patient from another, so any count above 1 here is spread within a top five and optimiser variation, not personalisation"
+   }
+  },
+  "gp_surrogate_failures": {
+   "t4": 0,
+   "t5": 0,
+   "reading": "iterations in which the surrogate could not be fitted and GP-EI fell back to a uniform draw; zero means none did"
+  },
   "thin_emax_payloads": [
    "CAR"
   ]
+ },
+ "guard_rehearsal": {
+  "what": "the four access declarations of the real read, checked against every gate of the read guard with a stand-in registration and the synthetic files as inputs; nothing was written to the ledger",
+  "metrics_declared": [
+   "T4_personalization_distinct_configs",
+   "T4_optimizer_regret_reduction_pct",
+   "T5_endtoend_rmst_success_fraction",
+   "T5_safety_predicted_harm_fraction"
+  ],
+  "partition": "data/partitions/cgga_external_v1.json",
+  "refusals": [],
+  "passed": true
  },
  "synthetic_edge_cases": {
   "missing_age": "SYN_0001",
   "missing_sex": "SYN_0002",
   "missing_outcome": "SYN_0003",
-  "id_in_two_batches": "SYN_0004"
+  "also_in_microarray_with_another_age": "SYN_0004",
+  "also_in_microarray_with_no_age_there": "SYN_0005",
+  "also_in_microarray_with_another_sex": "SYN_0006"
  },
  "edge_case_checks": {
   "missing_age_excluded": true,
   "missing_sex_excluded": true,
   "missing_outcome_still_scored": true,
-  "repeated_id_deduplicated": true
+  "microarray_records_ignored": true,
+  "patient_with_no_age_in_microarray_still_scored": true,
+  "patient_with_another_sex_in_microarray_still_scored": true,
+  "per_patient_results_written_as_produced": true,
+  "guard_accepts_the_declarations": true
  },
  "why_these_numbers_are_not_results": "The synthetic counts are random and carry no signature structure, so the patients' standardised scores sit far outside the TCGA reference's range (see cohort.standardised_score_summary) and the modifier term suppresses every benefit. The verdicts printed here test that the script runs, not what it will find."
 }

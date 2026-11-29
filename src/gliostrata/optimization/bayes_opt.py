@@ -468,6 +468,9 @@ class OptimizationResult:
     method: str = ""
     seed: int = 0
     wall_clock_s: float = 0.0
+    # Iterations whose surrogate fit or prediction raised. Such an iteration takes the first
+    # pool candidate, a uniform draw, so a non-zero count means GP-EI was partly random search.
+    n_surrogate_failures: int = 0
 
     @property
     def n_evaluations(self) -> int:
@@ -555,6 +558,7 @@ def gp_ei_optimize(
     configs: list[Configuration] = []
     values: list[float] = []
     seen: set[tuple] = set()
+    n_surrogate_failures = 0
 
     for cfg in _initial_design(n_init, enc, seed):
         validate_configuration(cfg)
@@ -576,6 +580,7 @@ def gp_ei_optimize(
             ei = expected_improvement(mu, sigma, best_y, xi=xi)
         except Exception:  # pragma: no cover - a surrogate failure must not abort
             ei = np.zeros(len(pool))
+            n_surrogate_failures += 1
         if not np.any(ei > 0):
             # No signal (constant objective, or everything informative already
             # known): take the first pool candidate. Deterministic, and we do
@@ -599,6 +604,7 @@ def gp_ei_optimize(
         method="gp_ei_sklearn",
         seed=int(seed),
         wall_clock_s=time.perf_counter() - t0,
+        n_surrogate_failures=n_surrogate_failures,
     )
 
 

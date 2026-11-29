@@ -15,8 +15,11 @@ Everything patient-specific is declared in pre-registration item 11(p):
 * **The modifiers are raw single-sample enrichment scores**, not the profiling layer's
   "fractions": the fraction step standardises across whatever cohort it is given, so a
   patient's fraction would depend on the other patients.
-* **One row per patient**: where an id appears in more than one batch, the first row in
-  stored order is kept, the rule T2 fixed.
+* **One row per patient, from the batch that made them eligible.** The sealed eligibility
+  table names each patient's RNA-seq batch. Where an id also appears in another batch (the
+  microarray batch shares ids with the RNA-seq batches), that other record is ignored, so
+  age, sex and expression come from one record. The first loader took the first row in
+  stored order, which for those patients may be the other batch's.
 * **Complete cases on age and sex.** A patient lacking either cannot be given a baseline and
   is excluded and counted, never imputed. The treatment arm is not required, because the
   Stupp baseline overwrites it (item 11(a)).
@@ -106,6 +109,14 @@ def read_counts_expression(counts_path: Path, universe_path: Path,
     table = pq.read_table(counts_path, columns=["gene_name", *patient_ids]).to_pandas(
         ignore_metadata=True)
     table["gene_name"] = table["gene_name"].astype(str)
+    values = table[list(patient_ids)]
+    not_numeric = [c for c in values.columns if not pd.api.types.is_numeric_dtype(values[c])]
+    if not_numeric:
+        raise ValueError(f"{len(not_numeric)} patient columns in {counts_path} are not numeric")
+    if not np.isfinite(values.to_numpy(dtype=float)).all():
+        # groupby().sum() would skip a missing count and report it as zero.
+        raise ValueError(
+            f"{counts_path} holds a missing or non-finite count; it is never read as zero")
     n_duplicate = int(table["gene_name"].duplicated().sum())
     # Rows sharing a symbol are summed, the rule TCGA's symbol collapse uses.
     counts = table.groupby("gene_name", sort=False).sum()
@@ -117,9 +128,13 @@ def read_counts_expression(counts_path: Path, universe_path: Path,
                         "scale": SCALE}
 
 
-def scorable_frame(clinical: pd.DataFrame, patient_ids: list[str], module,
-                   fitted, arm_level: str) -> tuple[pd.DataFrame, np.ndarray, dict]:
+def scorable_frame(clinical: pd.DataFrame, patient_ids: list[str], batch_of: dict[str, str],
+                   module, fitted, arm_level: str) -> tuple[pd.DataFrame, np.ndarray, dict]:
     """The patients who can be given a baseline, in sorted-id order, with their design rows.
+
+    ``batch_of`` maps each partition patient to the batch that made them eligible (the
+    sealed eligibility table's ``cgga_dataset``). Only the clinical row of that batch is
+    used for the patient.
 
     Returns (frame, X, flow). ``frame`` and ``X`` have one row per scored patient in the same
     order, which is asserted rather than assumed.
@@ -132,19 +147,40 @@ def scorable_frame(clinical: pd.DataFrame, patient_ids: list[str], module,
         raise ValueError(
             f"the Stupp arm level {arm_level!r} is not a level of the fitted model {levels}; "
             "item 11(a) cannot be applied")
+    batches = {str(k): str(v) for k, v in batch_of.items()}
+    no_batch = [p for p in ids if p not in batches]
+    if no_batch:
+        raise ValueError(
+            f"{len(no_batch)} partition patients have no eligible batch recorded; the row "
+            "rule of item 11(p.4) cannot be applied to them")
+    if "cgga_dataset" not in clinical.columns:
+        raise ValueError("the clinical table has no cgga_dataset column to match a batch on")
 
     table = clinical.copy()
     table["patient_id"] = table["patient_id"].astype(str)
-    deduplicated, n_duplicate_rows = module.one_row_per_patient(table)
-    frame = deduplicated[deduplicated["patient_id"].isin(ids)]
-    absent = sorted(set(ids) - set(frame["patient_id"]))
+    in_partition = table[table["patient_id"].isin(ids)]
+    own_batch = (in_partition["cgga_dataset"].astype(str)
+                 == in_partition["patient_id"].map(batches)).to_numpy()
+    other_batch = in_partition.loc[~own_batch, "patient_id"]
+    own = in_partition.loc[own_batch]
+    repeated = own["patient_id"].duplicated(keep="first").to_numpy()
+    own = own.loc[~repeated]
+    absent = sorted(set(ids) - set(own["patient_id"]))
     if absent:
-        raise ValueError(f"{len(absent)} partition patients are absent from the clinical table")
-    frame = frame.set_index("patient_id").loc[ids].reset_index()
+        raise ValueError(
+            f"{len(absent)} partition patients are absent from the clinical table in the "
+            "batch that made them eligible")
+    frame = own.set_index("patient_id").loc[ids].reset_index()
 
     have = frame[list(REQUIRED_COVARIATES)].notna().all(axis=1).to_numpy()
     missing_covariate = frame.loc[~have, "patient_id"].tolist()
     frame = frame.loc[have].reset_index(drop=True)
+    try:
+        ages = pd.to_numeric(frame["age"]).to_numpy(dtype=float)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"an age is recorded but is not a number: {exc}") from exc
+    if not np.isfinite(ages).all():
+        raise ValueError("an age is recorded but is not finite; it is neither missing nor usable")
 
     frame["treatment_arm"] = arm_level                     # item 11(a): the Stupp baseline
     design, unseen = module.design_external(frame, fitted)
@@ -157,22 +193,24 @@ def scorable_frame(clinical: pd.DataFrame, patient_ids: list[str], module,
     flow = {
         "n_partition": len(ids),
         "n_scored": len(frame),
-        "n_duplicate_rows_dropped_in_table": int(n_duplicate_rows),
+        "n_patients_with_a_row_in_another_batch": int(other_batch.nunique()),
+        "n_rows_from_another_batch_ignored": int(len(other_batch)),
+        "n_repeated_rows_within_the_eligible_batch_dropped": int(repeated.sum()),
         "n_excluded_missing_age_or_sex": len(missing_covariate),
         "excluded_missing_age_or_sex": missing_covariate,
         "n_excluded_category_unseen_in_tcga": len(unseen_category),
         "excluded_category_unseen_in_tcga": unseen_category,
-        "rule": ("one row per patient, first in stored order; complete cases on age and sex, "
-                 "nothing imputed; treatment arm overwritten with the Stupp level; a "
-                 "categorical value unseen in the TCGA fit is excluded, never coded as the "
-                 "reference level"),
+        "rule": ("one row per patient, the row of the batch that made the patient eligible; "
+                 "complete cases on age and sex, nothing imputed; treatment arm overwritten "
+                 "with the Stupp level; a categorical value unseen in the TCGA fit is "
+                 "excluded, never coded as the reference level"),
     }
     return frame, design, flow
 
 
 def build_scorers(expression: pd.DataFrame, clinical: pd.DataFrame, patient_ids: list[str],
-                  params: ParameterSet, module, fitted, scorer_factory,
-                  reference_path: Path | None = None) -> tuple[dict, dict]:
+                  batch_of: dict[str, str], params: ParameterSet, module, fitted,
+                  scorer_factory, reference_path: Path | None = None) -> tuple[dict, dict]:
     """One scorer per scorable patient. Returns (scorers, provenance)."""
     reference_path = Path(reference_path or delivery.DEFAULT_REFERENCE)
     reference = delivery.load_tropism_reference(reference_path)
@@ -183,7 +221,8 @@ def build_scorers(expression: pd.DataFrame, clinical: pd.DataFrame, patient_ids:
             f"{SCALE!r}; standardising across scales would shift every patient's score")
 
     arm_level = params.stupp_arm_level
-    frame, design, flow = scorable_frame(clinical, patient_ids, module, fitted, arm_level)
+    frame, design, flow = scorable_frame(
+        clinical, patient_ids, batch_of, module, fitted, arm_level)
     scored = frame["patient_id"].tolist()
 
     expression = expression.copy()
@@ -194,8 +233,14 @@ def build_scorers(expression: pd.DataFrame, clinical: pd.DataFrame, patient_ids:
     if no_expression:
         raise ValueError(f"{len(no_expression)} scored patients have no expression column")
     expression = expression[scored]
+    if not np.isfinite(expression.to_numpy(dtype=float)).all():
+        # A missing value would drop that gene from that patient's tropism panel without a
+        # word (item 11(p.3)), so a non-finite expression value stops the run.
+        raise ValueError("the expression matrix holds a missing or non-finite value")
 
     log_hazard = fitted.model.predict_log_hazard(design)
+    if not np.isfinite(np.asarray(log_hazard, dtype=float)).all():
+        raise ValueError("a predicted log hazard is not finite")
     grid = rs.time_grid(params)
     cumhaz = fitted.model.baseline_cumulative_hazard(grid)
     lp_by_patient = dict(zip(scored, (float(v) for v in log_hazard)))

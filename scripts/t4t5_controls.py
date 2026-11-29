@@ -142,19 +142,45 @@ def control_no_modifier(params: ParameterSet, n_patients: int = 20,
                         budget: int = 60) -> dict:
     """With every modifier at zero the optimiser's answer cannot vary by patient."""
     rng = np.random.default_rng(11)
-    chosen = []
-    for _ in range(n_patients):
+    chosen, union_one_seed, union_per_seed = [], set(), set()
+    sizes_one_seed, sizes_per_seed = [], []
+    for index in range(n_patients):
         scorer = _synthetic_scorer(params, rng, flat_modifiers=True)
         # The patient's tropism still varies, so hold it flat too: the control is about the
         # response surface having no patient-specific term left, not about the carrier.
         scorer.tropism = {carrier: 0.0 for carrier in CELL_TYPES}
         result = gp_ei_optimize(scorer.rmst, budget=budget, seed=7)
         chosen.append(_distinctness(result.best_config))
+        keys = _top_k_keys(result)
+        union_one_seed |= keys
+        sizes_one_seed.append(len(keys))
+        # The evaluation gives each patient their own seed (42 + position), so the null
+        # value of the registered metric is measured that way as well.
+        keys = _top_k_keys(gp_ei_optimize(scorer.rmst, budget=budget, seed=42 + index))
+        union_per_seed |= keys
+        sizes_per_seed.append(len(keys))
     distinct = sorted(set(chosen))
     ok = len(distinct) == 1
     return {"control": "no_modifier", "must_yield": "distinct-configuration count of 1",
+            "counted_as": "each patient's single best configuration",
             "n_patients": n_patients, "n_distinct": len(distinct),
-            "distinct": [list(d) for d in distinct], "passed": ok}
+            "distinct": [list(d) for d in distinct], "passed": ok,
+            # Recorded 2026-11-28 after the secondary review (finding F2). T4's registered
+            # metric is not the count above: it is the number of distinct configurations
+            # across the patients' TOP FIVE, and one patient's own top five already holds
+            # more than one. This is that metric in a setting where no patient-specific
+            # term exists, so it is the value T4's result has to be read against.
+            "registered_t4_metric_in_this_null_setting": {
+                "one_seed_for_every_patient": len(union_one_seed),
+                "a_seed_per_patient_as_the_evaluation_uses": len(union_per_seed),
+                "distinct_in_one_patients_top5_one_seed": sizes_one_seed,
+                "distinct_in_one_patients_top5_seed_per_patient": sizes_per_seed,
+                "registered_threshold": 3,
+                "reading": ("with every modifier and tropism score at zero, nothing "
+                            "distinguishes one patient from another, so any count above 1 "
+                            "here is spread within a top five and optimiser variation, not "
+                            "personalisation"),
+            }}
 
 
 # --- (ii) null-payload -------------------------------------------------------------------
