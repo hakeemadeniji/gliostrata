@@ -1002,6 +1002,72 @@ before the label distribution was known and is wrong for this set.
 
 With these two reads, CGGA has been read four times by a model: the two T2 rows recorded
 in section 2.3, before the deposit, and these two, after it. T4 and T5 remain.
+(T4 and T5 were read on 2026-11-29; their outcome is in section 2.6.)
+
+### 2.6 Outcome of T4 and T5, recorded after the read (2026-11-29)
+
+> This subsection is a record of results, not part of the registered specification. It
+> changes no threshold, no decisive bound and no decision rule. The read was made once,
+> after the deposit and after the freeze of item 11, through the read guard (access ledger
+> entries 26 to 29, one per registered metric, for the one read). Parameter file SHA-256
+> `8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d`, as frozen.
+
+**What every number below is conditional on (item 11(g), (h), (i.1)).** The survival model
+behind each baseline is variant 2, which **failed external validation** (C-index 0.5385,
+95% CI 0.4994 to 0.5807; Brier 0.2617; section 2.3) and whose proportional-hazards test
+rejects for age (section 2.5). The delivery layer is **declared uncalibrated**. The
+efficacy prior is rodent survival translated by an **assumed** factor of 0.5, and CAR's
+rests on a single study (CAR is the payload with fewer
+than three). These are predictions of a registered model, not measurements of benefit.
+
+**Who was scored.** All 218 patients of the sealed partition. None lacked age
+or sex and none carried a category unseen in TCGA. 28
+patients also had a record in the microarray batch; under item 11(p.4) that record was
+ignored and the RNA-seq record used. The T4 fifty are the first fifty by sorted id, all
+scored. Relative to the frozen TCGA reference, the cohort's standardised scores were:
+mesenchymal-like mean -0.73 (SD 1.62, range -6.59 to
+1.30, 26 patients beyond 3 SD); immune mean
+-0.27 (SD 1.16, 3 beyond 3 SD); tropism mean
+-0.28 for the neural stem cell panel and 0.43
+for the mesenchymal one. Nothing was re-centred on the cohort.
+
+**T4 personalisation (distinct configurations in the top five >= 3): PASS.** The count is
+9, bootstrap 95% interval 5 to
+9; the decisive lower bound is 5. *Read against
+its null value, as item 4(a) requires:* with nothing distinguishing one patient from
+another the same count read 4 with one seed and
+3 with a seed per patient, over
+20 synthetic patients. The lower bound here exceeds both. The
+count of distinct single best configurations is 3,
+against 1 in the null setting. So the threshold is met, and by more than the count's
+behaviour without personalisation would produce, though the margin over the null is small
+and the null was measured on 20 patients, not 50.
+
+**T4 optimiser (regret reduction >= 25%, Wilcoxon p < 0.01): PASS, and saturated.** The
+metric is 100.0% with a degenerate interval of
+100.0 to 100.0; the two-sided
+signed-rank p-value is 1.8e-15; no patient was tied. *As item 5 recorded
+before the read, this value could not have been otherwise once GP-EI attained the best
+value for every patient, which it did.* The quantity that does not saturate is the mean
+advantage of GP-EI over random search: **0.21 months** of
+predicted 24-month RMST. No surrogate fit failed in any run.
+
+**T5 end-to-end success (fraction with a gain >= 3 months, >= 0.50): FAIL.** 0
+of 218 patients reach 3 months; the fraction is
+0.00 with a 95% interval of 0.00 to
+0.00. The mean predicted gain of the configuration chosen for each
+patient is **0.51 months** (median 0.48, range
+-0.07 to 1.24). No patient comes within 1.8
+months of the bar. Item 11(i.6) said before the read that the registered efficacy rule was
+expected to place T5 below its 3-month bar; it did.
+
+**T5 safety (predicted harm <= 0.10, 95% upper bound <= 0.15): PASS.** 9 of
+218 patients have a best available configuration whose predicted gain is
+below zero: 0.041, 95% interval 0.014 to
+0.069. For those patients every configuration the optimiser evaluated is
+predicted to do worse than standard therapy (the lowest gain is -0.07 months).
+
+**The configurations chosen** (carrier and payload of each patient's best): MSC with combo for 127, iPSC-NSC with CAR for 79, HB1_F3_line with prodrug_enzyme for 9, iPSC-NSC with prodrug_enzyme for 3.
 
 ## 3. Analysis plan
 
@@ -1424,6 +1490,7 @@ threshold-table checksum plus the partition manifests are what make it a checkab
 | 2026-11-28 | Header (the deposit recorded; no rule changed) | Entered the OSF registration DOI `10.17605/OSF.IO/H9YT3` and the date of registration, 2026-11-27 (shown on the registration page as "Nov 27, 2026, 2:13 PM"), in the header and in `configs/registration.yaml`, with the registered commit `c7d7a955427a374ef3aec1d8a3718f8497ee459d` (tag `prereg-deposit`). The header's status line changes from draft to deposited. No threshold, decisive bound, decision rule, partition, seed, analysis budget or analysis plan changed. | The registration was submitted on 2026-11-27 with no embargo and became public with its DOI. Recording the DOI is what the read guard waits for: until this entry no read of the external cohort that inspects values was possible. The rows above this one dated 2026-11-27 and 2026-11-28 were made after the submission and before this entry; each says so, and none followed a read made under the registration, because there had been none. | **No further read.** CGGA had been read twice before the deposit, both for registered rows of T2, as section 5 states. No read has been made between the submission and this entry: the ledger's value reads are those two. |
 | 2026-11-28 | 2.2 item 11(e), (m) and (n) (**the T4/T5 freeze**) | **Made after the deposit was recorded in the entry above, and before any T4 or T5 read of CGGA.** The survival model, the delivery module, the response surface and the toxicity term are frozen. (1) Parameter file `configs/response_surface_v1.yaml`, now `frozen: true`: SHA-256 `8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d`. (2) Standardisation reference `configs/response_surface_v1_tropism_reference.json`: SHA-256 `3a1380b2bfe9e98e92a3ccfb3da6c0ebf20ac71e5455f28106a03f4e90c98e43`. (3) Survival model: variant 2 (age, sex, treatment arm), `CoxPHModel` with Breslow ties, fitted on 570 TCGA patients with 472 events; it is fixed by the data it is fitted on, whose SHA-256 values are design matrix `c15a381cd1cd763507e9207f400bf62ef0ad46c2f84e1124f77ea3daa000976e`, times `56006d6d39dc246eb482bb4fbd66221c63943d67163de4e1a28afa6a469506df` and events `b0c1fed431accca9bd92d20d4b3674e434858aad8df18dbc98323229afc530d0`; fitted hazard ratios age 1.03262, sex F 0.81362, MonoTherapy 1.532981, NoAdjuvant 0.583641, against the reference level ChemoRadiation. The freeze edit changed no parameter: all 189 values in the file were compared before and after, and what changed is the status flag, a date and commentary that was true of the draft only. The four controls of item 11(o) and the dry run of section 3.8 were re-run on the frozen file and pass; both result files record the checksum in (1). **The freeze is made before T3's decision date of 2027-01-08.** Item 8 set that date early so that the freeze could be made knowing T3's status; it is made without knowing it. The consequence is that the four delivery parameters item 11(h) said T3 data could calibrate stay assumed for T4 and T5 whatever T3 returns. T3 data, if it arrives, decides T3's own two rows and is reported beside T4 and T5 as a sensitivity analysis; it does not enter them. No threshold, decisive bound, decision rule, partition, seed or analysis budget changed. | Everything the freeze needs was built, reviewed and rehearsed, and freezing now removes any room to adjust the model while the other registered reads come in. Item 11(h) already declares the delivery layer uncalibrated whatever T3 returns and says T4 and T5 are not deferred for T3, so the early freeze gives up an option the registration held open, and does not break a rule; it is recorded because item 8's stated intent was otherwise. Chosen by the project lead from written options that included waiting for T3's decision date. | **No.** No T4 or T5 read has been made. The ledger's value reads are the two T2 reads made before the deposit. |
 | 2026-11-29 | 2.5 added (two results recorded; nothing changed) | Recorded the outcomes of the first two reads made under the deposited registration, each through the read guard and each made once: T2's improvement row (ledger entry 24) is **FAIL** (difference -0.0087, 95% CI -0.0762 to +0.0587, against a required 0.03; 210 of 218 patients scored), and T1's subtype row (ledger entry 25) is **FAIL** (accuracy 0.8796, exact 95% lower bound 0.8030, against a required 0.88; 108 patients). The result files are `data/results/t2_comparator/improvement_row.json` and `data/results/t1/subtype_accuracy.json`. No threshold, decisive bound, decision rule, partition, seed or analysis budget changed, before or after either read. | A result is recorded in the registration on the day it is read so that nothing about how it is reported can be decided later with the number in view. Both are negative and both are reported as registered. One thing the T2 read showed bears on text written earlier: 8 of the 218 patients lacked a variant 2 feature under T2's row rule, so the claim once made in item 11(g), that every one of the 218 has age, sex and arm, and withdrawn on 2026-11-28 as unverified, was also untrue. | **Yes, by these two reads, and only by them.** Each was the registered read of its row. The T4/T5 freeze and every amendment above this row were entered before either read; nothing in section 2, 3, 4 or 6 has been changed since. |
+| 2026-11-29 | 2.6 added (the T4 and T5 results recorded; nothing changed) | Recorded the outcome of the registered T4/T5 read (ledger entries 26 to 29; one read, declared once per registered metric), made on the frozen model. **T4 personalisation: PASS** (count 9, lower bound 5, against 3; null value 3 to 4). **T4 optimiser: PASS, saturated** (100%, mean advantage 0.21 months). **T5 success: FAIL** (0 of 218 at 3 months; mean gain 0.51 months). **T5 safety: PASS** (harm 0.041, upper bound 0.069). All 218 patients were scored. The result file is `data/results/cgga/t4t5_endtoend.json`. No threshold, decisive bound, decision rule, partition, seed or analysis budget changed, before or after the read. | Recorded on the day of the read, with the disclosures the registration attached to these rows before it: the regret metric's saturation (item 5), the personalisation count's null value (item 4), the single-study CAR prior (item 11(i.7)), the failed external validation of the survival model and the uncalibrated delivery layer (item 11(g), (h)). Two of the three passes are of thresholds the registration had already said were weak tests, and they are reported as such. The IDH subgroup of section 3.6 is exploratory and has not been run. | **Yes, by this read, and only by it.** It was the registered read of these four rows. The freeze and every amendment to item 11 were entered before it. |
 
 ---
 

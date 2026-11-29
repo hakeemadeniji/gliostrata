@@ -1,0 +1,4155 @@
+{
+ "what": "T4 and T5 end-to-end evaluation",
+ "registered_under": "docs/preregistration.md 2.2 items 4, 5, 7 and 11",
+ "run_at_utc": "2026-11-29T08:25:05Z",
+ "synthetic": false,
+ "exercised_loader": true,
+ "parameter_file": "configs/response_surface_v1.yaml",
+ "parameter_sha256": "8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d",
+ "parameters_frozen": true,
+ "code_sha256": {
+  "scripts/t4t5_evaluate.py": "8c80427b8d3fc490c6776e1dd51d757191c4447d5564ceaecdf2184863761c8f",
+  "scripts/t4t5_controls.py": "41e95b30e0e22ce1a4bae52c34811a48037eec8c4f92f5693c7dcf87340e94be",
+  "src/gliostrata/evaluation/t4t5_cohort.py": "e6bfd488e8807465dd9a324af614e865fff19d4c136c765934869eec704f5c38"
+ },
+ "budget_per_patient_per_method": 60,
+ "cohort": {
+  "n_partition": 218,
+  "n_scored": 218,
+  "n_patients_with_a_row_in_another_batch": 28,
+  "n_rows_from_another_batch_ignored": 28,
+  "n_repeated_rows_within_the_eligible_batch_dropped": 0,
+  "n_excluded_missing_age_or_sex": 0,
+  "excluded_missing_age_or_sex": [],
+  "n_excluded_category_unseen_in_tcga": 0,
+  "excluded_category_unseen_in_tcga": [],
+  "rule": "one row per patient, the row of the batch that made the patient eligible; complete cases on age and sex, nothing imputed; treatment arm overwritten with the Stupp level; a categorical value unseen in the TCGA fit is excluded, never coded as the reference level",
+  "scored_patient_ids": [
+   "CGGA_1001",
+   "CGGA_1007",
+   "CGGA_1008",
+   "CGGA_1011",
+   "CGGA_1015",
+   "CGGA_1017",
+   "CGGA_1023",
+   "CGGA_1024",
+   "CGGA_1026",
+   "CGGA_1035",
+   "CGGA_1036",
+   "CGGA_1039",
+   "CGGA_1041",
+   "CGGA_1045",
+   "CGGA_1049",
+   "CGGA_1053",
+   "CGGA_1070",
+   "CGGA_1072",
+   "CGGA_1073",
+   "CGGA_1074",
+   "CGGA_1075",
+   "CGGA_1077",
+   "CGGA_1083",
+   "CGGA_1086",
+   "CGGA_1091",
+   "CGGA_1103",
+   "CGGA_1106",
+   "CGGA_1109",
+   "CGGA_1114",
+   "CGGA_1124",
+   "CGGA_1134",
+   "CGGA_1135",
+   "CGGA_1138",
+   "CGGA_1139",
+   "CGGA_1142",
+   "CGGA_1171",
+   "CGGA_1172",
+   "CGGA_1180",
+   "CGGA_1214",
+   "CGGA_1216",
+   "CGGA_1219",
+   "CGGA_1224",
+   "CGGA_1234",
+   "CGGA_1236",
+   "CGGA_1237",
+   "CGGA_1240",
+   "CGGA_1251",
+   "CGGA_1256",
+   "CGGA_1258",
+   "CGGA_1270",
+   "CGGA_1275",
+   "CGGA_1282",
+   "CGGA_1287",
+   "CGGA_1299",
+   "CGGA_1313",
+   "CGGA_1314",
+   "CGGA_1320",
+   "CGGA_1326",
+   "CGGA_1332",
+   "CGGA_1338",
+   "CGGA_1342",
+   "CGGA_1353",
+   "CGGA_1354",
+   "CGGA_1365",
+   "CGGA_1371",
+   "CGGA_1378",
+   "CGGA_1380",
+   "CGGA_1382",
+   "CGGA_1384",
+   "CGGA_139",
+   "CGGA_1391",
+   "CGGA_1392",
+   "CGGA_1402",
+   "CGGA_1403",
+   "CGGA_1409",
+   "CGGA_1410",
+   "CGGA_1418",
+   "CGGA_1420",
+   "CGGA_1422",
+   "CGGA_1425",
+   "CGGA_1426",
+   "CGGA_1433",
+   "CGGA_1441",
+   "CGGA_1444",
+   "CGGA_1451",
+   "CGGA_1452",
+   "CGGA_1457",
+   "CGGA_1461",
+   "CGGA_1462",
+   "CGGA_1467",
+   "CGGA_1472",
+   "CGGA_1476",
+   "CGGA_1478",
+   "CGGA_1481",
+   "CGGA_1486",
+   "CGGA_1491",
+   "CGGA_1494",
+   "CGGA_1500",
+   "CGGA_1501",
+   "CGGA_1503",
+   "CGGA_1521",
+   "CGGA_1529",
+   "CGGA_1534",
+   "CGGA_1537",
+   "CGGA_1539",
+   "CGGA_1542",
+   "CGGA_1543",
+   "CGGA_1546",
+   "CGGA_1548",
+   "CGGA_1551",
+   "CGGA_1559",
+   "CGGA_1560",
+   "CGGA_1564",
+   "CGGA_1571",
+   "CGGA_1586",
+   "CGGA_1595",
+   "CGGA_1596",
+   "CGGA_1597",
+   "CGGA_1601",
+   "CGGA_1612",
+   "CGGA_1613",
+   "CGGA_1626",
+   "CGGA_1634",
+   "CGGA_1635",
+   "CGGA_1644",
+   "CGGA_1650",
+   "CGGA_1666",
+   "CGGA_1678",
+   "CGGA_1681",
+   "CGGA_1687",
+   "CGGA_1690",
+   "CGGA_1694",
+   "CGGA_1698",
+   "CGGA_1699",
+   "CGGA_1706",
+   "CGGA_1708",
+   "CGGA_1709",
+   "CGGA_1713",
+   "CGGA_1722",
+   "CGGA_1727",
+   "CGGA_1728",
+   "CGGA_1735",
+   "CGGA_1736",
+   "CGGA_1740",
+   "CGGA_1744",
+   "CGGA_1749",
+   "CGGA_1750",
+   "CGGA_1758",
+   "CGGA_1764",
+   "CGGA_1767",
+   "CGGA_1769",
+   "CGGA_1780",
+   "CGGA_1807",
+   "CGGA_1812",
+   "CGGA_1817",
+   "CGGA_1819",
+   "CGGA_1826",
+   "CGGA_1833",
+   "CGGA_1840",
+   "CGGA_1866",
+   "CGGA_1870",
+   "CGGA_1901",
+   "CGGA_274",
+   "CGGA_342",
+   "CGGA_413",
+   "CGGA_483",
+   "CGGA_491",
+   "CGGA_494",
+   "CGGA_499",
+   "CGGA_509",
+   "CGGA_525",
+   "CGGA_604",
+   "CGGA_658",
+   "CGGA_676",
+   "CGGA_679",
+   "CGGA_680",
+   "CGGA_700",
+   "CGGA_710",
+   "CGGA_731",
+   "CGGA_747",
+   "CGGA_759",
+   "CGGA_761",
+   "CGGA_782",
+   "CGGA_789",
+   "CGGA_802",
+   "CGGA_804",
+   "CGGA_808",
+   "CGGA_831",
+   "CGGA_837",
+   "CGGA_842",
+   "CGGA_848",
+   "CGGA_850",
+   "CGGA_859",
+   "CGGA_876",
+   "CGGA_878",
+   "CGGA_902",
+   "CGGA_D03",
+   "CGGA_D09",
+   "CGGA_D30",
+   "CGGA_D35",
+   "CGGA_D37",
+   "CGGA_D57",
+   "CGGA_P100",
+   "CGGA_P102",
+   "CGGA_P112",
+   "CGGA_P116",
+   "CGGA_P136",
+   "CGGA_P143",
+   "CGGA_P15",
+   "CGGA_P160",
+   "CGGA_P164",
+   "CGGA_P178",
+   "CGGA_P180",
+   "CGGA_P205",
+   "CGGA_P22",
+   "CGGA_P25",
+   "CGGA_P28",
+   "CGGA_P609"
+  ],
+  "expression_scale": "log2(CPM + 1)",
+  "standardised_score_summary": {
+   "tropism": {
+    "iPSC-NSC": {
+     "n": 218,
+     "mean": -0.27881462217144937,
+     "sd": 1.0586691534414008,
+     "min": -3.0690957336203817,
+     "max": 1.9230127758495112,
+     "n_beyond_3_sd": 1
+    },
+    "MSC": {
+     "n": 218,
+     "mean": 0.42878569290591795,
+     "sd": 1.2933914937765691,
+     "min": -3.5487614820865026,
+     "max": 2.6398106838694226,
+     "n_beyond_3_sd": 6
+    },
+    "HB1_F3_line": {
+     "n": 218,
+     "mean": -0.27881462217144937,
+     "sd": 1.0586691534414008,
+     "min": -3.0690957336203817,
+     "max": 1.9230127758495112,
+     "n_beyond_3_sd": 1
+    }
+   },
+   "modifiers": {
+    "mes_like_slope_per_sd": {
+     "n": 218,
+     "mean": -0.7311743018594015,
+     "sd": 1.6180389044070118,
+     "min": -6.585591327310219,
+     "max": 1.2957808041871361,
+     "n_beyond_3_sd": 26
+    },
+    "immune_tme_slope_per_sd": {
+     "n": 218,
+     "mean": -0.26689090562382956,
+     "sd": 1.1570542813997304,
+     "min": -3.6700486488672888,
+     "max": 1.9663973102260865,
+     "n_beyond_3_sd": 3
+    }
+   },
+   "reading": "z against the frozen TCGA reference. Descriptive only: no score is re-centred, clipped or rescaled on the cohort being scored."
+  },
+  "modifier_rule": "raw single-sample ssGSEA enrichment score of the MES-like and immune signatures, z-scored against the frozen TCGA reference; never a cohort-relative fraction",
+  "standardised_against": {
+   "file": "configs/response_surface_v1_tropism_reference.json",
+   "sha256": "3a1380b2bfe9e98e92a3ccfb3da6c0ebf20ac71e5455f28106a03f4e90c98e43"
+  },
+  "survival_model": {
+   "features": [
+    "age",
+    "sex",
+    "treatment_arm"
+   ],
+   "n_fit": 570,
+   "internal_cindex": 0.6520385967289122,
+   "stupp_arm_level": "ChemoRadiation"
+  },
+  "n_universe_genes": 33212,
+  "n_duplicate_symbol_rows_summed": 0,
+  "scale": "log2(CPM + 1)"
+ },
+ "t4": {
+  "n_patients": 50,
+  "distinct_configs_top5": 9,
+  "distinct_ci": [
+   5,
+   9
+  ],
+  "distinct_best_only": 3,
+  "mean_regret_gp": 0.0,
+  "mean_regret_random": 0.2131438159446458,
+  "regret_reduction_pct": 100.0,
+  "regret_reduction_ci": [
+   100.0,
+   100.0
+  ],
+  "n_bootstrap_resamples_undefined": 0,
+  "regret_saturated": true,
+  "gp_won_every_patient": true,
+  "mean_advantage_months": 0.2131438159446458,
+  "wilcoxon_p": 1.7763568394002505e-15,
+  "n_tied_both_zero": 0,
+  "tie_rule_breached": false,
+  "n_surrogate_failures": 0,
+  "n_registered_fifty": 50,
+  "n_of_the_fifty_unscorable_not_replaced": 0
+ },
+ "t5": {
+  "n_patients": 218,
+  "success_fraction": 0.0,
+  "success_ci": [
+   0.0,
+   0.0
+  ],
+  "harm_fraction": 0.04128440366972477,
+  "harm_ci": [
+   0.013761467889908258,
+   0.06880733944954129
+  ],
+  "mean_gain_months": 0.5114509251968006,
+  "n_surrogate_failures": 0
+ },
+ "t4_per_patient": [
+  {
+   "patient_id": "CGGA_1001",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.2990111172568497,
+   "advantage_months": 0.2990111172568497
+  },
+  {
+   "patient_id": "CGGA_1007",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.26799828271104786,
+   "advantage_months": 0.26799828271104786
+  },
+  {
+   "patient_id": "CGGA_1008",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.0984767912617528,
+   "advantage_months": 0.0984767912617528
+  },
+  {
+   "patient_id": "CGGA_1011",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.04896182924727199,
+   "advantage_months": 0.04896182924727199
+  },
+  {
+   "patient_id": "CGGA_1015",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.321112269418963,
+   "advantage_months": 0.321112269418963
+  },
+  {
+   "patient_id": "CGGA_1017",
+   "top5": [
+    [
+     "HB1_F3_line",
+     "prodrug_enzyme",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "prodrug_enzyme",
+     6
+    ],
+    [
+     "iPSC-NSC",
+     "prodrug_enzyme",
+     8
+    ]
+   ],
+   "best": [
+    "HB1_F3_line",
+    "prodrug_enzyme",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.006400834713691239,
+   "advantage_months": 0.006400834713691239
+  },
+  {
+   "patient_id": "CGGA_1023",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.2010237779496169,
+   "advantage_months": 0.2010237779496169
+  },
+  {
+   "patient_id": "CGGA_1024",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.17394670416024383,
+   "advantage_months": 0.17394670416024383
+  },
+  {
+   "patient_id": "CGGA_1026",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.33394593788121973,
+   "advantage_months": 0.33394593788121973
+  },
+  {
+   "patient_id": "CGGA_1035",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.3386447044875851,
+   "advantage_months": 0.3386447044875851
+  },
+  {
+   "patient_id": "CGGA_1036",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.13516367462803203,
+   "advantage_months": 0.13516367462803203
+  },
+  {
+   "patient_id": "CGGA_1039",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.153953876933123,
+   "advantage_months": 0.153953876933123
+  },
+  {
+   "patient_id": "CGGA_1041",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.09324088179942436,
+   "advantage_months": 0.09324088179942436
+  },
+  {
+   "patient_id": "CGGA_1045",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.2597645207332402,
+   "advantage_months": 0.2597645207332402
+  },
+  {
+   "patient_id": "CGGA_1049",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.5985552876824691,
+   "advantage_months": 0.5985552876824691
+  },
+  {
+   "patient_id": "CGGA_1053",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.4173318608099379,
+   "advantage_months": 0.4173318608099379
+  },
+  {
+   "patient_id": "CGGA_1070",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     6
+    ],
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.23915698563166998,
+   "advantage_months": 0.23915698563166998
+  },
+  {
+   "patient_id": "CGGA_1072",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     6
+    ],
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.029296357400852457,
+   "advantage_months": 0.029296357400852457
+  },
+  {
+   "patient_id": "CGGA_1073",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.12659454159335937,
+   "advantage_months": 0.12659454159335937
+  },
+  {
+   "patient_id": "CGGA_1074",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     6
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.12516498676527021,
+   "advantage_months": 0.12516498676527021
+  },
+  {
+   "patient_id": "CGGA_1075",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.19334634587787036,
+   "advantage_months": 0.19334634587787036
+  },
+  {
+   "patient_id": "CGGA_1077",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.5878819047435258,
+   "advantage_months": 0.5878819047435258
+  },
+  {
+   "patient_id": "CGGA_1083",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.3424934500630368,
+   "advantage_months": 0.3424934500630368
+  },
+  {
+   "patient_id": "CGGA_1086",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.226393150642215,
+   "advantage_months": 0.226393150642215
+  },
+  {
+   "patient_id": "CGGA_1091",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.17388448365813858,
+   "advantage_months": 0.17388448365813858
+  },
+  {
+   "patient_id": "CGGA_1103",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.05217813302700591,
+   "advantage_months": 0.05217813302700591
+  },
+  {
+   "patient_id": "CGGA_1106",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.36021102536662397,
+   "advantage_months": 0.36021102536662397
+  },
+  {
+   "patient_id": "CGGA_1109",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     6
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.1504964241126494,
+   "advantage_months": 0.1504964241126494
+  },
+  {
+   "patient_id": "CGGA_1114",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.28998206599557186,
+   "advantage_months": 0.28998206599557186
+  },
+  {
+   "patient_id": "CGGA_1124",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.3687206838210173,
+   "advantage_months": 0.3687206838210173
+  },
+  {
+   "patient_id": "CGGA_1134",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.19130159753067133,
+   "advantage_months": 0.19130159753067133
+  },
+  {
+   "patient_id": "CGGA_1135",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.11672320451014428,
+   "advantage_months": 0.11672320451014428
+  },
+  {
+   "patient_id": "CGGA_1138",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.023268406632199756,
+   "advantage_months": 0.023268406632199756
+  },
+  {
+   "patient_id": "CGGA_1139",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.09274286706349955,
+   "advantage_months": 0.09274286706349955
+  },
+  {
+   "patient_id": "CGGA_1142",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     6
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.18742792235418726,
+   "advantage_months": 0.18742792235418726
+  },
+  {
+   "patient_id": "CGGA_1171",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.24178135858916505,
+   "advantage_months": 0.24178135858916505
+  },
+  {
+   "patient_id": "CGGA_1172",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.035486759118775524,
+   "advantage_months": 0.035486759118775524
+  },
+  {
+   "patient_id": "CGGA_1180",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.3902967861074451,
+   "advantage_months": 0.3902967861074451
+  },
+  {
+   "patient_id": "CGGA_1214",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.13715727634899366,
+   "advantage_months": 0.13715727634899366
+  },
+  {
+   "patient_id": "CGGA_1216",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.2290382130985229,
+   "advantage_months": 0.2290382130985229
+  },
+  {
+   "patient_id": "CGGA_1219",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.015940871813914015,
+   "advantage_months": 0.015940871813914015
+  },
+  {
+   "patient_id": "CGGA_1224",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.39410904337321995,
+   "advantage_months": 0.39410904337321995
+  },
+  {
+   "patient_id": "CGGA_1234",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.12866693912356908,
+   "advantage_months": 0.12866693912356908
+  },
+  {
+   "patient_id": "CGGA_1236",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.003995040766728408,
+   "advantage_months": 0.003995040766728408
+  },
+  {
+   "patient_id": "CGGA_1237",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.2553576137840263,
+   "advantage_months": 0.2553576137840263
+  },
+  {
+   "patient_id": "CGGA_1240",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     7
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.2546342776980737,
+   "advantage_months": 0.2546342776980737
+  },
+  {
+   "patient_id": "CGGA_1251",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.11214302410040844,
+   "advantage_months": 0.11214302410040844
+  },
+  {
+   "patient_id": "CGGA_1256",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.26622406489541106,
+   "advantage_months": 0.26622406489541106
+  },
+  {
+   "patient_id": "CGGA_1258",
+   "top5": [
+    [
+     "MSC",
+     "combo",
+     7
+    ],
+    [
+     "MSC",
+     "combo",
+     8
+    ],
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "MSC",
+    "combo",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.30199371059369184,
+   "advantage_months": 0.30199371059369184
+  },
+  {
+   "patient_id": "CGGA_1270",
+   "top5": [
+    [
+     "iPSC-NSC",
+     "CAR",
+     8
+    ]
+   ],
+   "best": [
+    "iPSC-NSC",
+    "CAR",
+    8
+   ],
+   "regret_gp": 0.0,
+   "regret_random": 0.2655689293563661,
+   "advantage_months": 0.2655689293563661
+  }
+ ],
+ "t5_per_patient": [
+  {
+   "patient_id": "CGGA_1001",
+   "gain_months": 0.5183899936049983,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1007",
+   "gain_months": 0.5295014701079541,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 44452923,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1008",
+   "gain_months": 0.4532817683252137,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 42658124,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1011",
+   "gain_months": 0.628292608722969,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1015",
+   "gain_months": 1.2348582564148405,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1017",
+   "gain_months": -0.021834708411784476,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1023",
+   "gain_months": 0.46034289894002,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 44246643,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1024",
+   "gain_months": 0.7472008799316114,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49192216,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1026",
+   "gain_months": 0.520039725472099,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 44144809,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1035",
+   "gain_months": 1.1046550793939094,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1036",
+   "gain_months": 0.6294547449416719,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1039",
+   "gain_months": 0.2753411830076473,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 45416338,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1041",
+   "gain_months": 0.09306346372417806,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 27182234,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1045",
+   "gain_months": 0.9948882628323599,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1049",
+   "gain_months": 0.8695099594737972,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1053",
+   "gain_months": 0.8967829480336835,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1070",
+   "gain_months": 0.5455427258516181,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1072",
+   "gain_months": 0.2594337965484286,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37940097,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1073",
+   "gain_months": 0.6243668801166926,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1074",
+   "gain_months": 0.8337861000246622,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1075",
+   "gain_months": 0.8744947521253099,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1077",
+   "gain_months": 0.8660239776897889,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1083",
+   "gain_months": 0.9918281124142894,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1086",
+   "gain_months": 0.341822327154917,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 40711001,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1091",
+   "gain_months": 0.6314798654067495,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 48349468,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1103",
+   "gain_months": 0.17367263965650892,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 36684902,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1106",
+   "gain_months": 0.698330719907986,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1109",
+   "gain_months": 0.33239975326962323,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 41586630,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1114",
+   "gain_months": 0.9379813840488396,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1124",
+   "gain_months": 1.0648040413852122,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1134",
+   "gain_months": 0.9396871554950046,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1135",
+   "gain_months": 0.6347276514237343,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1138",
+   "gain_months": 0.18969550432897186,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 32916360,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1139",
+   "gain_months": 0.36340449266073627,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41324067,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1142",
+   "gain_months": 0.34931501543175614,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 43201464,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1171",
+   "gain_months": 0.6918822577403816,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1172",
+   "gain_months": 0.4083623083796013,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 46470776,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1180",
+   "gain_months": 0.7175043465221691,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1214",
+   "gain_months": 0.42102023684356027,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 41567741,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1216",
+   "gain_months": 0.46365565130143693,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 42820381,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1219",
+   "gain_months": 0.20919313977563192,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 35143646,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1224",
+   "gain_months": 1.2047323702638444,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1234",
+   "gain_months": 0.5547354478912325,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1236",
+   "gain_months": 0.05388505074033745,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 34559806,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1237",
+   "gain_months": 0.5330088985701238,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 45221602,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1240",
+   "gain_months": 0.7413744591375782,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1251",
+   "gain_months": 0.1928333761260248,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 32534708,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1256",
+   "gain_months": 0.4804660727682091,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 43747481,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1258",
+   "gain_months": 0.568815061076446,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49954818,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1270",
+   "gain_months": 0.9351537524672775,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1275",
+   "gain_months": 0.6111124332916091,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 47202864,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1282",
+   "gain_months": 0.09514405085850086,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 31133363,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1287",
+   "gain_months": 0.14932928641292875,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 30818613,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1299",
+   "gain_months": 0.5795740712635951,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1313",
+   "gain_months": 0.8373177869430464,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1314",
+   "gain_months": 0.2968835496010591,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41576028,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1320",
+   "gain_months": 0.1514685744239408,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 37723396,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1326",
+   "gain_months": 0.5327916041377065,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49989098,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1332",
+   "gain_months": 0.4041453879692014,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 42750240,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1338",
+   "gain_months": 1.0581543002331024,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1342",
+   "gain_months": 1.0504348507530743,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1353",
+   "gain_months": 0.7379567314497013,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1354",
+   "gain_months": 0.518377607107098,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49454387,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1365",
+   "gain_months": 0.26039125974972954,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 36592951,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1371",
+   "gain_months": 0.811599290423727,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1378",
+   "gain_months": 0.05206417366061089,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 26055261,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1380",
+   "gain_months": 0.4275816679203892,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 42537024,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1382",
+   "gain_months": 0.32130254847470674,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 38651545,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1384",
+   "gain_months": 0.20293625271075655,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 33774622,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_139",
+   "gain_months": 0.0072374909295369605,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1391",
+   "gain_months": 0.5658673739199482,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 48364762,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1392",
+   "gain_months": 0.7682054626695045,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49844376,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1402",
+   "gain_months": 0.7407506513820472,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1403",
+   "gain_months": 0.3305618735864293,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 42185377,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1409",
+   "gain_months": 0.09290043705036055,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 31235584,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1410",
+   "gain_months": 0.17259552216188467,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 35260571,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1418",
+   "gain_months": 0.1421965609491913,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 34081648,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1420",
+   "gain_months": 0.13071183963900168,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 30388640,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1422",
+   "gain_months": 0.13898879105263617,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 31223763,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1425",
+   "gain_months": 0.09047019276745516,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 31212683,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1426",
+   "gain_months": 0.4361577005622479,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 48260565,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1433",
+   "gain_months": 0.9077419786054488,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1441",
+   "gain_months": 1.137225585220289,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1444",
+   "gain_months": 0.46568558039456676,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41760515,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1451",
+   "gain_months": 0.8224331027719458,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1452",
+   "gain_months": 0.8941202756682181,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1457",
+   "gain_months": 0.8213053654304225,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1461",
+   "gain_months": 0.5236755790499448,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 46940762,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1462",
+   "gain_months": 0.8107737888744069,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1467",
+   "gain_months": -0.04575813556310848,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 41843037,
+    "n_injection_sites": 7,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1472",
+   "gain_months": 0.26376649597414925,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37900871,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1476",
+   "gain_months": 0.4483486544811921,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 43743463,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1478",
+   "gain_months": 0.3526944847186346,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 39650509,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1481",
+   "gain_months": 0.1903207869428396,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 37848929,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1486",
+   "gain_months": 0.1281062148591161,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 33242684,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1491",
+   "gain_months": 0.22218718326867304,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 38070968,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1494",
+   "gain_months": -0.008088704894642973,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1500",
+   "gain_months": 0.3636320327330935,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41929442,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1501",
+   "gain_months": 0.600840546117066,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 45348441,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1503",
+   "gain_months": 0.4570471900263051,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 43943905,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1521",
+   "gain_months": 0.403334055659462,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 40032088,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1529",
+   "gain_months": 0.14382235527466314,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 30405974,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1534",
+   "gain_months": 0.3875396503992601,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 39831662,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1537",
+   "gain_months": 0.8180576451479826,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49842704,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1539",
+   "gain_months": 0.20877187661659669,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 31595976,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1542",
+   "gain_months": -0.01771576780313211,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1543",
+   "gain_months": 0.7839910894397981,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1546",
+   "gain_months": 0.9934021784155078,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1548",
+   "gain_months": 0.7953259329137481,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1551",
+   "gain_months": 0.8981946432830483,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1559",
+   "gain_months": 0.3182557451028636,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37624080,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1560",
+   "gain_months": 0.19692484676499333,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 34721963,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1564",
+   "gain_months": 0.24953090707109382,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37068080,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1571",
+   "gain_months": 0.2068029632711088,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37219431,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1586",
+   "gain_months": 0.9718002350027852,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1595",
+   "gain_months": 0.16382576565279194,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 32938865,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1596",
+   "gain_months": 0.44386025004220997,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41825909,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1597",
+   "gain_months": 0.9095727188957081,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1601",
+   "gain_months": 0.8791834707845201,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1612",
+   "gain_months": 0.8137904297877849,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1613",
+   "gain_months": 0.902503718959105,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1626",
+   "gain_months": 0.9380865206055731,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1634",
+   "gain_months": 0.4864660003843362,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1635",
+   "gain_months": -0.06604746238086534,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 34534867,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1644",
+   "gain_months": 0.6313549594157202,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49933163,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1650",
+   "gain_months": 0.2259139544843798,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 36676097,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1666",
+   "gain_months": 0.19564536684792522,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 36923459,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1678",
+   "gain_months": 0.18478892163045124,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 35393389,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1681",
+   "gain_months": 0.6383519336177024,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1687",
+   "gain_months": 0.46691377027266867,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1690",
+   "gain_months": 0.791832603433722,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1694",
+   "gain_months": 0.6700113969651866,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49640265,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1698",
+   "gain_months": 0.8020975561880483,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49976436,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1699",
+   "gain_months": -0.04656051898336955,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 35410632,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1706",
+   "gain_months": 1.2443021548725284,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1708",
+   "gain_months": 0.7348420552440782,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1709",
+   "gain_months": 0.6030758621766843,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 47632156,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1713",
+   "gain_months": 0.30558247252136717,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37167766,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1722",
+   "gain_months": 0.2228296827448215,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 38010664,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1727",
+   "gain_months": 0.33495454733929364,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37150237,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1728",
+   "gain_months": 0.39059855559775514,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 37988842,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1735",
+   "gain_months": 0.01061454892570346,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 45654069,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1736",
+   "gain_months": 0.7295167903299724,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1740",
+   "gain_months": -0.006026236889265846,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 21031716,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1744",
+   "gain_months": 0.9161974752811126,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1749",
+   "gain_months": 0.3184989367871829,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41241874,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1750",
+   "gain_months": 0.18036260663545534,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 30953503,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1758",
+   "gain_months": 0.2027909518934905,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 33404621,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1764",
+   "gain_months": 0.3916708150487622,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 38330585,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1767",
+   "gain_months": 0.08812217398275024,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 32406800,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1769",
+   "gain_months": 0.029031614696521046,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 26372566,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1780",
+   "gain_months": 0.0801803219785775,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 27204621,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1807",
+   "gain_months": 0.24621309752789244,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 33641087,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1812",
+   "gain_months": 0.7417434690972549,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1817",
+   "gain_months": 0.6994067983065921,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 48928947,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1819",
+   "gain_months": 0.4031729970176485,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 40861505,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1826",
+   "gain_months": 0.42855925301499553,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41890011,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1833",
+   "gain_months": 0.5441683883174786,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 44599251,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1840",
+   "gain_months": 0.24095267773789963,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 34929510,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1866",
+   "gain_months": 0.30293648157386066,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 36479636,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1870",
+   "gain_months": 0.03248847419247092,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_1901",
+   "gain_months": 1.0773932838135245,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_274",
+   "gain_months": 0.7420557441452083,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_342",
+   "gain_months": 0.5470081394753805,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_413",
+   "gain_months": 0.5275390706681371,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 45381803,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_483",
+   "gain_months": 0.9519515674682868,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_491",
+   "gain_months": 0.1958574867136491,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 38538207,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_494",
+   "gain_months": 0.08440735672256316,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 28515059,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_499",
+   "gain_months": 0.3798399222954636,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 41125931,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_509",
+   "gain_months": 0.28933796343250506,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 39739195,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_525",
+   "gain_months": 1.1600242919459482,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_604",
+   "gain_months": 0.9209226243152493,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_658",
+   "gain_months": 0.6002777490211155,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49773003,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_676",
+   "gain_months": 0.7038821439909704,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 48194286,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_679",
+   "gain_months": 0.8538074273934342,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_680",
+   "gain_months": 0.10224907601043753,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 31598026,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_700",
+   "gain_months": 0.08757976094434383,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 28619056,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_710",
+   "gain_months": 0.5125884693135596,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 48495762,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_731",
+   "gain_months": 0.9167979798073471,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_747",
+   "gain_months": 0.10662510613241949,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 31825040,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_759",
+   "gain_months": 0.29654327693740257,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 40188641,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_761",
+   "gain_months": 0.4882660651078936,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 45158081,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_782",
+   "gain_months": 0.6915180171417497,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_789",
+   "gain_months": 0.9299480414249626,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_802",
+   "gain_months": 0.801793535594399,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_804",
+   "gain_months": 0.39462540115862943,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 42014555,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_808",
+   "gain_months": 0.4490721622809062,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 43943215,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_831",
+   "gain_months": 0.6616431792290847,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_837",
+   "gain_months": 0.6940772485596725,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 45510193,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_842",
+   "gain_months": 1.0846009702924384,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_848",
+   "gain_months": 0.6267761162019365,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49217584,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_850",
+   "gain_months": 0.5372853308007493,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 44939805,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_859",
+   "gain_months": 1.047754373502233,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_876",
+   "gain_months": 1.1411659591502659,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_878",
+   "gain_months": 0.5260942980277505,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 49235812,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_902",
+   "gain_months": 0.6416379599164568,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 47104878,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_D03",
+   "gain_months": 0.5844232427734752,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 48333559,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_D09",
+   "gain_months": 0.45801704747353256,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 44354249,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_D30",
+   "gain_months": 0.8052096046331361,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_D35",
+   "gain_months": 1.184395716617951,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_D37",
+   "gain_months": 1.0742158302598597,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_D57",
+   "gain_months": 0.506446764087233,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P100",
+   "gain_months": 0.48224632995850847,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 44250824,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P102",
+   "gain_months": 0.2961577862583269,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 41393831,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P112",
+   "gain_months": 0.11402149206953105,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 29908667,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P116",
+   "gain_months": 0.05612518200711669,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P136",
+   "gain_months": -0.002039606895877455,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P143",
+   "gain_months": 1.1199319894256945,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P15",
+   "gain_months": 0.31881931617359527,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 35358513,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P160",
+   "gain_months": 1.1116750379301426,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P164",
+   "gain_months": 0.08516369034667548,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 30378291,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P178",
+   "gain_months": -0.014260674674453355,
+   "config": {
+    "cell_type": "HB1_F3_line",
+    "payload": "prodrug_enzyme",
+    "dose_cells": 50000000,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P180",
+   "gain_months": 0.15128491960924606,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 33021124,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P205",
+   "gain_months": 0.11720426412241203,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 31591992,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P22",
+   "gain_months": 0.44963751385065187,
+   "config": {
+    "cell_type": "MSC",
+    "payload": "combo",
+    "dose_cells": 40447551,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P25",
+   "gain_months": 0.4025113068099042,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 44972306,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P28",
+   "gain_months": 0.6723132920709922,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 45488769,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  },
+  {
+   "patient_id": "CGGA_P609",
+   "gain_months": 0.10898268214938511,
+   "config": {
+    "cell_type": "iPSC-NSC",
+    "payload": "CAR",
+    "dose_cells": 36338689,
+    "n_injection_sites": 8,
+    "schedule": "fractionated_x3"
+   }
+  }
+ ],
+ "verdicts": {
+  "T4_personalization_distinct_configs": {
+   "metric_key": "T4_personalization_distinct_configs",
+   "test_id": "T4",
+   "metric": "Personalization variance (distinct configs in top-5 across 50 patients)",
+   "status": "PASS",
+   "point_estimate": 9.0,
+   "ci_lower": 5.0,
+   "ci_upper": 9.0,
+   "threshold": 3.0,
+   "direction": "gte",
+   "ci_bound": "lower",
+   "decisive_value": 5.0,
+   "reason": "PASS: 95% CI lower bound 5 >= 3.",
+   "justification": "Proves the optimizer has not converged to a universal recommendation.",
+   "auxiliary_requirement": null,
+   "auxiliary_satisfied": null
+  },
+  "T4_optimizer_regret_reduction_pct": {
+   "metric_key": "T4_optimizer_regret_reduction_pct",
+   "test_id": "T4",
+   "metric": "Optimizer beats random search (regret reduction)",
+   "status": "PASS",
+   "point_estimate": 100.0,
+   "ci_lower": 100.0,
+   "ci_upper": 100.0,
+   "threshold": 25.0,
+   "direction": "gte",
+   "ci_bound": "lower",
+   "decisive_value": 100.0,
+   "reason": "PASS: 95% CI lower bound 100 >= 25; auxiliary requirement 'Wilcoxon signed-rank p < 0.01' holds.",
+   "justification": "A statistical test, not a point estimate, must carry the claim.",
+   "auxiliary_requirement": "Wilcoxon signed-rank p < 0.01",
+   "auxiliary_satisfied": true,
+   "auxiliary": {
+    "requirement": "Wilcoxon signed-rank p < 0.01, two-sided",
+    "p_value": 1.7763568394002505e-15,
+    "satisfied": true,
+    "n_tied_both_zero": 0,
+    "tie_rule_breached": false
+   }
+  },
+  "T5_endtoend_rmst_success_fraction": {
+   "metric_key": "T5_endtoend_rmst_success_fraction",
+   "test_id": "T5",
+   "metric": "End-to-end success (fraction of held-out patients with >= 3-month RMST gain)",
+   "status": "FAIL",
+   "point_estimate": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "threshold": 0.5,
+   "direction": "gte",
+   "ci_bound": "lower",
+   "decisive_value": 0.0,
+   "reason": "FAIL: point estimate 0 does not clear >= 0.5; 95% CI lower bound 0 does not clear >= 0.5.",
+   "justification": "Pre-registered primary success criterion from the working hypothesis.",
+   "auxiliary_requirement": null,
+   "auxiliary_satisfied": null
+  },
+  "T5_safety_predicted_harm_fraction": {
+   "metric_key": "T5_safety_predicted_harm_fraction",
+   "test_id": "T5",
+   "metric": "Safety floor (predicted harm rate)",
+   "status": "PASS",
+   "point_estimate": 0.04128440366972477,
+   "ci_lower": 0.013761467889908258,
+   "ci_upper": 0.06880733944954129,
+   "threshold": 0.15,
+   "direction": "lte",
+   "ci_bound": "upper",
+   "decisive_value": 0.06880733944954129,
+   "reason": "PASS: 95% CI upper bound 0.0688073 <= 0.15; point estimate 0.0412844 satisfies the pre-registered limit <= 0.1.",
+   "justification": "Hard safety stop: harm rate <= 10% with 95% CI upper bound <= 15%.",
+   "auxiliary_requirement": null,
+   "auxiliary_satisfied": null
+  }
+ },
+ "reported_with_the_verdicts": {
+  "t5_scoring_set": "218 of the partition's 218 patients were scored. A patient lacking age or sex cannot be given a baseline and is excluded and counted, never imputed (item 11(p)).",
+  "t4_regret_saturates": "Item 5, recorded 2026-11-28: regret is measured against the best value found by either method, so if GP-EI attains it for every patient its regret is identically zero, the metric is exactly 100% whatever the margin, its CI is degenerate, and the threshold cannot fail. The mean advantage in months is reported beside it.",
+  "t4_personalisation_null_value": {
+   "why": "Item 4, recorded 2026-11-28: the registered metric counts distinct configurations across the patients' top fives, and one patient's own top five already holds more than one. The count is therefore read against its value when nothing distinguishes the patients, and beside the count of distinct single best configurations.",
+   "distinct_single_best_configurations": 3,
+   "null_setting": {
+    "available": true,
+    "source": "docs/dry_runs/t4t5_controls.json",
+    "n_patients_in_control": 20,
+    "one_seed_for_every_patient": 4,
+    "a_seed_per_patient_as_the_evaluation_uses": 3,
+    "distinct_in_one_patients_top5_one_seed": [
+     1,
+     1,
+     1,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     3,
+     1,
+     1,
+     2,
+     2,
+     1
+    ],
+    "distinct_in_one_patients_top5_seed_per_patient": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     3,
+     2,
+     1,
+     2,
+     2,
+     3,
+     2,
+     2
+    ],
+    "registered_threshold": 3,
+    "reading": "with every modifier and tropism score at zero, nothing distinguishes one patient from another, so any count above 1 here is spread within a top five and optimiser variation, not personalisation"
+   }
+  },
+  "gp_surrogate_failures": {
+   "t4": 0,
+   "t5": 0,
+   "reading": "iterations in which the surrogate could not be fitted and GP-EI fell back to a uniform draw; zero means none did"
+  },
+  "thin_emax_payloads": [
+   "CAR"
+  ]
+ },
+ "ledger_seqs": [
+  26,
+  27,
+  28,
+  29
+ ],
+ "repeat_reason": null
+}

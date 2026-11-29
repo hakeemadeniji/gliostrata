@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Results — the registered T4/T5 read (2026-11-29)
+- One read on the frozen model, ledger entries 26 to 29. All 218 patients scored;
+  none excluded. 28 had a microarray record that
+  item 11(p.4) set aside.
+- **T4 personalisation: PASS.** 9 distinct configurations in the
+  top five, lower bound 5, against 3. The same count with no
+  personalisation reads 3 to
+  4; distinct single best configurations
+  3 against 1.
+- **T4 optimiser: PASS, saturated** as item 5 said it could be: 100%
+  because GP-EI attained the best value for every patient. Mean advantage
+  0.21 months.
+- **T5 success: FAIL.** 0 of 218 patients reach a 3-month gain. Mean
+  predicted gain 0.51 months, maximum 1.24.
+- **T5 safety: PASS.** 9 of 218 patients (0.041) have
+  no configuration predicted to beat standard therapy; upper bound 0.069.
+- Every number is a prediction of a model whose survival component failed external
+  validation and whose delivery layer is uncalibrated. Outcome in pre-registration section
+  2.6; the result file is committed.
+- Nine of the eleven registered thresholds are now decided. T3's two rows wait on data.
+
 ### Results — the first two reads under the registration: both FAIL (2026-11-29)
 - **T2 improvement row: FAIL.** Variant 2 scores 0.5358 against the
   registered 2024 comparator's 0.5445 on 210 patients of the
