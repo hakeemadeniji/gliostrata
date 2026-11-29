@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Results — the first two reads under the registration: both FAIL (2026-11-29)
+- **T2 improvement row: FAIL.** Variant 2 scores 0.5358 against the
+  registered 2024 comparator's 0.5445 on 210 patients of the
+  sealed partition. Difference -0.0087 (95% CI -0.0762 to
+  +0.0587); required +0.03. Ledger entry 24.
+- **T1 subtype accuracy: FAIL.** 95 of 108 correct, 0.8796,
+  exact 95% lower bound 0.8030; required 0.88 on the lower bound. Ledger entry
+  25. The registered scale contingency applied.
+- Both were read once, through the guard, after the DOI was recorded and after the T4/T5
+  freeze. Outcomes are in pre-registration section 2.5 and the result files are committed.
+- T2's read excluded 8 of the 218 for a missing model
+  feature, which shows the withdrawn claim in item 11(g) was untrue as well as unverified.
+- The T1 script's note that a permuted-label control gives "about 1/4" is wrong for these
+  labels: 69 of 108 are Mesenchymal, and chance agreement is
+  0.456, which is what the control returned (0.457).
+
 ### Changed — the T4/T5 model is frozen (2026-11-28)
 - Item 11(e), (m) and (n): `configs/response_surface_v1.yaml` is `frozen: true`. SHA-256
   `8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d`. Reference SHA-256 `3a1380b2bfe9e98e92a3ccfb3da6c0ebf20ac71e5455f28106a03f4e90c98e43`. Both are in section 8 with the survival

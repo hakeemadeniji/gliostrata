@@ -879,6 +879,7 @@ performance status. No other cohort is registered for it.
 `docs/cgga_validation.md` section 12.5. They decide no registered row, and each would be a
 further read of CGGA.
 The improvement row is the one T2 read still to come (section 2.2 item 2 (j)).
+(It was read on 2026-11-29, after the deposit; its outcome is in section 2.5.)
 
 **Anticipated but not pre-registered.** The T2 result leaves open questions: whether the
 cross-cohort shift of about 0.113 reflects population, treatment era, cohort composition
@@ -946,6 +947,61 @@ account: `docs/project_record/06_evidence_reports.md`, section "T1, state-deconv
 row"; result file `data/results/t1/neftel_mixture_deconvolution.json`.
 
 ---
+
+### 2.5 Outcome of T2's improvement row and of T1's subtype row, recorded after the reads (2026-11-29)
+
+> This subsection is a record of two results, not part of the registered specification. It
+> changes no threshold, no decisive bound and no decision rule. Both reads were made after
+> the registration was deposited and its DOI recorded, through the read guard, once each
+> (access ledger entries 24 and 25, recorded 2026-11-29T06:36:40+00:00 and 2026-11-29T06:37:20+00:00, UTC).
+
+**T2 (C-index improvement over the 2024 baseline >= 0.03): evaluated 2026-11-29, FAIL.**
+On the sealed external partition, batch-stratified, variant 2 scored a C-index of
+0.5358 and the registered comparator (PMID 38174685, as
+published) 0.5445. The difference is -0.0087 (95% CI
+-0.0762 to +0.0587; paired bootstrap, 1000 of
+1000 resamples valid, seed 42). Neither the point estimate nor the lower
+bound clears 0.03. Of the partition's 218 patients, 210 were scored
+(175 deaths; 128 and
+82 by batch); 8 were
+excluded for a missing model feature under T2's complete-case rule, none for a missing
+outcome and none for a category unseen in TCGA. Unstratified, the two C-indices are
+0.5406 and 0.5540, reported
+descriptively. *Secondary, descriptive, no verdict (item 2 (j)):* against option B's
+refitted gene set the difference is +0.0046 (95% CI -0.0653 to
++0.0771; comparator C-index 0.5312). *Section 3.8
+checks, reported and never decisive:* with outcomes permuted within batch the three scores
+average 0.500, 0.501 and
+0.501, as a score with no information should; the
+proportional-hazards test of variant 2 on its TCGA fit rejects for age
+(p = 0.00015) and not for sex or arm. All three models sit close to 0.5 on this
+partition: the row fails because nothing here discriminates well, the comparator included,
+not because the comparator is strong.
+
+**T1 (subtyping accuracy on CGGA >= 0.88): evaluated 2026-11-29, FAIL.** On the
+108 labelled microarray patients of the frozen scoring set,
+the single-sample nearest-centroid classifier called 95 of 108 correctly:
+accuracy 0.8796, exact Clopper-Pearson 95% interval 0.8030 to
+0.9343. The decisive lower bound does not clear 0.88, and the point estimate
+falls just short of it. No patient was excluded. By reference label, correct calls were
+Classical 11 of 15, Mesenchymal
+65 of 69, Proneural
+14 of 16 and Neural 5 of
+8. *What applied, as registered in item 9:* the scale contingency did
+(the matrix holds values below zero, so it is already on a log scale and was used as
+distributed, where the documentation-based decision had been log2(x + 1));
+769 of the 831 frozen genes were present, the same
+number for every sample. This is a cross-platform evaluation, a classifier trained on
+RNA-seq applied to microarray, as item 9(a) states. *Section 3.8 check, reported and never
+decisive:* against labels permuted 1000 times the same calls
+agree 0.457 of the time. That is the chance agreement for
+these margins (0.456: 69 of the 108 reference labels and
+69 of the calls are Mesenchymal), not the one in four a balanced
+four-class problem would give; the script's note anticipating "about 1/4" was written
+before the label distribution was known and is wrong for this set.
+
+With these two reads, CGGA has been read four times by a model: the two T2 rows recorded
+in section 2.3, before the deposit, and these two, after it. T4 and T5 remain.
 
 ## 3. Analysis plan
 
@@ -1367,6 +1423,7 @@ threshold-table checksum plus the partition manifests are what make it a checkab
 | 2026-11-28 | None (defects in the evaluation script found and fixed; no registered text changed) | **Disclosed before the freeze and before any T4 or T5 read of CGGA.** A secondary review of the read path (`docs/reviews/secondary_review_2026-11-28.md`) found that the evaluation script departed from the registration or could have lost the read. (1) A breach of item 5's tie rule was reported as FAIL where item 5 registers INCONCLUSIVE. (2) The read guard would have refused the access as the script declared it; the script now declares the four registered metrics on the sealed partition, and the dry run puts those declarations through the guard's gates. (3) A verdict step that raised would have discarded about an hour and a half of results after the access was recorded; per-patient results are now written as they are produced. (4) The dry-run gate accepted a dry run made with another parameter file; it now requires the same parameter file and the same code. (5) A missing count was read as zero, and a non-finite age gave a baseline that was not a number; both now stop the run. (6) `frozen` was read loosely enough that a quoted "false" counted as frozen. No threshold, decisive bound, decision rule, partition, seed or analysis budget changed. | None of these changed a registered rule; each is the code being brought into line with one, or made unable to waste the single read. They are logged here because a reader comparing the registration with the code at the time of the read should be able to see that the code was corrected before it, and by what. The review was run by the same assistant that wrote most of the code, which the report states; it is a self-review and not an independent one. | **No.** The review was read-only and used synthetic data. No CGGA value has been read for T4 or T5. |
 | 2026-11-28 | Header (the deposit recorded; no rule changed) | Entered the OSF registration DOI `10.17605/OSF.IO/H9YT3` and the date of registration, 2026-11-27 (shown on the registration page as "Nov 27, 2026, 2:13 PM"), in the header and in `configs/registration.yaml`, with the registered commit `c7d7a955427a374ef3aec1d8a3718f8497ee459d` (tag `prereg-deposit`). The header's status line changes from draft to deposited. No threshold, decisive bound, decision rule, partition, seed, analysis budget or analysis plan changed. | The registration was submitted on 2026-11-27 with no embargo and became public with its DOI. Recording the DOI is what the read guard waits for: until this entry no read of the external cohort that inspects values was possible. The rows above this one dated 2026-11-27 and 2026-11-28 were made after the submission and before this entry; each says so, and none followed a read made under the registration, because there had been none. | **No further read.** CGGA had been read twice before the deposit, both for registered rows of T2, as section 5 states. No read has been made between the submission and this entry: the ledger's value reads are those two. |
 | 2026-11-28 | 2.2 item 11(e), (m) and (n) (**the T4/T5 freeze**) | **Made after the deposit was recorded in the entry above, and before any T4 or T5 read of CGGA.** The survival model, the delivery module, the response surface and the toxicity term are frozen. (1) Parameter file `configs/response_surface_v1.yaml`, now `frozen: true`: SHA-256 `8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d`. (2) Standardisation reference `configs/response_surface_v1_tropism_reference.json`: SHA-256 `3a1380b2bfe9e98e92a3ccfb3da6c0ebf20ac71e5455f28106a03f4e90c98e43`. (3) Survival model: variant 2 (age, sex, treatment arm), `CoxPHModel` with Breslow ties, fitted on 570 TCGA patients with 472 events; it is fixed by the data it is fitted on, whose SHA-256 values are design matrix `c15a381cd1cd763507e9207f400bf62ef0ad46c2f84e1124f77ea3daa000976e`, times `56006d6d39dc246eb482bb4fbd66221c63943d67163de4e1a28afa6a469506df` and events `b0c1fed431accca9bd92d20d4b3674e434858aad8df18dbc98323229afc530d0`; fitted hazard ratios age 1.03262, sex F 0.81362, MonoTherapy 1.532981, NoAdjuvant 0.583641, against the reference level ChemoRadiation. The freeze edit changed no parameter: all 189 values in the file were compared before and after, and what changed is the status flag, a date and commentary that was true of the draft only. The four controls of item 11(o) and the dry run of section 3.8 were re-run on the frozen file and pass; both result files record the checksum in (1). **The freeze is made before T3's decision date of 2027-01-08.** Item 8 set that date early so that the freeze could be made knowing T3's status; it is made without knowing it. The consequence is that the four delivery parameters item 11(h) said T3 data could calibrate stay assumed for T4 and T5 whatever T3 returns. T3 data, if it arrives, decides T3's own two rows and is reported beside T4 and T5 as a sensitivity analysis; it does not enter them. No threshold, decisive bound, decision rule, partition, seed or analysis budget changed. | Everything the freeze needs was built, reviewed and rehearsed, and freezing now removes any room to adjust the model while the other registered reads come in. Item 11(h) already declares the delivery layer uncalibrated whatever T3 returns and says T4 and T5 are not deferred for T3, so the early freeze gives up an option the registration held open, and does not break a rule; it is recorded because item 8's stated intent was otherwise. Chosen by the project lead from written options that included waiting for T3's decision date. | **No.** No T4 or T5 read has been made. The ledger's value reads are the two T2 reads made before the deposit. |
+| 2026-11-29 | 2.5 added (two results recorded; nothing changed) | Recorded the outcomes of the first two reads made under the deposited registration, each through the read guard and each made once: T2's improvement row (ledger entry 24) is **FAIL** (difference -0.0087, 95% CI -0.0762 to +0.0587, against a required 0.03; 210 of 218 patients scored), and T1's subtype row (ledger entry 25) is **FAIL** (accuracy 0.8796, exact 95% lower bound 0.8030, against a required 0.88; 108 patients). The result files are `data/results/t2_comparator/improvement_row.json` and `data/results/t1/subtype_accuracy.json`. No threshold, decisive bound, decision rule, partition, seed or analysis budget changed, before or after either read. | A result is recorded in the registration on the day it is read so that nothing about how it is reported can be decided later with the number in view. Both are negative and both are reported as registered. One thing the T2 read showed bears on text written earlier: 8 of the 218 patients lacked a variant 2 feature under T2's row rule, so the claim once made in item 11(g), that every one of the 218 has age, sex and arm, and withdrawn on 2026-11-28 as unverified, was also untrue. | **Yes, by these two reads, and only by them.** Each was the registered read of its row. The T4/T5 freeze and every amendment above this row were entered before either read; nothing in section 2, 3, 4 or 6 has been changed since. |
 
 ---
 

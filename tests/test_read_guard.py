@@ -577,11 +577,17 @@ def test_the_repository_ledger_agrees_with_the_registration():
         entry["cohort"] == "cgga" and entry["kind"] in KINDS + NON_ACCESS_KINDS
         for entry in entries
     )
-    assert all(entry["before_deposit"] for entry in entries)
+    # Entries up to 23 were made before the deposit was recorded; every one since, after it.
+    assert all(entry["before_deposit"] for entry in entries if entry["seq"] < 24)
+    assert not any(entry["before_deposit"] for entry in entries if entry["seq"] >= 24)
 
     reads = summarize(entries)
-    assert reads["value_reads"] == 2
-    assert reads["value_read_analyses"] == ["T2_survival_cindex_cgga", "T2_brier_18mo"]
+    assert reads["value_read_analyses"][:4] == [
+        "T2_survival_cindex_cgga", "T2_brier_18mo",
+        "T2_cindex_improvement_vs_baseline", "T1_subtype_accuracy_cgga"]
+    # No analysis is read twice without a declared repeat.
+    analyses = [e["analysis"] for e in entries if e["kind"] == VALUES and not e.get("repeat_reason")]
+    assert len(analyses) == len(set(analyses))
 
     cohort_file = "data/raw/cgga/clinical_cohort.parquet"
     digests = {entry["inputs"][cohort_file] for entry in entries if entry["kind"] == VALUES}

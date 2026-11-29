@@ -134,4 +134,8 @@ data/results/t1/**
 !data/results/cgga/cox_external_validation.json
 !data/results/cgga/brier18_external.json
 !data/results/t1/neftel_mixture_deconvolution.json
+!data/results/t1/subtype_accuracy.json
+!data/results/t2_comparator/
+data/results/t2_comparator/**
+!data/results/t2_comparator/improvement_row.json
 !data/results/t1/neftel_mixture_deconvolution_mixtures.parquet
