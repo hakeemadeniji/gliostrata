@@ -72,11 +72,23 @@ def test_item_11g_and_11l_keep_idh_and_mgmt_out_of_the_model(committed):
     assert "IDH" not in text and "MGMT" not in text.replace("MGMT (a mechanistic", "")
 
 
-def test_the_draft_file_refuses_a_registered_read(committed):
-    """Item 11(e) and (m): a T4 or T5 read waits for the freeze amendment."""
-    assert committed.frozen is False
+def test_the_committed_file_is_frozen_and_a_draft_refuses_a_registered_read(committed):
+    """Item 11(e) and (m). Frozen on 2026-11-28; a draft copy still refuses a read."""
+    assert committed.frozen is True
+    committed.require_frozen("T5")
+    assert committed.pending() == []
+    draft = ParameterSet(doc={**committed.doc, "frozen": False}, path=committed.path,
+                         sha256="a-draft-copy")
     with pytest.raises(ParameterError, match="frozen: false"):
-        committed.require_frozen("T5")
+        draft.require_frozen("T5")
+
+
+def test_the_frozen_file_has_the_checksum_the_registration_records(committed):
+    """Item 11(n). An edit to the frozen file, however small, fails here first."""
+    registered = "8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d"
+    assert committed.sha256 == registered
+    preregistration = (ROOT / "docs" / "preregistration.md").read_text(encoding="utf-8")
+    assert registered in preregistration
 
 
 def test_a_pending_emax_raises_rather_than_returning_zero(committed):

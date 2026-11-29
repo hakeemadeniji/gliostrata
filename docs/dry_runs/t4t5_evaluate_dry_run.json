@@ -1,12 +1,12 @@
 {
  "what": "T4 and T5 end-to-end evaluation",
  "registered_under": "docs/preregistration.md 2.2 items 4, 5, 7 and 11",
- "run_at_utc": "2026-11-29T03:59:56Z",
+ "run_at_utc": "2026-11-29T06:06:00Z",
  "synthetic": true,
  "exercised_loader": true,
  "parameter_file": "configs/response_surface_v1.yaml",
- "parameter_sha256": "f3483f98713d3ed8989f13d25050f9abe26651b8140e6377d2cbdcb6b2d0e6fa",
- "parameters_frozen": false,
+ "parameter_sha256": "8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d",
+ "parameters_frozen": true,
  "code_sha256": {
   "scripts/t4t5_evaluate.py": "8c80427b8d3fc490c6776e1dd51d757191c4447d5564ceaecdf2184863761c8f",
   "scripts/t4t5_controls.py": "41e95b30e0e22ce1a4bae52c34811a48037eec8c4f92f5693c7dcf87340e94be",

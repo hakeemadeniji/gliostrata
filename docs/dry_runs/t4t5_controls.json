@@ -1,9 +1,9 @@
 {
  "registered_under": "docs/preregistration.md section 2.2 item 11(o)",
- "run_at_utc": "2026-11-29T03:50:45Z",
+ "run_at_utc": "2026-11-29T06:31:39Z",
  "parameter_file": "configs/response_surface_v1.yaml",
- "parameter_sha256": "f3483f98713d3ed8989f13d25050f9abe26651b8140e6377d2cbdcb6b2d0e6fa",
- "frozen": false,
+ "parameter_sha256": "8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d",
+ "frozen": true,
  "controls": [
   {
    "control": "no_modifier",

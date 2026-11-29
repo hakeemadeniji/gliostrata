@@ -811,8 +811,7 @@ PMID, or assumed) and its sensitivity range; a frozen standardisation reference;
 and screening log, with every screening decision and the passage behind every extracted number;
 and an append-only access ledger recording every read of the external cohort. The parameter file
 and the reference are checksummed in the registration's amendment log at the freeze, which
-precedes any held-out read. [LEAD: add the DOI, the freeze date and the two checksums here once
-recorded.]
+precedes any held-out read. The registration is OSF DOI 10.17605/OSF.IO/H9YT3, deposited 2026-11-27. The model was frozen on 2026-11-28: parameter file SHA-256 `8ec13d4cd15043db…`, reference SHA-256 `3a1380b2bfe9e98e…`, both given in full in the amendment log.
 
 ---
 

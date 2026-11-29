@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed — the T4/T5 model is frozen (2026-11-28)
+- Item 11(e), (m) and (n): `configs/response_surface_v1.yaml` is `frozen: true`. SHA-256
+  `8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d`. Reference SHA-256 `3a1380b2bfe9e98e92a3ccfb3da6c0ebf20ac71e5455f28106a03f4e90c98e43`. Both are in section 8 with the survival
+  model's fingerprint.
+- **No parameter changed.** The freeze script compared all 189 values before and after. What
+  changed is the flag, a date, and commentary that described the draft (three "pending"
+  statements about values entered two days ago).
+- The four controls and the dry run were re-run on the frozen file and pass. The dry run
+  must match the parameter file and the code, so it is this one that the T4/T5 read will
+  check itself against.
+- **Made before T3's decision date**, by the lead's choice. The delivery parameters stay
+  assumed for T4 and T5 whatever T3 returns; T3 data, if it comes, is reported beside them.
+- `tests/test_response_surface.py` pins the frozen checksum against the registration.
+
 ### Changed — the OSF registration is deposited and recorded (2026-11-28)
 - DOI **`10.17605/OSF.IO/H9YT3`**, registered 2026-11-27 (shown on the registration page as "Nov 27, 2026, 2:13 PM"),
   registered commit `c7d7a955427a374ef3aec1d8a3718f8497ee459d` (tag `prereg-deposit`).
