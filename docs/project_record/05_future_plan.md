@@ -22,7 +22,7 @@ The order below is a recommendation; the reasons are given so it can be judged.
 | 4 | **Done, 2026-11-27.** `python scripts/cgga_external_eligibility.py --seal data/partitions/cgga_external_v1.json`, routed through the read guard (ledger entry 11, an availability access): 218 eligible patients written to an identifiers-only table and sealed as an all-test partition, then verified. | T4 and T5 cannot start without it. The pre-registration places the seal after the T2 evaluation and before any T4 or T5 computation. |
 | 5 | **Done, 2026-11-27.** The manifest is committed with CI's `ACTIVE_MANIFESTS` (both steps) in the same commit; the `cgga_external_v1` row of pre-registration section 4.5 gives n, split, seed, seal date and both checksums, as a dated amendment. | The registration must name the sealed partition. |
 | 6 | Re-paste all four OSF fields from `docs/osf_final_fields.md`; upload the attachments; fill in the DOI, date, authors and commit hash in the pre-registration header; deposit. The full ordered list, including two blocking text fixes in pre-registration section 5 and the unregistered T1 classifier, is `docs/deposit_checklist.md` (2026-11-27). | The text on the OSF form predates the latest corrections. |
-| 7 | Record the deposit in this folder and in `CHANGELOG.md`. | So the record stays true. |
+| 7 | **Done, 2026-11-28.** The deposit is recorded: DOI `10.17605/OSF.IO/H9YT3`, registered 2026-11-27, in `configs/registration.yaml`, the pre-registration header and `CHANGELOG.md`. | So the record stays true. |
 
 **Step 4 in full.** The eligibility script fits nothing and scores nothing. It reads
 expression availability from column names only and writes identifiers and a batch label.

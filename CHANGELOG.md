@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed — the OSF registration is deposited and recorded (2026-11-28)
+- DOI **`10.17605/OSF.IO/H9YT3`**, registered 2026-11-27 (shown on the registration page as "Nov 27, 2026, 2:13 PM"),
+  registered commit `c7d7a955427a374ef3aec1d8a3718f8497ee459d` (tag `prereg-deposit`).
+- Entered in `configs/registration.yaml` and the pre-registration header in one commit, with
+  a row in section 8. No rule changed.
+- The read guard's registration gate is now open. Every other gate still applies to each
+  read: a registered metric, a sealed partition or frozen scoring rule, one read per
+  analysis, and input checksums.
+- `tests/test_read_guard.py`: the test that asserted the repository was not registered now
+  asserts the recorded DOI, date and commit.
+
 ### Fixed — what the secondary review found in the T4/T5 read path (2026-11-28)
 - The review prompt written for Cline was run by Claude instead, at the lead's request. The
   report is `docs/reviews/secondary_review_2026-11-28.md`: thirteen findings, each with a

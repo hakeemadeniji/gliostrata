@@ -19,7 +19,9 @@ and `docs/architecture.md` for the system architecture.
 
 GlioStrata is run as a **pre-registered** study: the evaluation plan, its thresholds
 and the frozen train/test partitions are fixed in this repository. The OSF
-registration itself is drafted (`docs/preregistration.md`) but **not yet deposited**.
+registration (`docs/preregistration.md`) was **deposited on 2026-11-27**, DOI
+[10.17605/OSF.IO/H9YT3](https://doi.org/10.17605/OSF.IO/H9YT3); the registered text is the commit tagged
+`prereg-deposit`.
 
 The pipeline runs end to end on synthetic data. The scientific layers are at
 different stages, stated per layer:
@@ -198,7 +200,7 @@ gliostrata/
 ├── data/partitions/               ← sealed partition manifests (in git)
 ├── data/access_ledger.jsonl        ← every access to the held-out cohort (in git, append-only)
 ├── docs/
-│   ├── preregistration.md         ← the OSF pre-registration (not yet deposited)
+│   ├── preregistration.md         ← the OSF pre-registration (deposited 2026-11-27)
 │   ├── osf_final_fields.md        ← paste-ready OSF registration text
 │   ├── project_record/           ← full project record: findings, work log, commits, plan
 │   ├── protocol.md                ← full research protocol

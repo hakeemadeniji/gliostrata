@@ -67,7 +67,10 @@ Pre-registration sections are cited as "§". "OSF rule n" is a stopping rule in
 5. Confirm the last line of pre-registration section 5, then deposit. Note the DOI and the
    date.
 
-## 6. Recording the deposit, in one commit (I can do this once you send the DOI)
+## 6. Recording the deposit, in one commit
+
+**Done 2026-11-28.** DOI `10.17605/OSF.IO/H9YT3`, date of registration 2026-11-27, registered commit
+`c7d7a955427a374ef3aec1d8a3718f8497ee459d`.
 
 | # | Step |
 | --- | --- |

@@ -560,10 +560,14 @@ def test_format_ledger_numbers_value_reads_in_order():
 # ---------------------------------------------------------------------------
 # The repository's own ledger and registration state
 # ---------------------------------------------------------------------------
-def test_the_repository_is_not_registered_yet():
+def test_the_repository_records_its_registration():
+    """Deposited 2026-11-27; recorded 2026-11-28. The tag prereg-deposit is that commit."""
     state = registration_state(ROOT / REGISTRATION_PATH)
     assert state["config_found"] is True
-    assert not is_deposited(state)
+    assert is_deposited(state)
+    assert state["osf_registration_doi"] == "10.17605/OSF.IO/H9YT3"
+    assert str(state["deposited_at"]) == "2026-11-27"
+    assert state["registered_commit"] == "c7d7a955427a374ef3aec1d8a3718f8497ee459d"
 
 
 def test_the_repository_ledger_agrees_with_the_registration():
