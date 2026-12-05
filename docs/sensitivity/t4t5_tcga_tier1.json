@@ -1,0 +1,519 @@
+{
+ "what": "T4/T5 sensitivity, tier 1 (re-scoring), on TCGA development patients",
+ "tier": 1,
+ "exploratory": true,
+ "changes_no_verdict": true,
+ "cohort": "TCGA-GBM development patients, not the sealed CGGA partition. Exploratory under pre-registration section 3.6; changes no verdict. The registered read saved no per-patient model inputs, and section 3.6 rules out a further read of CGGA.",
+ "plan": "docs/t4t5_sensitivity_plan.md",
+ "run_at_utc": "2026-12-05T21:27:46Z",
+ "parameter_sha256": "8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d",
+ "parameters_frozen": true,
+ "n_patients": 283,
+ "standardised_score_summary": {
+  "tropism": {
+   "iPSC-NSC": {
+    "n": 283,
+    "mean": -4.872422831157615e-05,
+    "sd": 0.6782179565174377,
+    "min": -1.9482642569136472,
+    "max": 1.5906720666542218,
+    "n_beyond_3_sd": 0
+   },
+   "MSC": {
+    "n": 283,
+    "mean": 4.8181907572883266e-05,
+    "sd": 1.0017711503371884,
+    "min": -2.9685258466815645,
+    "max": 2.592962108307186,
+    "n_beyond_3_sd": 0
+   },
+   "HB1_F3_line": {
+    "n": 283,
+    "mean": -4.872422831157615e-05,
+    "sd": 0.6782179565174377,
+    "min": -1.9482642569136472,
+    "max": 1.5906720666542218,
+    "n_beyond_3_sd": 0
+   }
+  },
+  "modifiers": {
+   "mes_like_slope_per_sd": {
+    "n": 283,
+    "mean": 0.0013569706838809734,
+    "sd": 1.0015095086627495,
+    "min": -4.495341819789278,
+    "max": 1.3383781409911955,
+    "n_beyond_3_sd": 6
+   },
+   "immune_tme_slope_per_sd": {
+    "n": 283,
+    "mean": 0.001468396029020495,
+    "sd": 1.001464712674756,
+    "min": -4.165138368299666,
+    "max": 1.859388392429348,
+    "n_beyond_3_sd": 2
+   }
+  },
+  "reading": "z against the frozen TCGA reference. Descriptive only: no score is re-centred, clipped or rescaled on the cohort being scored."
+ },
+ "primary_under_frozen_parameters": {
+  "n_patients": 283,
+  "t5_success_fraction": 0.0,
+  "t5_harm_fraction": 0.0035335689045936395,
+  "mean_gain_months": 0.5906151322388332,
+  "max_gain_months": 1.2748635486605497,
+  "t4_distinct_configs_top5": 13,
+  "t4_distinct_ci": [
+   11,
+   13
+  ],
+  "t4_distinct_best_only": 4,
+  "t4_regret_reduction_pct": 99.93950796279664,
+  "t4_regret_saturated": false,
+  "t4_mean_advantage_months": 0.2189743512115339,
+  "n_surrogate_failures": 0
+ },
+ "chosen_configurations": {
+  "iPSC-NSC / CAR": 190,
+  "MSC / combo": 87,
+  "iPSC-NSC / prodrug_enzyme": 4,
+  "HB1_F3_line / prodrug_enzyme": 2
+ },
+ "tornado": [
+  {
+   "central": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.5906151322388332
+   }
+  },
+  {
+   "parameter": "ed50_cells",
+   "central_value": 25000000.0,
+   "low": 5000000.0,
+   "high": 100000000.0,
+   "at_low": {
+    "success_fraction": 0.03180212014134275,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 1.8802674418255663
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.9681978798586572,
+    "mean_gain_months": -0.12694993094443774
+   },
+   "swing_mean_gain": 2.007217372770004,
+   "swing_success": 0.03180212014134275
+  },
+  {
+   "parameter": "f_iPSC-NSC",
+   "central_value": 0.5,
+   "low": 0.1,
+   "high": 1.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.6890459363957597,
+    "mean_gain_months": 0.07859908505850663
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.934810707906294
+   },
+   "swing_mean_gain": 0.8562116228477873,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "tau_CAR",
+   "central_value": 0.05,
+   "low": 0.025,
+   "high": 0.15,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.7554928021413184
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.7632508833922261,
+    "mean_gain_months": -0.07752948119301481
+   },
+   "swing_mean_gain": 0.8330222833343333,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "hill_h",
+   "central_value": 1.0,
+   "low": 0.5,
+   "high": 2.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.9254157371670704
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.42402826855123676,
+    "mean_gain_months": 0.10846859562031637
+   },
+   "swing_mean_gain": 0.816947141546754,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "tropism_intercept",
+   "central_value": 0.0,
+   "low": -1.0,
+   "high": 1.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.10600706713780919,
+    "mean_gain_months": 0.2312439078744856
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.8445623889002802
+   },
+   "swing_mean_gain": 0.6133184810257947,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "f_MSC",
+   "central_value": 0.3,
+   "low": 0.1,
+   "high": 1.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.2579505300353357,
+    "mean_gain_months": 0.3764401899983879
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.9679963056188965
+   },
+   "swing_mean_gain": 0.5915561156205086,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "delay_cost",
+   "central_value": 0.02,
+   "low": 0.0,
+   "high": 0.08,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.7064482840168165
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.19081272084805653,
+    "mean_gain_months": 0.2404843580185588
+   },
+   "swing_mean_gain": 0.46596392599825764,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "coverage_n0",
+   "central_value": 3.0,
+   "low": 1.5,
+   "high": 6.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.6637691861895384
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.02120141342756184,
+    "mean_gain_months": 0.3698710179340372
+   },
+   "swing_mean_gain": 0.2938981682555012,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "site_penalty_eta",
+   "central_value": 0.05,
+   "low": 0.0,
+   "high": 0.15,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.6820835855262791
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.014134275618374558,
+    "mean_gain_months": 0.40683684290565375
+   },
+   "swing_mean_gain": 0.2752467426206254,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "synergy",
+   "central_value": 1.0,
+   "low": 0.8,
+   "high": 1.3,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.5192166808873308
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.6967843630528385
+   },
+   "swing_mean_gain": 0.17756768216550778,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "tropism_slope",
+   "central_value": 0.5,
+   "low": 0.0,
+   "high": 1.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.5222793468397199
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.03180212014134275,
+    "mean_gain_months": 0.6383840009667229
+   },
+   "swing_mean_gain": 0.11610465412700299,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "mes_slope",
+   "central_value": 0.1,
+   "low": 0.0,
+   "high": 0.3,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.5635731754853471
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.03180212014134275,
+    "mean_gain_months": 0.6646420102017403
+   },
+   "swing_mean_gain": 0.10106883471639316,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "immune_slope",
+   "central_value": 0.1,
+   "low": 0.0,
+   "high": 0.3,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.5676251026886214
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.014134275618374558,
+    "mean_gain_months": 0.6571086458007507
+   },
+   "swing_mean_gain": 0.08948354311212925,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "tau_prodrug",
+   "central_value": 0.01,
+   "low": 0.005,
+   "high": 0.03,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.601929126085836
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.02120141342756184,
+    "mean_gain_months": 0.5452394116316505
+   },
+   "swing_mean_gain": 0.05668971445418558,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "dose_exponent_q",
+   "central_value": 2.0,
+   "low": 1.0,
+   "high": 3.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.014134275618374558,
+    "mean_gain_months": 0.5656371759175389
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.610292821288422
+   },
+   "swing_mean_gain": 0.04465564537088307,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "f_HB1_F3_line",
+   "central_value": 0.5,
+   "low": 0.1,
+   "high": 1.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.007067137809187279,
+    "mean_gain_months": 0.5893948227478185
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0,
+    "mean_gain_months": 0.5915414670576514
+   },
+   "swing_mean_gain": 0.0021466443098329124,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "translation_factor",
+   "central_value": 0.5,
+   "low": 0.25,
+   "high": 1.0,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.5906151322388332
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.5906151322388332
+   },
+   "swing_mean_gain": 0.0,
+   "swing_success": 0.0
+  },
+  {
+   "parameter": "tau_CRAd",
+   "central_value": 0.02,
+   "low": 0.01,
+   "high": 0.06,
+   "at_low": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.5906151322388332
+   },
+   "at_high": {
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0035335689045936395,
+    "mean_gain_months": 0.5906151322388332
+   },
+   "swing_mean_gain": 0.0,
+   "swing_success": 0.0
+  }
+ ],
+ "hypercube": {
+  "n_draws": 1000,
+  "seed": 42,
+  "mean_gain_months": {
+   "median": 0.4414055684950136,
+   "p2.5": -1.0047634513473511,
+   "p97.5": 2.216260088265341
+  },
+  "success_fraction": {
+   "median": 0.0,
+   "p2.5": 0.0,
+   "p97.5": 0.22977031802120132
+  },
+  "harm_fraction": {
+   "median": 0.2243816254416961,
+   "p2.5": 0.0,
+   "p97.5": 1.0
+  },
+  "fraction_of_draws_meeting_t5": 0.0,
+  "spearman_rank_index_on_mean_gain": {
+   "ed50_cells": -0.773954405954406,
+   "tau_CAR": -0.28624757824757824,
+   "tropism_intercept": 0.24368972768972771,
+   "f_iPSC-NSC": 0.20585656985656983,
+   "f_MSC": 0.18205111405111407,
+   "delay_cost": -0.16702767502767504,
+   "site_penalty_eta": -0.14823611223611224,
+   "hill_h": -0.13656517656517655,
+   "coverage_n0": -0.1222035142035142,
+   "synergy": 0.1047069807069807,
+   "tropism_slope": 0.0763062763062763,
+   "mes_slope": 0.03717775317775318,
+   "f_HB1_F3_line": -0.02430898830898831,
+   "translation_factor": -0.01665635265635266,
+   "dose_exponent_q": -0.014964446964446966,
+   "tau_CRAd": 0.009400869400869401,
+   "tau_prodrug": -0.0049268929268929266,
+   "immune_slope": 8.572808572808574e-05
+  },
+  "top_two_movers": [
+   "ed50_cells",
+   "tau_CAR"
+  ]
+ },
+ "breakeven": {
+  "reached": true,
+  "multiplier": 3.2950633291437725,
+  "implied_hazard_ratio_crad": 0.8236156675208215,
+  "note": "the common multiplier on every Emax at which the T5 success fraction first reaches 0.50, holding each patient's chosen configuration fixed",
+  "implied_hazard_ratio_by_payload": {
+   "CRAd": 0.8236156675208215,
+   "prodrug_enzyme": 0.4909685514364825,
+   "CAR": 0.19571783764137146
+  }
+ },
+ "subgroups": {
+  "note": "pre-registration section 3.6 item 3, on TCGA. The registered cohort's IDH and MGMT subgroups were NOT run: the read did not record them. The Verhaak-subtype subgroup is not run here either; this table has no subtype call.",
+  "idh_mutated": {
+   "IDH-mutant": {
+    "n": 16,
+    "mean_gain_months": 0.25374461401689663,
+    "median_gain_months": 0.2678397647380688,
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0
+   },
+   "IDH-wild-type": {
+    "n": 231,
+    "mean_gain_months": 0.6236911322558943,
+    "median_gain_months": 0.6213633731563313,
+    "success_fraction": 0.0,
+    "harm_fraction": 0.004329004329004329
+   },
+   "not called": {
+    "n": 36,
+    "mean_gain_months": 0.5280976957835511,
+    "median_gain_months": 0.5771117143003952,
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0
+   }
+  },
+  "mgmt_methylated": {
+   "MGMT-methylated": {
+    "n": 68,
+    "mean_gain_months": 0.5582766609137212,
+    "median_gain_months": 0.585749138206288,
+    "success_fraction": 0.0,
+    "harm_fraction": 0.014705882352941176
+   },
+   "MGMT-unmethylated": {
+    "n": 161,
+    "mean_gain_months": 0.5944055950473957,
+    "median_gain_months": 0.6067587128179674,
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0
+   },
+   "not called": {
+    "n": 54,
+    "mean_gain_months": 0.620036457015297,
+    "median_gain_months": 0.6464919634739754,
+    "success_fraction": 0.0,
+    "harm_fraction": 0.0
+   }
+  }
+ }
+}

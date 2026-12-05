@@ -1,0 +1,257 @@
+{
+ "what": "T4/T5 sensitivity, tier 2 (re-optimising), on TCGA development patients",
+ "tier": 2,
+ "exploratory": true,
+ "changes_no_verdict": true,
+ "cohort": "TCGA-GBM development patients, not the sealed CGGA partition. Exploratory under pre-registration section 3.6; changes no verdict. The registered read saved no per-patient model inputs, and section 3.6 rules out a further read of CGGA.",
+ "patients": "the first 50 TCGA patients by sorted id",
+ "plan": "docs/t4t5_sensitivity_plan.md",
+ "run_at_utc": "2026-12-05T22:31:11Z",
+ "parameter_sha256": "8ec13d4cd15043db1848b4f4cf8689203d73928e914b915904983766447a964d",
+ "settings_completed": [
+  "central",
+  "prior_moderate",
+  "prior_optimistic",
+  "modifiers_off",
+  "tropism_off",
+  "seed_43",
+  "seed_44",
+  "breakeven_confirmation",
+  "ed50_cells_low",
+  "ed50_cells_high",
+  "tau_CAR_low",
+  "tau_CAR_high"
+ ],
+ "not_run": "the plan's structural variants that need another functional form: a linear dose response, combination as best-of-two, an alternative coverage function, survival variant 3 and a Weibull tail. The frozen module implements one form of each.",
+ "regret_metric_note": "where the regret is saturated the percentage is 100 whatever the margin (pre-registration item 5); read the mean advantage instead",
+ "results": {
+  "central": {
+   "description": "frozen parameters, optimiser seeds from 42",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.6830921772651968,
+   "max_gain_months": 1.2748635486605497,
+   "t4_distinct_configs_top5": 6,
+   "t4_distinct_ci": [
+    5,
+    6
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.2454924788453388,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 0
+  },
+  "prior_moderate": {
+   "description": "every payload's Emax set to a hazard ratio of 0.80",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.6730761332453542,
+   "max_gain_months": 1.054658067372614,
+   "t4_distinct_configs_top5": 6,
+   "t4_distinct_ci": [
+    5,
+    6
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 99.99885056378062,
+   "t4_regret_saturated": false,
+   "t4_mean_advantage_months": 0.20426290783440798,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 50
+  },
+  "prior_optimistic": {
+   "description": "every payload's Emax set to a hazard ratio of 0.60",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 1.9384502810914677,
+   "max_gain_months": 2.784277650869363,
+   "t4_distinct_configs_top5": 6,
+   "t4_distinct_ci": [
+    5,
+    6
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.5731089599126452,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 50
+  },
+  "modifiers_off": {
+   "description": "both patient-modifier slopes set to zero",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.5908001813590641,
+   "max_gain_months": 0.8548455161166082,
+   "t4_distinct_configs_top5": 6,
+   "t4_distinct_ci": [
+    4,
+    6
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.2165364673937473,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 4
+  },
+  "tropism_off": {
+   "description": "the tropism slope set to zero",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.6026783442890954,
+   "max_gain_months": 0.9212439857411958,
+   "t4_distinct_configs_top5": 5,
+   "t4_distinct_ci": [
+    4,
+    5
+   ],
+   "t4_distinct_best_only": 1,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.22012934278768298,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 12
+  },
+  "seed_43": {
+   "description": "frozen parameters, optimiser seeds from 43",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.681850284584981,
+   "max_gain_months": 1.2748635486605497,
+   "t4_distinct_configs_top5": 10,
+   "t4_distinct_ci": [
+    7,
+    10
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.2645293369035496,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 2
+  },
+  "seed_44": {
+   "description": "frozen parameters, optimiser seeds from 44",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.6811461879858024,
+   "max_gain_months": 1.2748635486605497,
+   "t4_distinct_configs_top5": 9,
+   "t4_distinct_ci": [
+    6,
+    9
+   ],
+   "t4_distinct_best_only": 3,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.26351188801097714,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 3
+  },
+  "breakeven_confirmation": {
+   "description": "every Emax multiplied by the tier-1 break-even multiplier (3.295)",
+   "n_patients": 50,
+   "t5_success_fraction": 0.6,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 3.2048834969530633,
+   "max_gain_months": 4.845778627828688,
+   "t4_distinct_configs_top5": 8,
+   "t4_distinct_ci": [
+    6,
+    8
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 1.1374544464151477,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 5
+  },
+  "ed50_cells_low": {
+   "description": "ed50_cells at the low end of its range (5e+06)",
+   "n_patients": 50,
+   "t5_success_fraction": 0.14,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 2.14024888557837,
+   "max_gain_months": 3.2701218108359793,
+   "t4_distinct_configs_top5": 5,
+   "t4_distinct_ci": [
+    5,
+    5
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.5865486903322088,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 27
+  },
+  "ed50_cells_high": {
+   "description": "ed50_cells at the high end of its range (1e+08)",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.5,
+   "mean_gain_months": 0.0018033658512346307,
+   "max_gain_months": 0.13244008983402544,
+   "t4_distinct_configs_top5": 16,
+   "t4_distinct_ci": [
+    12,
+    16
+   ],
+   "t4_distinct_best_only": 4,
+   "t4_regret_reduction_pct": 99.94789408209621,
+   "t4_regret_saturated": false,
+   "t4_mean_advantage_months": 0.027483569709959462,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 18
+  },
+  "tau_CAR_low": {
+   "description": "tau_CAR at the low end of its range (0.025)",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.8704359951721079,
+   "max_gain_months": 1.4669790374714289,
+   "t4_distinct_configs_top5": 8,
+   "t4_distinct_ci": [
+    7,
+    8
+   ],
+   "t4_distinct_best_only": 2,
+   "t4_regret_reduction_pct": 100.0,
+   "t4_regret_saturated": true,
+   "t4_mean_advantage_months": 0.34774586815536274,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 0
+  },
+  "tau_CAR_high": {
+   "description": "tau_CAR at the high end of its range (0.15)",
+   "n_patients": 50,
+   "t5_success_fraction": 0.0,
+   "t5_harm_fraction": 0.0,
+   "mean_gain_months": 0.3429300854211527,
+   "max_gain_months": 0.7223740033431625,
+   "t4_distinct_configs_top5": 19,
+   "t4_distinct_ci": [
+    13,
+    19
+   ],
+   "t4_distinct_best_only": 6,
+   "t4_regret_reduction_pct": 99.40561217118572,
+   "t4_regret_saturated": false,
+   "t4_mean_advantage_months": 0.08850780493815137,
+   "n_surrogate_failures": 0,
+   "n_best_configuration_changed": 23
+  }
+ }
+}

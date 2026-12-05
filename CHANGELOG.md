@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added — result figures, manuscript results, and sensitivity on TCGA (2026-12-05)
+- **An omission, stated plainly.** The T4/T5 read saved each patient's configuration and gain
+  but not the inputs needed to re-score a patient, nor IDH or MGMT status. Section 3.6 rules
+  out a further read of CGGA, so **the sensitivity analyses and subgroups were not run on the
+  registered cohort.** Recorded in section 8. The lead chose TCGA development data over a
+  declared repeat read.
+- `scripts/t4t5_sensitivity_tcga.py`, results in `docs/sensitivity/`: 283 TCGA patients.
+  Under the frozen parameters, mean gain 0.59 months, no patient at
+  3 months, harm 0.00. Tier 1: break-even multiplier 3.3;
+  0.0% of 1000 joint draws meet both T5 criteria.
+  Tier 2 re-optimises the first fifty under twelve settings: the break-even multiplier is
+  confirmed, no other setting meets the success criterion, and the safety result holds
+  everywhere except at the high end of the assumed ED50, where half the fifty are predicted
+  to be harmed.
+- Not run: the plan's structural variants that need another functional form, and the
+  Verhaak-subtype subgroup.
+- `scripts/results_figures.py`: T1 confusion matrix, T2 improvement row, per-patient T5 gains,
+  the T4 count beside its null value, and the TCGA tornado. Each ships a CSV.
+- Manuscript: results in the abstract, 2.4, 3.9 and 3.10.
+
 ### Results — the registered T4/T5 read (2026-11-29)
 - One read on the frozen model, ledger entries 26 to 29. All 218 patients scored;
   none excluded. 28 had a microarray record that

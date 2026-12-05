@@ -47,8 +47,8 @@ predicted), 4% are predicted to do worse than standard therapy
 (PASS), and the two optimiser criteria pass, one of them on a metric recorded before the read
 as unable to fail. Its transferable output is the **break-even effect
 size** — the effect a carrier-delivered therapy would have to achieve for the end-to-end
-criterion to be met — which can be set against what oncolytic and CAR therapies have achieved
-in humans.
+criterion to be met. On development data the modelled effect would have to be about 3.3 times
+larger, which can be set against what oncolytic and CAR therapies have achieved in humans.
 
 The three parts share one discipline rather than one hypothesis: every threshold, partition
 and decision rule was registered before the data it decides was read, every deviation is dated
@@ -907,6 +907,84 @@ Taken with Part 2, the picture is consistent. The framework runs end to end, cho
 differently for different patients, and searches better than chance; and the therapy it models,
 at the effect sizes the preclinical literature supports, does not approach the benefit the
 protocol set as its criterion.
+
+### 3.10 Sensitivity analyses (exploratory, on development data)
+
+**These are not on the registered cohort, and why.** The sensitivity plan was written to run
+on the data of the registered read. That read recorded each patient's chosen configuration
+and predicted gain, and did not record the inputs needed to re-score a patient: the baseline
+curve, the tropism scores and the modifier scores. This was an omission in the evaluation
+script, found after the read. The registration says an exploratory analysis that would need
+a further read of the external cohort is not run (section 3.6), so none was made. The
+analyses below are run instead on 283 TCGA-GBM patients with expression, age and sex,
+through the same loader and the same frozen parameters. **The IDH, MGMT and subtype subgroups
+of the registered cohort were not run.**
+
+Two differences from the registered cohort bound how far these transfer. TCGA is the cohort
+the standardisation reference was built on, so its scores are centred by construction, where
+the registered cohort's mesenchymal-like score averaged 0.73 SD below the reference. And the
+survival model was fitted on TCGA. Nothing here changes a verdict.
+
+**Under the frozen parameters, TCGA gives the same answer on the end-to-end criterion.** Mean
+predicted gain 0.59 months (maximum 1.27); no
+patient reaches 3 months; 1 of 283 is predicted to be harmed. On the registered cohort
+those figures were 0.51, 1.24, none of 218,
+and 9 of 218. The mix of configurations differs:
+on TCGA, iPSC-NSC / CAR for 190, MSC / combo for 87, iPSC-NSC / prodrug_enzyme for 4, HB1_F3_line / prodrug_enzyme for 2; on the registered cohort, MSC / combo for 127, iPSC-NSC / CAR for 79, HB1_F3_line / prodrug_enzyme for 9, iPSC-NSC / prodrug_enzyme for 3.
+
+**Tier 1: each patient's configuration held fixed** (`docs/figures/t4t5_tcga_tornado`).
+Moving one assumed parameter at a time across its registered range, the three that move the
+mean gain most are `ed50_cells` (1.88 to -0.13 months across 5e+06 to 1e+08); `f_iPSC-NSC` (0.08 to 0.93 months across 0.1 to 1); `tau_CAR` (0.76 to -0.08 months across 0.025 to 0.15). Over 1000 joint Latin-hypercube draws of all 18 assumed
+parameters, the mean gain has a median of 0.44 months (95%
+of draws between -1.00 and
+2.22), the success fraction a median of
+0.00, and the harm fraction a median of
+0.22 (95% of draws between
+0.00 and 1.00).
+**0.0% of draws meet both T5 criteria.** The failure
+of the end-to-end criterion is therefore not a property of where the assumed parameters were
+set within their ranges.
+
+**The safety result is not robust in this tier.** With configurations held fixed, the median
+joint draw has a harm fraction above the 10% limit, and single parameters at one end of their
+range take it, alone, to: `ed50_cells` to 0.97; `tau_CAR` to 0.76; `f_iPSC-NSC` to 0.69. Tier 1 scores a configuration chosen under one set of
+values against another set, so it shows what happens if the assumed values are wrong and the
+plan is not revised; tier 2 below lets the optimiser choose again.
+
+**Break-even effect size.** Holding each patient's configuration fixed, half the patients reach a 3-month gain only when every Emax is multiplied by **3.3**. That corresponds to hazard ratios of 0.82 for CRAd, 0.49 for the prodrug payloads and 0.20 for CAR at full occupancy, where the registered values are 0.94, 0.81 and 0.61. For scale, the benefit of adding temozolomide to radiotherapy, the standard this therapy would be added to, is a hazard ratio of about 0.63.
+
+**Tier 2: the optimiser re-run.** The optimiser was re-run for the first 50 TCGA patients by sorted id under each setting below (60 evaluations per patient, as registered).
+
+| Setting | Success | Harm | Mean gain (months) | Distinct in top five (95% CI) | Distinct best | Patients whose best configuration changed |
+| --- | --- | --- | --- | --- | --- | --- |
+| frozen parameters, optimiser seeds from 42 | 0.00 | 0.00 | 0.68 | 6 (5 to 6) | 2 | 0 of 50 |
+| every payload's Emax set to a hazard ratio of 0.80 | 0.00 | 0.00 | 0.67 | 6 (5 to 6) | 2 | 50 of 50 |
+| every payload's Emax set to a hazard ratio of 0.60 | 0.00 | 0.00 | 1.94 | 6 (5 to 6) | 2 | 50 of 50 |
+| both patient-modifier slopes set to zero | 0.00 | 0.00 | 0.59 | 6 (4 to 6) | 2 | 4 of 50 |
+| the tropism slope set to zero | 0.00 | 0.00 | 0.60 | 5 (4 to 5) | 1 | 12 of 50 |
+| frozen parameters, optimiser seeds from 43 | 0.00 | 0.00 | 0.68 | 10 (7 to 10) | 2 | 2 of 50 |
+| frozen parameters, optimiser seeds from 44 | 0.00 | 0.00 | 0.68 | 9 (6 to 9) | 3 | 3 of 50 |
+| every Emax multiplied by the tier-1 break-even multiplier (3.295) | 0.60 | 0.00 | 3.20 | 8 (6 to 8) | 2 | 5 of 50 |
+| ed50_cells at the low end of its range (5e+06) | 0.14 | 0.00 | 2.14 | 5 (5 to 5) | 2 | 27 of 50 |
+| ed50_cells at the high end of its range (1e+08) | 0.00 | 0.50 | 0.00 | 16 (12 to 16) | 4 | 18 of 50 |
+| tau_CAR at the low end of its range (0.025) | 0.00 | 0.00 | 0.87 | 8 (7 to 8) | 2 | 0 of 50 |
+| tau_CAR at the high end of its range (0.15) | 0.00 | 0.00 | 0.34 | 19 (13 to 19) | 6 | 23 of 50 |
+
+Not run: the plan's structural variants that need another functional form: a linear dose response, combination as best-of-two, an alternative coverage function, survival variant 3 and a Weibull tail. The frozen module implements one form of each.
+
+Four things follow, each for these fifty patients only. First, with every Emax at the break-even multiplier and the optimiser free to choose again, 60% reach a 3-month gain (mean 3.20 months), consistent with the tier-1 figure. Second, no other setting meets the success criterion: the most favourable, ED50 at the low end of its range, brings 14% of patients to 3 months, and a hazard ratio of 0.60 for every payload brings none (largest gain 2.78 months). Third, safety. Re-optimising removes the harm that tier 1 showed for `tau_CAR`: the harm fraction is 0.00 at both ends of its range, with the best configuration changing for 23 of 50 patients at the high end. It does not remove it for `ed50_cells`: at the high end of that range the best plan found is predicted to harm 50% of the fifty, with a mean gain of 0.00 months. Every other setting has a harm fraction of 0.00. **The safety result therefore depends on the assumed ED50**, whose value is set from the dose ranges tested clinically and not from a measured dose response. Fourth, the distinct-configuration count moves with the optimiser seed alone (6, 10 and 9 at seeds 42, 43 and 44) and its lower bound stays at or above the threshold of 3 in every setting (lowest 4).
+
+**Subgroups on TCGA** (the model contains no IDH or MGMT term, so any difference reflects
+age, sex and expression only).
+
+| Subgroup | n | Mean gain (months) | Harm fraction |
+| --- | --- | --- | --- |
+| IDH-mutant | 16 | 0.25 | 0.00 |
+| IDH-wild-type | 231 | 0.62 | 0.00 |
+| not called | 36 | 0.53 | 0.00 |
+| MGMT-methylated | 68 | 0.56 | 0.01 |
+| MGMT-unmethylated | 161 | 0.59 | 0.00 |
+| not called | 54 | 0.62 | 0.00 |
 
 ## 4. Numbers used, and their sources
 
