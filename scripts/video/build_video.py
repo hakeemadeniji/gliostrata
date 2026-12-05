@@ -9,7 +9,8 @@ registered results into the page, so that no number on screen is typed by hand, 
     python scripts/video/build_video.py --stills 12,40  # PNG stills at those seconds
 
 Needs Node 22 or later, Google Chrome and ffmpeg. Output goes to docs/video/, which is not
-committed. There is no music: the video is silent by design.
+committed. This writes the picture only; `make_audio.py` adds the narration and score as a
+second file beside it.
 """
 
 from __future__ import annotations
