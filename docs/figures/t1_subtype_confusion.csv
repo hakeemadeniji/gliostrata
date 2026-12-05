@@ -1,0 +1,17 @@
+reference,called,n
+Classical,Classical,11
+Classical,Mesenchymal,3
+Classical,Proneural,1
+Classical,Neural,0
+Mesenchymal,Classical,3
+Mesenchymal,Mesenchymal,65
+Mesenchymal,Proneural,0
+Mesenchymal,Neural,1
+Proneural,Classical,1
+Proneural,Mesenchymal,1
+Proneural,Proneural,14
+Proneural,Neural,0
+Neural,Classical,0
+Neural,Mesenchymal,0
+Neural,Proneural,3
+Neural,Neural,5

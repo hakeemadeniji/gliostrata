@@ -29,13 +29,23 @@ coefficients expect, and many validate on the very cohort batches they were trai
 **Second**, applying our own transferable survival model to a sealed external partition of 218
 CGGA patients gave a C-index of 0.5385 (95% CI 0.4994–0.5807) against a pre-registered
 threshold of 0.65, and a Brier score at 18 months of 0.2617 (0.2391–0.2829) against 0.25:
-both registered rows FAIL. We report the frozen partitions, the access ledger and the
-read-once discipline as the transferable contribution. **Third**, accepting both results, we
+both registered rows FAIL. Read once each after the registration was deposited, the two
+remaining rows failed as well: the model did not improve on the one reproducible 2024
+comparator (difference in C-index -0.009, 95% CI -0.076 to
++0.059, against a required +0.03), and cross-platform subtype accuracy was
+0.880 with a lower bound of 0.803 against 0.88. We report the
+frozen partitions, the access ledger and the read-once discipline as the transferable
+contribution. **Third**, accepting both results, we
 specify and freeze a model for choosing a stem-cell-delivered therapy configuration per
 patient, with every efficacy parameter fixed by a rule declared before the literature search
 that feeds it (108 records, dual screening and dual extraction). That model is explicitly
 model-conditional: it rests on a survival model that failed its own external validation, and
-no quantity in it is a survival benefit. Its transferable output is the **break-even effect
+no quantity in it is a survival benefit. Run once on the frozen model over the same 218
+patients, it predicts a mean gain of 0.51 months of 24-month restricted
+mean survival; no patient reaches the registered 3-month criterion (FAIL, as the registration
+predicted), 4% are predicted to do worse than standard therapy
+(PASS), and the two optimiser criteria pass, one of them on a metric recorded before the read
+as unable to fail. Its transferable output is the **break-even effect
 size** — the effect a carrier-delivered therapy would have to achieve for the end-to-end
 criterion to be met — which can be set against what oncolytic and CAR therapies have achieved
 in humans.
@@ -472,23 +482,53 @@ analysis with a cohort-independent normalisation gives 0.8541 (95% CI 0.8358 to 
 No cohort was read for this row. Subtype accuracy, the other T1 row, has not been run, so
 T1 as a whole is not reported as met.
 
-### 2.4 What remains
+### 2.4 The two rows read after the deposit, and what remains
 
-| Row | State | What is needed |
-| --- | --- | --- |
-| T2 improvement over a 2024 baseline | Not evaluated; one read after the deposit | The comparator is PMID 38174685 (Part 1), applied as published to CGGA's FPKM release. Batch-stratified C-index, paired percentile bootstrap of the difference (1000 resamples, seed 42), lower bound at least 0.03. A refitted gene-set comparator (option B) is reported descriptively and carries no verdict. |
-| T1 subtype accuracy | Not run | The 108 CGGA microarray patients with a reference Verhaak label, frozen as their own manifest; nearest-centroid classifier with frozen TCGA centroids; exact Clopper-Pearson interval; threshold at least 0.88 on the lower bound; NOT EVALUABLE below 30 labelled patients. The microarray matrix has not been downloaded. |
-| T3 | Not run; data not obtained | PDX growth curves and in vivo NSC tracking. Data in hand by 2027-01-15 and calibration complete by 2027-03-01, or NOT EVALUABLE. |
-| T4 and T5 | Not run; model specified and frozen | **See Part 3**, which supersedes this row. The simulator, response surface and survival model are specified in 3.2 to 3.4, their efficacy prior in 3.5, and the four pre-read controls in 3.6. Closed as NOT EVALUABLE if not frozen by 2027-06-30. |
+Both rows were read once, on 2026-11-29, after the registration was deposited
+(doi:10.17605/OSF.IO/H9YT3) and through the read guard.
 
-The shortlist document records the expectation that the improvement row will be FAIL,
-because clearing a paired difference of +0.03 at the lower bound would need a comparator
-at or below chance on CGGA (`docs/t2_comparator_shortlist.md` section 2 point 5). That
-expectation does not change the registered analysis. [LEAD: the shortlist was written
-before the comparator was named. Decide whether to keep a forward-looking sentence in a
-draft that will be read after the result.] T4 and T5 results, if run, will be predicted
-RMST gains only. Section 2.2 item 6 of the registration says no T5 result may be called
-a survival benefit, and that its credibility is bounded by T2's result.
+**Improvement over a 2024 baseline: FAIL** (`docs/figures/t2_improvement_row`). The comparator
+is the one model of Part 1 that could be run as published (PMID 38174685). On
+210 patients of the sealed partition (8 of the 218 were
+excluded for a missing model feature), batch-stratified, our model scored a C-index of
+0.5358 and the comparator 0.5445. The difference is
+-0.0087 (95% CI -0.0762 to +0.0587; paired bootstrap,
+1000 resamples), against a required improvement of 0.03 on the lower bound. A refitted
+gene-set comparator, registered as descriptive only, scored 0.5312.
+
+The expectation written down before the read was a FAIL, on the reasoning that clearing +0.03
+at the lower bound would need a comparator at or below chance. What the read showed is
+stronger than that: **all three scores sit within 0.05 of chance on this cohort**, the
+published comparator included, and with outcomes permuted within batch they average
+0.50, 0.50 and
+0.50. The row says less about our model against the
+comparator than about the cohort: nothing we could bring to it, including the only 2024
+model of 549 that could be run at all, discriminates survival there.
+
+**Subtype accuracy: FAIL** (`docs/figures/t1_subtype_confusion`). On the 108 labelled
+microarray patients of the frozen scoring set, 95 calls were correct: accuracy
+0.8796, exact 95% interval 0.8030 to 0.9343, against
+0.88 on the lower bound. With 108 patients that bound needs at least 102 correct calls;
+the classifier made 95. By reference label the correct calls were Mesenchymal
+65 of 69, Proneural
+14 of 16, Classical
+11 of 15 and Neural
+5 of 8. This is a cross-platform test: a
+classifier whose centroids were frozen on RNA-seq, applied to microarray one sample at a
+time, with 769 of its 831 genes present. The
+registered scale contingency applied: the matrix holds negative values, so it was already on
+a log scale and was used as distributed. A point estimate just short of the threshold is a respectable
+cross-platform result and still a registered failure, because the criterion was placed on the
+bound, where 108 patients cannot support it short of near-perfect agreement.
+
+| Row | State |
+| --- | --- |
+| T3, tumour growth and cell migration | Not run. No qualifying data source is secured. Each row is decided on 2027-01-08 and is NOT EVALUABLE on that date if none is. |
+| T4 and T5 | Read on 2026-11-29 on the frozen model. **See Part 3, section 3.9.** |
+
+Section 2.2 item 6 of the registration says no T5 result may be called a survival benefit,
+and that its credibility is bounded by T2's result. With all three T2 rows failed, that bound
+is the plainest thing this part contributes to the next.
 
 ### 2.5 Deviations and what was known before the deposit
 
@@ -751,8 +791,7 @@ regret of identically zero, the metric reads exactly 100% whatever its margin, i
 interval is degenerate, and the threshold **cannot fail**. In the pre-read rehearsal this is
 what happened. The metric is unchanged — rewriting it once its behaviour had been measured
 would be worse than reporting that it saturates — and it is reported together with whether it
-saturated and with the mean advantage in months, which does not saturate. [LEAD: this paragraph
-belongs in Results as well if the confirmatory run saturates too.]
+saturated and with the mean advantage in months, which does not saturate. The confirmatory run saturated as well; see 3.9.
 
 **A property of the personalisation count, also recorded before the read.** The count is
 taken over the patients' top fives, and one patient's own top five already holds more than one
@@ -815,6 +854,60 @@ precedes any held-out read. The registration is OSF DOI 10.17605/OSF.IO/H9YT3, d
 
 ---
 
+### 3.9 Results of the registered read
+
+The model was frozen on 2026-11-28 and read once against the sealed partition on 2026-11-29.
+All 218 patients were scored; none lacked age or sex.
+28 also had a record in the cohort's microarray
+batch, which was set aside. Relative to the frozen TCGA reference the cohort was not centred:
+its mesenchymal-like score averaged -0.73 SD (range -6.6 to
+1.3; 26 patients beyond 3 SD) and its immune score
+-0.27 SD. Nothing was re-centred on the cohort.
+
+| Registered criterion | Result | Required | Verdict |
+| --- | --- | --- | --- |
+| T5: fraction of patients with a predicted gain of 3 months or more | 0.00 (0 of 218) | at least 0.50 | **FAIL** |
+| T5: fraction with a predicted gain below zero | 0.041 (9 of 218); upper bound 0.069 | at most 0.10; upper bound at most 0.15 | **PASS** |
+| T4: distinct configurations in the top five, fifty patients | 9; lower bound 5 | lower bound at least 3 | **PASS** |
+| T4: regret reduction of the optimiser over random search | 100%, saturated | at least 25%, signed-rank p < 0.01 | **PASS** |
+
+**The end-to-end criterion fails, as registered in advance** (`docs/figures/t5_registered_gains`).
+The configuration chosen for each patient carries a mean predicted gain of
+0.51 months of 24-month RMST (median 0.48; range
+-0.07 to 1.24). No patient comes within 1.8 months
+of the 3-month bar. This is the outcome the registration stated before the literature search
+was run: an efficacy prior taken from the median of the qualifying preclinical studies, halved
+on the log scale for translation, cannot reach a criterion that needs a hazard ratio near 0.59.
+
+**The safety criterion passes.** For 9 patients the best configuration the optimiser
+found is predicted to do worse than standard therapy, by at most 0.07 months.
+8 of those 9 are among the 12 patients for whom the optimiser
+settled on a prodrug-only configuration, the lowest-toxicity payload, with a gain close to
+zero either way. We cannot say which patient feature drives this, because the read recorded
+each patient's configuration and gain and not the inputs behind them (3.10).
+
+**Personalisation passes, read against its null value** (`docs/figures/t4_personalisation_count`).
+Across the fifty patients the top fives hold 9 distinct
+configurations (bootstrap 95% interval 5 to 9). The
+same count reads 3 to
+4 in a control where nothing distinguishes one patient from
+another, so the lower bound clears both the threshold and the null, by a small margin. The
+stricter count, distinct single best configurations, is
+3 against 1 in the control. Over all
+218 patients the chosen configurations were MSC with the combination for 127, iPSC-NSC with CAR for 79, HB1.F3 with prodrug/enzyme for 9, iPSC-NSC with prodrug/enzyme for 3. The preference for CAR
+follows from its Emax being the largest of the three, and that value rests on a single study.
+
+**The optimiser criterion passes on a metric that could not fail.** GP-EI found the best value
+for every one of the fifty patients, so its regret is zero and the registered percentage is
+100 whatever the margin. The quantity that carries information is the mean advantage over
+random search: 0.21 months of predicted RMST. No surrogate fit
+failed in any run.
+
+Taken with Part 2, the picture is consistent. The framework runs end to end, chooses
+differently for different patients, and searches better than chance; and the therapy it models,
+at the effect sizes the preclinical literature supports, does not approach the benefit the
+protocol set as its criterion.
+
 ## 4. Numbers used, and their sources
 
 Part 3's numbers are traced in `docs/t4t5_sensitivity_plan.md`, `docs/t4t5_emax_search/emax_result.md` and `configs/response_surface_v1.yaml`.
@@ -826,6 +919,10 @@ Counts in Part 1 are computed by the script in the Appendix from
 
 | Number | Where used | Source |
 | --- | --- | --- |
+| T2 improvement: 0.5358, 0.5445, -0.0087 (-0.0762 to +0.0587); n 210 | abstract, 2.4 | `data/results/t2_comparator/improvement_row.json`; prereg section 2.5 |
+| T1 subtype: 95 of 108; 0.8796 (0.8030 to 0.9343); 102 needed | abstract, 2.4 | `data/results/t1/subtype_accuracy.json`; prereg section 2.5 |
+| T4/T5: mean gain 0.51; harm 9 of 218; count 9 (5 to 9); advantage 0.21 | abstract, 3.9 | `data/results/cgga/t4t5_endtoend.json`; prereg section 2.6 |
+| Null value of the T4 count: 3 to 4 | 3.6, 3.9 | `docs/dry_runs/t4t5_controls.json` |
 | 549 records; query; run time 2026-11-27T17:48:54Z | 1.2, 1.3 | `search.json`; records (count) |
 | 69 fail E1 at date and type; 480 continue | 1.3 | records (script) |
 | 392 fail at title and abstract (1 E1, 330 E2, 61 E4); 88 continue | 1.3 | records (script) |

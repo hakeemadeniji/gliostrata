@@ -1,0 +1,3 @@
+quantity,registered_cohort,ci_lower,ci_upper,with_no_personalisation
+Distinct configurations in the top five (the registered metric),9,5,9,3; 4
+Distinct single best configurations,3,,,1
