@@ -140,3 +140,7 @@ data/results/t1/**
 data/results/t2_comparator/**
 !data/results/t2_comparator/improvement_row.json
 !data/results/t1/neftel_mixture_deconvolution_mixtures.parquet
+
+# The explainer video and its audio are rendered by scripts/make_explainer_video.py; only
+# the script is committed.
+docs/video/
