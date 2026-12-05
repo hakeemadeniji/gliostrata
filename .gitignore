@@ -141,8 +141,8 @@ data/results/t2_comparator/**
 !data/results/t2_comparator/improvement_row.json
 !data/results/t1/neftel_mixture_deconvolution_mixtures.parquet
 
-# The explainer video and its audio are rendered by scripts/make_explainer_video.py; only
-# the script is committed.
+# The explainer video is rendered by scripts/video/build_video.py; only the page, the
+# renderer and the fonts are committed.
 docs/video/
 
 # A reference image supplied for the video look. Stock artwork: never committed.
