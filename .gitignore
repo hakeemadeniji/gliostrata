@@ -144,3 +144,6 @@ data/results/t2_comparator/**
 # The explainer video and its audio are rendered by scripts/make_explainer_video.py; only
 # the script is committed.
 docs/video/
+
+# A reference image supplied for the video look. Stock artwork: never committed.
+brain_scan_thematic.jpg

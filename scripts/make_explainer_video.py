@@ -1,6 +1,7 @@
 """Render the GlioStrata explainer video: what each computational test stands for physically.
 
-One scene per test, in the order the framework runs. Each scene animates the physical
+Styled as a holographic medical display. One scene per test, in the order the framework
+runs. Each scene animates the physical
 counterpart of the computation, gives a short explanation, and shows the registered verdict
 before the next scene starts. The T5 scene plots the 218 real predicted gains from the
 committed result file; the schematic parts (the tumour, the cells, the search landscape) are
@@ -29,24 +30,30 @@ W, H, FPS = 1920, 1080, 30
 OUT_DIR = Path("docs/video")
 RESULT = Path("data/results/cgga/t4t5_endtoend.json")
 
-BG = (13, 20, 33)
-PANEL = (22, 32, 50)
-INK = (236, 240, 246)
-MUTED = (150, 162, 180)
-FAINT = (70, 84, 106)
-BLUE, ORANGE, AQUA = (37, 125, 224), (244, 114, 48), (0, 184, 148)
-PASS_C, FAIL_C, PEND_C = (47, 191, 113), (229, 72, 77), (245, 165, 36)
-TUMOUR = (214, 96, 120)
-BRAIN = (60, 78, 108)
+# A holographic medical display: near-black blue, neon line work, glow. The look follows a
+# reference image the project lead supplied; nothing from that image is used. The brain and
+# the scan slices are generated here.
+BG = (5, 9, 18)
+PANEL = (9, 24, 42)
+PANEL_EDGE = (60, 200, 230)
+INK = (226, 246, 255)
+MUTED = (124, 172, 198)
+FAINT = (38, 78, 108)
+BLUE, ORANGE, AQUA = (72, 160, 255), (255, 146, 72), (52, 238, 220)
+PASS_C, FAIL_C, PEND_C = (46, 204, 128), (240, 70, 90), (245, 176, 50)
+TUMOUR = (255, 76, 112)
+ASSETS: dict[str, np.ndarray] = {}
 
 FONT_FILES = {False: ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf",
                       "DejaVuSans.ttf"],
               True: ["C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf",
-                     "DejaVuSans-Bold.ttf"]}
-_FONTS: dict[tuple[int, bool], ImageFont.FreeTypeFont] = {}
+                     "DejaVuSans-Bold.ttf"],
+              "mono": ["C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/cour.ttf",
+                       "DejaVuSansMono.ttf"]}
+_FONTS: dict[tuple, ImageFont.FreeTypeFont] = {}
 
 
-def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+def font(size: int, bold=False) -> ImageFont.FreeTypeFont:
     key = (size, bold)
     if key not in _FONTS:
         for name in FONT_FILES[bold]:
@@ -88,8 +95,30 @@ class Canvas:
         self.texts: list[tuple] = []
 
     def clear(self) -> None:
-        self.img[:] = BG
+        self.img[:] = ASSETS["background"]
         self.texts.clear()
+
+    def blit(self, name: str, x: float, y: float, alpha: float = 1.0,
+             scale: float = 1.0) -> None:
+        """Add a pre-rendered glowing asset onto the frame (light adds, as on a display)."""
+        if alpha <= 0.01:
+            return
+        key = f"{name}@{scale:.3f}"
+        if key not in ASSETS:
+            source = ASSETS[name]
+            size = (int(source.shape[1] * scale), int(source.shape[0] * scale))
+            ASSETS[key] = cv2.resize(source, size, interpolation=cv2.INTER_AREA)
+        asset = ASSETS[key]
+        x, y = int(round(x)), int(round(y))
+        h, w = asset.shape[:2]
+        x1, y1, x2, y2 = max(x, 0), max(y, 0), min(x + w, W), min(y + h, H)
+        if x2 <= x1 or y2 <= y1:
+            return
+        part = asset[y1 - y:y2 - y, x1 - x:x2 - x]
+        if alpha < 0.999:
+            part = cv2.convertScaleAbs(part, alpha=float(alpha))
+        region = self.img[y1:y2, x1:x2]
+        cv2.add(region, part, dst=region)
 
     def circle(self, x, y, r, color, alpha=1.0, base=BG, width=0) -> None:
         if alpha <= 0.01 or r <= 0:
@@ -127,6 +156,18 @@ class Canvas:
             return
         c = mix(color, alpha, base)
         x1, y1, x2, y2, r = int(x1), int(y1), int(x2), int(y2), int(radius)
+        if color == PANEL:
+            # A display panel: a dark pane, a thin lit edge and brighter corner brackets.
+            cv2.rectangle(self.img, (x1, y1), (x2, y2), c, -1)
+            edge = mix(PANEL_EDGE, 0.38 * alpha, base)
+            cv2.rectangle(self.img, (x1, y1), (x2, y2), edge, 1, cv2.LINE_AA)
+            bright = mix(PANEL_EDGE, 0.95 * alpha, base)
+            arm = max(8, min(18, (x2 - x1) // 6, (y2 - y1) // 3))
+            for cx, cy, dx, dy in ((x1, y1, 1, 1), (x2, y1, -1, 1), (x1, y2, 1, -1),
+                                   (x2, y2, -1, -1)):
+                cv2.line(self.img, (cx, cy), (cx + arm * dx, cy), bright, 2, cv2.LINE_AA)
+                cv2.line(self.img, (cx, cy), (cx, cy + arm * dy), bright, 2, cv2.LINE_AA)
+            return
         r = max(0, min(r, (x2 - x1) // 2, (y2 - y1) // 2))
         if r == 0:
             cv2.rectangle(self.img, (x1, y1), (x2, y2), c, -1)
@@ -143,6 +184,11 @@ class Canvas:
         self.texts.append((x, y, s, size, mix(color, alpha, base), bold, anchor, max_width, gap))
 
     def render(self, fade: float = 1.0) -> bytes:
+        # Glow: everything bright bleeds a little, which is most of the holographic look.
+        small = cv2.resize(self.img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+        halo = cv2.resize(cv2.GaussianBlur(small, (0, 0), 7), (W, H),
+                          interpolation=cv2.INTER_LINEAR)
+        cv2.addWeighted(self.img, 1.0, halo, 0.55, 0, dst=self.img)
         image = Image.fromarray(self.img)
         draw = ImageDraw.Draw(image)
         for x, y, s, size, color, bold, anchor, max_width, gap in self.texts:
@@ -151,11 +197,12 @@ class Canvas:
             for index, line_text in enumerate(lines):
                 draw.text((x, y + index * size * gap), line_text, font=f, fill=color,
                           anchor=anchor)
-        frame = np.asarray(image)
+        # Scanlines and a vignette, then the scene fade.
+        frame = np.asarray(image).astype(np.float32) * ASSETS["screen"]
         if fade < 0.999:
-            base = np.array(BG, dtype=np.float32)
-            frame = (base + (frame.astype(np.float32) - base) * max(0.0, fade)).astype(np.uint8)
-        return frame.tobytes()
+            base = ASSETS["background"].astype(np.float32) * ASSETS["screen"]
+            frame = base + (frame - base) * max(0.0, fade)
+        return np.clip(frame, 0, 255).astype(np.uint8).tobytes()
 
 
 def wrap(text: str, f: ImageFont.FreeTypeFont, max_width: float) -> list[str]:
@@ -208,7 +255,7 @@ def chip(c: Canvas, x: int, y: int, label: str, verdict: str, a: float, width: i
     c.rect(x, y, x + width, y + 62, PANEL, a, radius=14)
     c.rect(x + width - 150, y + 9, x + width - 12, y + 53, colour, a, radius=10)
     base = mix(PANEL, a)
-    c.text(x + width - 81, y + 31, verdict, 24, (255, 255, 255), True, "mm", a,
+    c.text(x + width - 81, y + 31, verdict, 24, (6, 14, 26), True, "mm", a,
            base=mix(colour, a))
     c.text(x + 22, y + 31, label, 25, INK, False, "lm", a, base=base, max_width=width - 190)
 
@@ -224,16 +271,57 @@ def blob(cx, cy, r, phase, wobble=0.12, n=72):
     return np.column_stack([cx + radius * np.cos(angles), cy + radius * np.sin(angles)])
 
 
-def brain(c: Canvas, cx, cy, a, scale=1.0):
-    c.ellipse(cx, cy, 330 * scale, 262 * scale, BRAIN, 0.55 * a)
-    c.ellipse(cx, cy, 330 * scale, 262 * scale, MUTED, 0.5 * a, width=2)
-    for k in range(5):
-        points = [(cx - 250 * scale + 500 * scale * u,
-                   cy - 170 * scale + 85 * scale * k + 22 * scale * math.sin(7 * u + k))
-                  for u in np.linspace(0, 1, 40)]
-        points = [p for p in points
-                  if ((p[0] - cx) / (318 * scale)) ** 2 + ((p[1] - cy) / (250 * scale)) ** 2 < 1]
-        c.polyline(points, MUTED, 2, 0.22 * a)
+def holo_blob(c: Canvas, cx, cy, r, phase, a) -> None:
+    """A tumour as the display would draw it: a dim fill, a bright edge, inner contours."""
+    c.polygon(blob(cx, cy, r, phase), TUMOUR, 0.30 * a)
+    for shrink, strength in ((1.0, 1.0), (0.72, 0.55), (0.44, 0.4)):
+        c.polyline(blob(cx, cy, r * shrink, phase + shrink), TUMOUR, 2, strength * a,
+                   closed=True)
+
+
+BRAIN_SIZE = (1040, 820)        # the asset's width and height before scaling
+BRAIN_TUMOUR = (0.585, 0.335)   # where the tumour sits, as a fraction of the asset
+BRAIN_SITE = (0.30, 0.56)       # the injection site
+
+
+def brain(c: Canvas, x, y, a, scale=0.74):
+    """Draw the brain with its top-left corner at (x, y); return the tumour and site points."""
+    c.blit("brain", x, y, a, scale)
+    w, h = BRAIN_SIZE[0] * scale, BRAIN_SIZE[1] * scale
+    return ((x + BRAIN_TUMOUR[0] * w, y + BRAIN_TUMOUR[1] * h),
+            (x + BRAIN_SITE[0] * w, y + BRAIN_SITE[1] * h))
+
+
+def callout(c: Canvas, x, y, lx, ly, label: str, a: float) -> None:
+    """A label on a dark plate, tied by a leader line to the point it names."""
+    if a <= 0.01:
+        return
+    width = font(22).getlength(label) + 28
+    c.line((x, y), (lx, ly), INK, 2, 0.9 * a)
+    c.rect(lx - width / 2, ly - 20, lx + width / 2, ly + 20, PANEL, a)
+    c.text(lx, ly, label, 22, INK, False, "mm", a, base=mix(PANEL, a))
+
+
+def viewport(c: Canvas, x1, y1, x2, y2, label: str, a: float, t: float) -> None:
+    """A scan viewport: corner brackets, tick marks, a readout label and a sweeping line."""
+    arm = 34
+    for cx, cy, dx, dy in ((x1, y1, 1, 1), (x2, y1, -1, 1), (x1, y2, 1, -1), (x2, y2, -1, -1)):
+        c.line((cx, cy), (cx + arm * dx, cy), AQUA, 2, 0.9 * a)
+        c.line((cx, cy), (cx, cy + arm * dy), AQUA, 2, 0.9 * a)
+    for k in range(1, 12):
+        yy = y1 + (y2 - y1) * k / 12
+        c.line((x1, yy), (x1 + (10 if k % 3 else 20), yy), AQUA, 1, 0.45 * a)
+    c.text(x1 + 46, y1 + 12, label, 17, MUTED, "mono", "la", a)
+    sweep = y1 + ((t * 0.16) % 1.0) * (y2 - y1)
+    c.line((x1 + 6, sweep), (x2 - 6, sweep), AQUA, 1, 0.35 * a)
+
+
+def slice_panel(c: Canvas, name: str, x, y, label: str, a: float) -> None:
+    asset = ASSETS[name]
+    h, w = asset.shape[:2]
+    c.rect(x - 8, y - 8, x + w + 8, y + h + 26, PANEL, 0.7 * a)
+    c.blit(name, x, y, a)
+    c.text(x, y + h + 4, label, 15, MUTED, "mono", "la", a)
 
 
 def person(c: Canvas, x, y, colour, a, size=1.0):
@@ -246,23 +334,27 @@ def person(c: Canvas, x, y, colour, a, size=1.0):
 
 def scene_title(c: Canvas, t: float, total: float) -> None:
     a = window(t, 0.2, total, 0.8)
+    c.blit("brain", (W - BRAIN_SIZE[0] * 1.15) / 2, 70, 0.22 * a, 1.15)
     c.text(W / 2, 400, "GlioStrata", 120, INK, True, "mm", a)
     c.text(W / 2, 520, "What the computation was testing, step by step", 46, AQUA, False,
            "mm", ramp(t, 1.0, 1.0) * a)
     c.text(W / 2, 640, "A pre-registered study in five tests and eleven pass/fail thresholds",
-           32, MUTED, False, "mm", ramp(t, 2.0, 1.0) * a)
-    c.text(W / 2, 700, "A computer model. No patient was treated.", 32, MUTED, False, "mm",
+           32, INK, False, "mm", ramp(t, 2.0, 1.0) * a)
+    c.text(W / 2, 700, "A computer model. No patient was treated.", 32, INK, False, "mm",
            ramp(t, 2.8, 1.0) * a)
 
 
 def scene_question(c: Canvas, t: float, total: float) -> None:
     a = window(t, 0, total)
     header(c, 0, "The question", "", a)
-    cx, cy = 620, 520
-    brain(c, cx, cy, a)
-    tx, ty = cx + 120, cy - 30
-    c.polygon(blob(tx, ty, 62 + 4 * math.sin(t * 1.5), t * 0.8), TUMOUR, a * ramp(t, 0.8))
-    c.text(tx, ty - 118, "tumour", 24, INK, False, "mm", a * ramp(t, 1.2))
+    (tx, ty), (sx, sy) = brain(c, 200, 222, a)
+    viewport(c, 150, 216, 1010, 826, "LATERAL VIEW  //  ILLUSTRATIVE RENDERING, NOT A PATIENT SCAN",
+             a, t)
+    for k, (name, label) in enumerate((("slice0", "AX-01"), ("slice1", "AX-02"),
+                                       ("slice2", "AX-03"))):
+        slice_panel(c, name, 1640, 262 + 188 * k, label, a * ramp(t, 0.6 + 0.3 * k))
+    holo_blob(c, tx, ty, 50 + 4 * math.sin(t * 1.5), t * 0.8, a * ramp(t, 0.8))
+    callout(c, tx, ty - 52, tx + 150, ty - 150, "tumour", a * ramp(t, 1.2))
 
     # Standard care, then the idea: cells injected at one site and drawn toward the tumour.
     for index, word in enumerate(("Surgery", "Radiotherapy", "Chemotherapy")):
@@ -272,10 +364,9 @@ def scene_question(c: Canvas, t: float, total: float) -> None:
     c.text(1340, 290, "Standard care (the Stupp protocol)", 26, MUTED, False, "mm",
            a * window(t, 6.0, 12.5))
 
-    sx, sy = cx - 190, cy + 110
     start = 13.0
     c.circle(sx, sy, 9, INK, a * window(t, start - 0.5, total), width=2)
-    c.text(sx, sy + 34, "injection site", 22, MUTED, False, "mm", a * window(t, start, total))
+    callout(c, sx, sy + 12, sx - 60, sy + 96, "injection site", a * window(t, start, total))
     rng = np.random.default_rng(4)
     for k in range(26):
         delay = start + 0.12 * k
@@ -283,7 +374,7 @@ def scene_question(c: Canvas, t: float, total: float) -> None:
         if t < delay:
             continue
         angle = rng.uniform(0, 2 * math.pi)
-        ex, ey = tx + 80 * math.cos(angle), ty + 80 * math.sin(angle)
+        ex, ey = tx + 66 * math.cos(angle), ty + 66 * math.sin(angle)
         bend = rng.uniform(-60, 60)
         px = sx + (ex - sx) * progress + bend * math.sin(math.pi * progress) * 0.4
         py = sy + (ey - sy) * progress - bend * math.sin(math.pi * progress)
@@ -309,7 +400,7 @@ def scene_t1(c: Canvas, t: float, total: float) -> None:
     a = window(t, 0, total)
     header(c, 1, "Test 1: reading the tumour",
            "Physical version: a tissue sample is taken and its active genes are measured", a)
-    c.polygon(blob(300, 520, 86, t * 0.7), TUMOUR, a)
+    holo_blob(c, 300, 520, 86, t * 0.7, a)
     c.text(300, 650, "tumour sample", 24, MUTED, False, "mm", a)
 
     # The sample travels to the sequencer.
@@ -337,7 +428,7 @@ def scene_t1(c: Canvas, t: float, total: float) -> None:
         aa = a * ramp(t, 7.0 + 0.2 * k)
         chosen = name == "Mesenchymal" and t > 9.0
         c.rect(1540, 310 + 70 * k, 1800, 366 + 70 * k, AQUA if chosen else PANEL, aa, radius=12)
-        c.text(1670, 338 + 70 * k, name, 26, INK, chosen, "mm", aa,
+        c.text(1670, 338 + 70 * k, name, 26, (6, 14, 26) if chosen else INK, chosen, "mm", aa,
                base=mix(AQUA if chosen else PANEL, aa))
     c.text(1670, 280, "which of four subtypes?", 24, MUTED, False, "mm", a * ramp(t, 7.0))
 
@@ -431,7 +522,7 @@ def scene_t3(c: Canvas, t: float, total: float) -> None:
     # Left: a tumour growing, with its volume measured.
     growth = ease(t / 9.0)
     c.text(430, 300, "Tumour growth", 28, INK, True, "mm", a)
-    c.polygon(blob(300, 520, 40 + 70 * growth, t * 0.6), TUMOUR, a)
+    holo_blob(c, 300, 520, 40 + 70 * growth, t * 0.6, a)
     ax1, ax2, ay1, ay2 = 500, 860, 640, 380
     c.line((ax1, ay1), (ax2, ay1), MUTED, 2, a)
     c.line((ax1, ay1), (ax1, ay2), MUTED, 2, a)
@@ -451,7 +542,7 @@ def scene_t3(c: Canvas, t: float, total: float) -> None:
     # Right: cells leaving an injection site and reaching the tumour.
     c.text(1380, 300, "Cell migration", 28, INK, True, "mm", a)
     tx, ty, sx, sy = 1620, 480, 1120, 600
-    c.polygon(blob(tx, ty, 70, t * 0.5), TUMOUR, a)
+    holo_blob(c, tx, ty, 70, t * 0.5, a)
     c.circle(sx, sy, 10, INK, a, width=2)
     c.text(sx, sy + 36, "injection site", 22, MUTED, False, "mm", a)
     rng = np.random.default_rng(11)
@@ -679,7 +770,7 @@ def scene_results(c: Canvas, t: float, total: float) -> None:
         c.text(x + 84, y + 23, name, 26, INK, True, "lm", aa, base=base)
         c.text(x + 84, y + 51, detail, 21, MUTED, False, "lm", aa, base=base)
         c.rect(x + 664, y + 13, x + 806, y + 57, colour, aa, radius=10)
-        c.text(x + 735, y + 35, verdict, 22, (255, 255, 255), True, "mm", aa,
+        c.text(x + 735, y + 35, verdict, 22, (6, 14, 26), True, "mm", aa,
                base=mix(colour, aa))
     caption(c, "Four passed, five failed, two are waiting on data from other groups. "
                "Each threshold was fixed before its data were read.",
@@ -723,6 +814,184 @@ def build_scenes(gains: np.ndarray) -> list[tuple[str, float, object]]:
         ("results", 17.0, scene_results),
         ("meaning", 18.0, scene_meaning),
     ]
+
+
+# --- generated assets: background, brain, scan slices ---------------------------------------
+
+def _smooth_noise(shape: tuple[int, int], cell: int, rng: np.random.Generator) -> np.ndarray:
+    h, w = shape
+    coarse = rng.random((h // cell + 3, w // cell + 3)).astype(np.float32)
+    fine = cv2.resize(coarse, (w, h), interpolation=cv2.INTER_CUBIC)
+    return cv2.GaussianBlur(fine, (0, 0), cell * 0.35)
+
+
+def _closed_curve(points: list[tuple[float, float]], n: int = 720) -> np.ndarray:
+    from scipy.interpolate import splev, splprep
+
+    pts = np.asarray([*points, points[0]], dtype=float)
+    tck, _ = splprep([pts[:, 0], pts[:, 1]], s=0, per=True)
+    x, y = splev(np.linspace(0, 1, n, endpoint=False), tck)
+    return np.column_stack([x, y])
+
+
+def _ramp_colour(tone: np.ndarray, stops: list[tuple[float, tuple[int, int, int]]]) -> np.ndarray:
+    xs = [s for s, _ in stops]
+    return np.stack([np.interp(tone, xs, [c[k] for _, c in stops]) for k in range(3)],
+                    axis=-1).astype(np.float32)
+
+
+def _glow(image: np.ndarray, *sigmas_and_gains: tuple[float, float]) -> np.ndarray:
+    out = image.copy()
+    for sigma, gain in sigmas_and_gains:
+        out += gain * cv2.GaussianBlur(image, (0, 0), sigma)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def build_background() -> np.ndarray:
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2))
+    image = np.zeros((H, W, 3), np.float32) + np.array(BG, np.float32)
+    image += (np.clip(1 - r, 0, 1) ** 1.6)[..., None] * np.array((5, 16, 30), np.float32)
+    grid = np.zeros((H, W), np.float32)
+    grid[:, ::60] = 1.0
+    grid[::60, :] = 1.0
+    image += grid[..., None] * np.array((6, 15, 22), np.float32)
+    return np.clip(image, 0, 255).astype(np.uint8)
+
+
+def build_screen() -> np.ndarray:
+    """Per-pixel multiplier: faint scanlines and a vignette."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2))
+    vignette = 1.0 - 0.28 * np.clip(r - 0.55, 0, 1) ** 1.5
+    lines = np.ones((H, 1), np.float32)
+    lines[::3] = 0.90
+    return (vignette * lines)[..., None].astype(np.float32)
+
+
+def build_brain(seed: int = 7) -> np.ndarray:
+    """A lateral view of a brain as glowing line work: folded contours inside a cerebrum
+    outline, a striated cerebellum, a brainstem and a few inner arcs. Entirely generated."""
+    width, height = BRAIN_SIZE
+    rng = np.random.default_rng(seed)
+    scale = np.array([width, height], dtype=float)
+    cerebrum = _closed_curve([
+        (0.06, 0.50), (0.09, 0.34), (0.19, 0.19), (0.34, 0.09), (0.52, 0.06), (0.70, 0.09),
+        (0.85, 0.20), (0.94, 0.36), (0.95, 0.52), (0.89, 0.63), (0.76, 0.66), (0.63, 0.68),
+        (0.54, 0.78), (0.40, 0.83), (0.28, 0.77), (0.25, 0.66), (0.16, 0.63), (0.09, 0.59),
+    ]) * scale
+    mask = np.zeros((height, width), np.uint8)
+    cv2.fillPoly(mask, [np.round(cerebrum).astype(np.int32)], 255)
+
+    # Folds: the zero crossings of a banded smooth field wind like sulci.
+    field = (_smooth_noise((height, width), 52, rng)
+             + 0.55 * _smooth_noise((height, width), 24, rng))
+    band = np.sin(2 * np.pi * field * 3.1)
+    lines = np.zeros((height, width), np.float32)
+    for level, weight, thickness in ((0.0, 1.0, 2), (0.7, 0.32, 1), (-0.7, 0.32, 1)):
+        binary = cv2.bitwise_and(((band > level) * 255).astype(np.uint8), mask)
+        contours, _ = cv2.findContours(binary, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+        layer = np.zeros((height, width), np.uint8)
+        cv2.drawContours(layer, contours, -1, 255, thickness, cv2.LINE_AA)
+        lines = np.maximum(lines, layer.astype(np.float32) / 255.0 * weight)
+    outline = np.zeros((height, width), np.uint8)
+    cv2.polylines(outline, [np.round(cerebrum).astype(np.int32)], True, 255, 2, cv2.LINE_AA)
+    lines = np.maximum(lines, outline.astype(np.float32) / 255.0)
+
+    # Colour runs from red and amber at the core to green and cyan at the surface.
+    yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)
+    radial = np.hypot((xx - 0.52 * width) / (0.46 * width), (yy - 0.50 * height) / (0.44 * height))
+    tone = np.clip(0.72 * radial + 0.55 * (_smooth_noise((height, width), 110, rng) - 0.5), 0, 1)
+    colour = _ramp_colour(tone, [(0.0, (255, 70, 96)), (0.34, (255, 170, 84)),
+                                 (0.60, (70, 255, 176)), (1.0, (56, 214, 255))])
+    image = lines[..., None] * colour
+
+    # The cerebellum: its own region, striated.
+    cb_centre, cb_axes = (0.745 * width, 0.775 * height), (0.150 * width, 0.105 * height)
+    cb_mask = np.zeros((height, width), np.uint8)
+    cv2.ellipse(cb_mask, (int(cb_centre[0]), int(cb_centre[1])),
+                (int(cb_axes[0]), int(cb_axes[1])), -12, 0, 360, 255, -1)
+    image[cb_mask > 0] *= 0.12
+    folia = np.zeros((height, width), np.uint8)
+    for k in range(17):
+        v = -0.95 + 1.9 * k / 16
+        xs = np.linspace(-1, 1, 60)
+        pts = np.column_stack([cb_centre[0] + cb_axes[0] * xs,
+                               cb_centre[1] + cb_axes[1] * (v + 0.30 * (1 - xs ** 2) * (0.4 - v))])
+        cv2.polylines(folia, [np.round(pts).astype(np.int32)], False, 255, 1, cv2.LINE_AA)
+    folia = cv2.bitwise_and(folia, cb_mask)
+    cv2.ellipse(folia, (int(cb_centre[0]), int(cb_centre[1])),
+                (int(cb_axes[0]), int(cb_axes[1])), -12, 0, 360, 255, 2, cv2.LINE_AA)
+    image += (folia.astype(np.float32) / 255.0)[..., None] * np.array((255, 104, 132), np.float32)
+
+    # The brainstem, and inner arcs seen through the surface.
+    extra = np.zeros((height, width, 3), np.float32)
+    for k in range(6):
+        offset = (k - 2.5) * 0.011
+        pts = np.array([(0.585 + offset, 0.70), (0.600 + offset, 0.80), (0.622 + offset, 0.90),
+                        (0.640 + offset, 0.985)]) * scale
+        layer = np.zeros((height, width), np.uint8)
+        cv2.polylines(layer, [np.round(pts).astype(np.int32)], False, 255, 1, cv2.LINE_AA)
+        extra += (layer.astype(np.float32) / 255.0)[..., None] * np.array((255, 150, 96))
+    for points, tint, thickness in (
+            ([(0.30, 0.52), (0.42, 0.36), (0.58, 0.33), (0.72, 0.42), (0.74, 0.54)],
+             (255, 190, 214), 2),
+            ([(0.34, 0.56), (0.45, 0.43), (0.58, 0.40), (0.68, 0.47), (0.69, 0.56)],
+             (255, 150, 190), 1),
+            ([(0.17, 0.62), (0.32, 0.60), (0.48, 0.55), (0.62, 0.47), (0.74, 0.44)],
+             (236, 255, 255), 2)):
+        from scipy.interpolate import splev, splprep
+
+        pts = np.asarray(points, dtype=float)
+        tck, _ = splprep([pts[:, 0], pts[:, 1]], s=0, k=3)
+        x, y = splev(np.linspace(0, 1, 140), tck)
+        layer = np.zeros((height, width), np.uint8)
+        cv2.polylines(layer, [np.round(np.column_stack([x, y]) * scale).astype(np.int32)],
+                      False, 255, thickness, cv2.LINE_AA)
+        extra += (layer.astype(np.float32) / 255.0)[..., None] * np.array(tint, np.float32) * 0.8
+    image += extra
+    return _glow(image * 0.92, (3.0, 0.55), (10.0, 0.38), (26.0, 0.22))
+
+
+def build_slice(seed: int, tint: tuple[int, int, int], size: tuple[int, int] = (150, 146)
+                ) -> np.ndarray:
+    """An axial slice in the style of a scan: folded tissue, ventricles, a bright rim."""
+    w, h = size
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    ex, ey = (xx - w / 2) / (w * 0.40), (yy - h / 2) / (h * 0.45)
+    r = np.hypot(ex, ey)
+    field = _smooth_noise((h, w), 15, rng) + 0.5 * _smooth_noise((h, w), 7, rng)
+    folds = 0.5 + 0.5 * np.sin(2 * np.pi * field * 3.6)
+    folds = 0.5 * (folds + folds[:, ::-1])            # roughly symmetric, as anatomy is
+    tissue = np.where(r < 1.0, 0.10 + 0.62 * folds ** 1.6 * (0.45 + 0.55 * np.clip(r, 0, 1)), 0.0)
+    ventricles = np.exp(-(((np.abs(ex) - 0.17) / 0.10) ** 2 + ((ey + 0.04) / 0.30) ** 2))
+    tissue *= 1.0 - 0.92 * ventricles
+    tissue *= 1.0 - 0.55 * np.exp(-(ex / 0.035) ** 2) * (np.abs(ey) > 0.18)
+    rim = np.exp(-((r - 1.07) / 0.04) ** 2)
+    image = (tissue[..., None] * np.array(tint, np.float32)
+             + rim[..., None] * np.array((190, 232, 255), np.float32) * 0.6)
+    return _glow(image, (2.0, 0.3), (7.0, 0.18))
+
+
+def build_assets() -> None:
+    ASSETS["background"] = build_background()
+    ASSETS["screen"] = build_screen()
+    ASSETS["brain"] = build_brain()
+    for index, tint in enumerate(((84, 176, 255), (120, 214, 255), (255, 128, 96))):
+        ASSETS[f"slice{index}"] = build_slice(30 + index, tint)
+
+
+def hud(c: Canvas, seconds: float) -> None:
+    """The display's own frame: corner brackets and two small readouts."""
+    for x, y, dx, dy in ((40, 30, 1, 1), (W - 40, 30, -1, 1), (40, H - 30, 1, -1),
+                         (W - 40, H - 30, -1, -1)):
+        c.line((x, y), (x + 52 * dx, y), AQUA, 2, 0.75)
+        c.line((x, y), (x, y + 52 * dy), AQUA, 2, 0.75)
+    c.text(120, H - 44, "GLIOSTRATA  //  PRE-REGISTERED  //  DOI 10.17605/OSF.IO/H9YT3", 16,
+           MUTED, "mono", "la", 0.8)
+    c.text(W - 120, H - 44, f"MODEL OUTPUT  //  NO PATIENT TREATED  //  T+{int(seconds):03d}s",
+           16, MUTED, "mono", "ra", 0.8)
 
 
 # --- music ------------------------------------------------------------------------------------
@@ -794,6 +1063,7 @@ def main(argv=None) -> None:
     args = parser.parse_args(argv)
 
     scenes = build_scenes(load_gains())
+    build_assets()
     canvas = Canvas()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -801,6 +1071,7 @@ def main(argv=None) -> None:
         for name, seconds, draw in scenes:
             for label, at in (("mid", 0.45), ("end", 0.9)):
                 canvas.clear()
+                hud(canvas, seconds * at)
                 draw(canvas, seconds * at, seconds)
                 frame = np.frombuffer(canvas.render(), dtype=np.uint8).reshape(H, W, 3)
                 Image.fromarray(frame).save(OUT_DIR / f"preview_{name}_{label}.png")
@@ -820,6 +1091,7 @@ def main(argv=None) -> None:
         frames = int(round(seconds * FPS))
         for k in range(frames):
             canvas.clear()
+            hud(canvas, done / FPS + k / FPS)
             draw(canvas, k / FPS, seconds)
             encoder.stdin.write(canvas.render())
         done += frames
