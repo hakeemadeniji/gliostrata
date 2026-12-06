@@ -590,7 +590,7 @@ function tTitle(ctx,w,h,lt,u,L){
   ctx.save();A(ctx,1);ctx.font="500 "+1.6*u+"px "+F.mono;ctx.fillStyle=C.cy;ctx.letterSpacing=0.5*u+"px";decode(ctx,"PRE-REGISTERED STUDY",cx,cy-8.4*u,lt,0.12,0.35,"center");
   ctx.font="700 "+11.5*u+"px "+F.disp;ctx.letterSpacing=0.25*u+"px";ctx.fillStyle=C.wh;ctx.shadowColor=C.cy;ctx.shadowBlur=u*(1.6+5*(1-e3(lin(lt,0.2,1.0))));decode(ctx,"GLIOSTRATA",cx,cy+2.2*u,lt,0.15,0.45,"center");noglow(ctx);
   var s1="WATCH THE FULL BREAKDOWN ON YOUTUBE";ctx.font="500 "+(L.land?2.2:2.4)*u+"px "+F.mono;ctx.letterSpacing=0.22*u+"px";ctx.fillStyle=C.wh;typeLine(ctx,s1,cx-ctx.measureText(s1).width/2,cy+9.6*u,lt,1.1,60,false);ctx.letterSpacing="0px";
-  var link=(DATA.url||DATA.channel||"").toUpperCase(),fs=3.0;ctx.font="500 "+fs*u+"px "+F.mono;while(ctx.measureText(link).width>w-22*u&&fs>1.4){fs-=0.1;ctx.font="500 "+fs*u+"px "+F.mono}
+  var link=DATA.url||(DATA.channel||"").toUpperCase(),fs=3.0;/* a link keeps its case: a video id is case-sensitive */ctx.font="500 "+fs*u+"px "+F.mono;while(ctx.measureText(link).width>w-22*u&&fs>1.4){fs-=0.1;ctx.font="500 "+fs*u+"px "+F.mono}
   if(link&&lt>1.9){var lw=ctx.measureText(link).width,bw=lw+6*u,bh=6.2*u,bx=cx-bw/2,by=cy+12.4*u,p=e3(lin(lt,1.9,2.4)),pulse=0.5+0.5*Math.sin((lt-1.9)*4.2);
     ctx.save();A(ctx,p);ctx.fillStyle="rgba(70,240,224,"+(0.06+0.05*pulse)+")";ctx.fillRect(bx,by,bw*p,bh);ctx.strokeStyle=C.cy;ctx.lineWidth=Math.max(1.5,0.22*u);ctx.shadowColor=C.cy;ctx.shadowBlur=u*(0.8+1.4*pulse);brackets(ctx,bx,by,bw,bh,1.6*u);ctx.restore();
     ctx.fillStyle=C.cy;typeLine(ctx,link,cx-lw/2,by+bh/2+fs*u*0.36,lt,2.1,70,false);

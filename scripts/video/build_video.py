@@ -124,7 +124,9 @@ def build_page(mode: str = "full", url: str = "", channel: str = "") -> Path:
     marker, mode_marker = "var DATA=/*DATA*/null;", 'var MODE=/*MODE*/"full";'
     if template.count(marker) != 1 or template.count(mode_marker) != 1:
         raise SystemExit("the page's data or mode marker is missing or repeated")
-    data = collect() | {"url": url, "channel": channel}
+    # Shown as typed apart from the scheme and "www.": a video id is case-sensitive.
+    shown = url.strip().removeprefix("https://").removeprefix("http://").removeprefix("www.")
+    data = collect() | {"url": shown, "channel": channel}
     page = BUILD / f"gliostrata-{'trailer' if mode == 'trailer' else 'signal'}.html"
     page.write_text(template.replace(marker, "var DATA=" + json.dumps(data) + ";")
                     .replace(mode_marker, "var MODE=" + json.dumps(mode) + ";"), encoding="utf-8")
