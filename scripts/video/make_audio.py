@@ -164,18 +164,18 @@ def impulse(seed: int, seconds: float, decay: float, top: float) -> np.ndarray:
 
 
 # ------------------------------------------------------------------------------- narrator
-def speak(rate: int) -> list[np.ndarray]:
+def speak(texts: list[str], rate: int, tag: str = "line") -> list[np.ndarray]:
     """Synthesise every line with the installed voice; returns trimmed mono clips."""
     WORK.mkdir(parents=True, exist_ok=True)
     lines = []
-    for i, (_, text) in enumerate(NARRATION):
+    for i, text in enumerate(texts):
         parts = []
         for k, piece in enumerate(text.split("GlioStrata")):
             if k:
                 parts.append({"text": "GlioStrata", "ipa": NAME_IPA})
             if piece:
                 parts.append({"text": piece})
-        lines.append({"file": str(WORK / f"line_{i:02d}.wav"), "parts": parts})
+        lines.append({"file": str(WORK / f"{tag}_{i:02d}.wav"), "parts": parts})
     (WORK / "lines.json").write_text(json.dumps(lines, ensure_ascii=False), encoding="utf-8")
     (WORK / "speak.ps1").write_text(SPEAK_PS1, encoding="ascii")
     subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
@@ -216,15 +216,22 @@ def synthetic_voice(x: np.ndarray, amount: float) -> np.ndarray:
 
 def narration_bus(clips, layout, total: int, amount: float) -> tuple[np.ndarray, list[dict]]:
     """The narrator on a stereo bus, each line placed in its scene; and how each one fits."""
-    dry = np.zeros(total)
-    report = []
+    report, placed = [], []
     for clip, (offset, _), (key, start, length) in zip(clips, NARRATION, layout):
         seconds = len(clip) / SR
         spare = length - offset - seconds
         report.append({"scene": key, "starts": round(start + offset, 2),
                        "speech_s": round(seconds, 2), "scene_s": length,
                        "spare_s": round(spare, 2)})
-        i = int((start + offset) * SR)
+        placed.append((start + offset, clip))
+    return voice_bus(placed, total, amount), report
+
+
+def voice_bus(placed, total: int, amount: float) -> np.ndarray:
+    """The narrator on a stereo bus: each clip at its time, treated, levelled, in a small room."""
+    dry = np.zeros(total)
+    for start, clip in placed:
+        i = int(start * SR)
         voiced = synthetic_voice(clip, amount)
         n = min(len(voiced), total - i)
         dry[i:i + n] += voiced[:n]
@@ -235,7 +242,7 @@ def narration_bus(clips, layout, total: int, amount: float) -> tuple[np.ndarray,
     echo[shift:] = dry[:-shift] * 0.13
     room_l = convolve(dry, impulse(31, 0.9, 0.22, 5200)) * 0.10
     room_r = convolve(dry, impulse(32, 0.9, 0.22, 5200)) * 0.10
-    return np.stack([dry + echo * 0.6 + room_l, dry + echo + room_r], 1), report
+    return np.stack([dry + echo * 0.6 + room_l, dry + echo + room_r], 1)
 
 
 # ------------------------------------------------------------------------------- score
@@ -250,6 +257,30 @@ def euclid(hits: int, steps: int, turn: int = 0) -> list[int]:
 
 VOWELS = {"a": ((800, 1150, 2900), (1.0, 0.5, 0.25)), "o": ((450, 800, 2830), (1.0, 0.45, 0.2)),
           "e": ((400, 1600, 2700), (1.0, 0.4, 0.3)), "i": ((350, 2000, 2800), (1.0, 0.3, 0.3))}
+
+
+def plink(m, tau, level):
+    """A glass note: a sine with two quick overtones."""
+    seconds = min(6.0, tau * 7)
+    tt = np.arange(int(seconds * SR)) / SR
+    f = mf(m)
+    tone = (np.sin(2 * np.pi * f * tt) + 0.30 * np.sin(4 * np.pi * f * tt) * np.exp(-tt / 0.03)
+            + 0.10 * np.sin(2 * np.pi * 3.01 * f * tt) * np.exp(-tt / 0.02))
+    return (tone * np.minimum(tt / 0.002, 1) * np.exp(-tt / tau)
+            * np.clip((seconds - tt) / 0.02, 0, 1) * level)
+
+
+def syllable(m, vowel, seconds, level):
+    """A clipped, voice-like note: a buzz through three vowel resonances."""
+    tt = np.arange(int(seconds * SR)) / SR
+    f = mf(m) * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * tt))
+    phase = np.cumsum(f) / SR
+    source = sum(np.sin(2 * np.pi * h * phase) / h for h in range(1, 28))
+    centres, weights = VOWELS[vowel]
+    shaped = _spec(source, lambda fr: sum(
+        w * np.exp(-0.5 * ((fr - c) / (60 + 0.06 * c)) ** 2) for c, w in zip(centres, weights)))
+    env = np.minimum(tt / 0.006, 1) * np.minimum((seconds - tt) / 0.03, 1)
+    return shaped / (np.max(np.abs(shaped)) + 1e-9) * env * level
 
 
 def score(layout, duration: float) -> np.ndarray:
@@ -331,14 +362,6 @@ def score(layout, duration: float) -> np.ndarray:
             send_r += shaped * 0.6
 
     # ---- plinks: two interlocking lines, one hard left and one hard right ----
-    def plink(m, tau, level):
-        n = int(min(0.6, tau * 7) * SR)
-        tt = np.arange(n) / SR
-        f = mf(m)
-        tone = (np.sin(2 * np.pi * f * tt) + 0.30 * np.sin(4 * np.pi * f * tt) * np.exp(-tt / 0.03)
-                + 0.10 * np.sin(2 * np.pi * 3.01 * f * tt) * np.exp(-tt / 0.02))
-        return tone * np.minimum(tt / 0.002, 1) * np.exp(-tt / tau) * level
-
     plink_level = [(0, 0), (2, 0.5), (8, 0.8), (s_t1, 1.0), (s_t3, 0.75), (s_t4, 1.0),
                    (s_results, 0.6), (s_meaning, 0.8), (s_outro, 0.7), (duration, 0.5)]
     for j, s in enumerate(np.arange(2.0, duration - 1.0, step)):
@@ -360,18 +383,6 @@ def score(layout, duration: float) -> np.ndarray:
                 s, 0.85, send=0.35)
 
     # ---- voice-like syllables: a clipped call and answer on the off-beats ----
-    def syllable(m, vowel, seconds, level):
-        n = int(seconds * SR)
-        tt = np.arange(n) / SR
-        f = mf(m) * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * tt))
-        phase = np.cumsum(f) / SR
-        source = sum(np.sin(2 * np.pi * h * phase) / h for h in range(1, 28))
-        centres, weights = VOWELS[vowel]
-        shaped = _spec(source, lambda fr: sum(
-            w * np.exp(-0.5 * ((fr - c) / (60 + 0.06 * c)) ** 2) for c, w in zip(centres, weights)))
-        env = np.minimum(tt / 0.006, 1) * np.minimum((seconds - tt) / 0.03, 1)
-        return shaped / (np.max(np.abs(shaped)) + 1e-9) * env * level
-
     call = [(2, "a", 0), (5, "o", 2), (11, "e", 1), (14, "a", 3), (18, "i", 4), (22, "o", 2)]
     syllable_level = [(0, 0), (3.5, 0), (4, 0.9), (8, 0.5), (s_t1, 0.6), (s_t3, 0.0),
                       (s_t4 - 0.1, 0.0), (s_t4, 0.75), (s_results, 0.0), (s_meaning, 0.35),
@@ -486,6 +497,32 @@ def loudness(path: Path) -> dict:
     return json.loads(done.stderr[done.stderr.rindex("{"):done.stderr.rindex("}") + 1])
 
 
+def mix_and_mux(voice, music, music_level: float, duck_db: float, video: Path, out: Path,
+                tag: str) -> None:
+    """Duck the score under the narrator, level the mix to about -14 LUFS, and add it to the
+    picture as a new file."""
+    bed = music * music_level * duck_under(voice, duck_db)[:, None]
+    mix = voice + bed
+    speaking = np.abs(voice).max(axis=1) > 0.01
+    print(f"  voice {db(rms(voice[speaking])):.1f} dBFS while speaking; score under it "
+          f"{db(rms(bed[speaking])):.1f} dBFS, between lines {db(rms(bed[~speaking])):.1f} dBFS")
+    mix = mix / max(1.0, np.max(np.abs(mix)) / 0.98)
+    write_wav(WORK / f"{tag}_raw.wav", mix)
+    gain = 10 ** ((-14.0 - float(loudness(WORK / f"{tag}_raw.wav")["input_i"])) / 20)
+    final = np.tanh(mix * gain)
+    final *= min(1.0, 0.84 / np.max(np.abs(final)))
+    write_wav(WORK / f"{tag}.wav", final)
+    write_wav(WORK / f"{tag}_score.wav", music)
+    write_wav(WORK / f"{tag}_narration.wav", voice / max(1.0, np.max(np.abs(voice))))
+    after = loudness(WORK / f"{tag}.wav")
+    print(f"  loudness {after['input_i']} LUFS, true peak {after['input_tp']} dBTP")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video),
+                    "-i", str(WORK / f"{tag}.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart",
+                    str(out)], check=True)
+    print("wrote", out)
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--timings", action="store_true", help="speak and report the fit only")
@@ -500,7 +537,7 @@ def main(argv=None) -> None:
     layout = scenes()
     duration = sum(length for _, _, length in layout)
     total = int(duration * SR)
-    clips = speak(args.rate)
+    clips = speak([text for _, text in NARRATION], args.rate)
     voice, report = narration_bus(clips, layout, total, args.robot)
     for row in report:
         print(f"  {row['scene']:<14} at {row['starts']:>6.2f}s  speech {row['speech_s']:>5.2f}s "
@@ -514,27 +551,7 @@ def main(argv=None) -> None:
     if not args.video.exists():
         raise SystemExit(f"{args.video} is missing; run build_video.py first")
 
-    music = score(layout, duration)
-    bed = music * args.music * duck_under(voice, 7.0)[:, None]
-    mix = voice + bed
-    speaking = np.abs(voice).max(axis=1) > 0.01
-    print(f"  voice {db(rms(voice[speaking])):.1f} dBFS while speaking; score under it "
-          f"{db(rms(bed[speaking])):.1f} dBFS, between lines {db(rms(bed[~speaking])):.1f} dBFS")
-    write_wav(WORK / "mix_raw.wav", mix / max(1.0, np.max(np.abs(mix)) / 0.98))
-    measured = loudness(WORK / "mix_raw.wav")
-    gain = 10 ** ((-14.0 - float(measured["input_i"])) / 20)
-    final = np.tanh(mix * gain / max(1.0, np.max(np.abs(mix)) / 0.98) * 1.0)
-    final *= min(1.0, 0.84 / np.max(np.abs(final)))
-    write_wav(WORK / "mix.wav", final)
-    write_wav(WORK / "score.wav", music)
-    write_wav(WORK / "narration.wav", voice / max(1.0, np.max(np.abs(voice))))
-    after = loudness(WORK / "mix.wav")
-    print(f"  loudness {after['input_i']} LUFS, true peak {after['input_tp']} dBTP")
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(args.video),
-                    "-i", str(WORK / "mix.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart",
-                    str(args.out)], check=True)
-    print("wrote", args.out)
+    mix_and_mux(voice, score(layout, duration), args.music, 7.0, args.video, args.out, "mix")
 
 
 if __name__ == "__main__":

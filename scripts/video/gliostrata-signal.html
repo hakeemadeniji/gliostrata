@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-off
 "use strict";
 /* Injected by scripts/video/build_video.py from the committed result files. Nothing below types a result by hand. */
 var DATA=/*DATA*/null;
+var MODE=/*MODE*/"full";
 var Q=new URLSearchParams(location.search), EXPORT=Q.get("export")==="1";
 var C={bg:"#020a0e",cy:"#46f0e0",wh:"#e4fbff",mu:"#79a7ae",dim:"rgba(70,240,224,0.34)",am:"#ffb347",ro:"#ff6f91",bl:"#5cc8ff",vi:"#b79cff",gr:"#63f5a5"};
 var F={disp:'"IBM Plex Sans","Segoe UI",sans-serif',mono:'"IBM Plex Mono",Consolas,monospace'};
@@ -535,6 +536,96 @@ function render(ctx,cv,t,w,h){
   else{drawText(ctx,S,lt,L,si);S.vis(ctx,L.P,lt,u,L)}
   SA=1;ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";noglow(ctx);glitch(ctx,cv,w,h,t,si,lt,u);drawOverlay(ctx,w,h,t,u);
 }
+
+/* ---------- trailer: a 30-second cut of the same display, chosen by MODE ---------- */
+var TR={dur:30,cuts:[0,5,9,10,11,12,13,14,18,22.5,23]};
+var TCUT=[["01","Read the tumour.",vT1,8.6],["02","Predict survival.",vT2,8.4],["03","Check the simulation.",vT3,4.2],["04","Choose the plan.",vT4,13.4],["05","Add survival time?",vT5,10.6]];
+function tLayout(w,h){var u=Math.min(w,h)/100,land=w/h>=1.3;
+  if(land){var ph=h-27*u,room=w*0.52-7*u,pw=Math.min(room,ph*1.06);return {land:true,u:u,tx:7*u,ty:h*0.30,tw:w*0.40-7*u,ts:6.0,P:{x:w-7*u-pw-(room-pw)/2,y:13.5*u,w:pw,h:ph}}}
+  var tall=h/w>1.4,pw2=w-14*u,ph2=Math.min(pw2*1.03,h*(tall?0.50:0.46));return {land:false,u:u,tx:7*u,ty:h*(tall?0.14:0.13),tw:w-14*u,ts:tall?6.4:4.6,P:{x:7*u,y:h-11*u-ph2,w:pw2,h:ph2}}}
+/* Lines that arrive hard: a short slide and a flare of glow, one after the other. */
+function slam(ctx,lines,x,y,lh,lt,t0,u,col){
+  lines.forEach(function(s,i){var d=t0+i*0.09;if(lt<d)return;var q=e3(lin(lt,d,d+0.22));
+    ctx.save();A(ctx,q);ctx.fillStyle=col||C.wh;ctx.shadowColor=C.cy;ctx.shadowBlur=u*(0.5+3.2*(1-q));ctx.fillText(s,x-(1-q)*2.4*u,y+i*lh);ctx.restore()});
+}
+function tText(ctx,L,lt,kicker,text,t0){var u=L.u,x=L.tx,y=L.ty,lh=L.ts*1.14*u;
+  ctx.save();A(ctx,1);ctx.font="500 "+1.7*u+"px "+F.mono;ctx.fillStyle=C.cy;ctx.letterSpacing=0.45*u+"px";decode(ctx,kicker,x,y,lt,t0,0.3);ctx.letterSpacing="0px";
+  ctx.fillStyle=C.dim;ctx.fillRect(x,y+1.5*u,L.tw*0.34*e3(lin(lt,t0,t0+0.5)),Math.max(1,0.18*u));ctx.restore();
+  ctx.save();ctx.font="600 "+L.ts*u+"px "+F.disp;var lines=wrap(ctx,text,L.tw);slam(ctx,lines,x,y+L.ts*u+3.0*u,lh,lt,t0+0.15,u);ctx.restore();
+  return y+L.ts*u+3.0*u+(lines.length-1)*lh;
+}
+function tChips(ctx,L,lt,y,t0){var u=L.u,n={PASS:0,FAIL:0,PENDING:0},x=L.tx;thresholds().forEach(function(r){n[r[4]]++});
+  [["PASS","PASSED"],["FAIL","FAILED"],["PENDING","PENDING"]].forEach(function(c,i){var d=t0+i*0.28;if(lt<d)return;var q=e3(lin(lt,d,d+0.25)),s=String(n[c[0]]);
+    ctx.save();A(ctx,q);ctx.font="700 "+L.ts*1.25*u+"px "+F.disp;ctx.fillStyle=STC[c[0]];ctx.shadowColor=STC[c[0]];ctx.shadowBlur=u*(0.8+2.4*(1-q));ctx.fillText(s,x,y);var wn=ctx.measureText(s).width;ctx.shadowBlur=0;
+    ctx.font="500 "+1.5*u+"px "+F.mono;ctx.fillStyle=C.mu;ctx.letterSpacing=0.2*u+"px";ctx.fillText(c[1],x+wn+0.9*u,y-0.5*u);x+=wn+0.9*u+ctx.measureText(c[1]).width+3.0*u;ctx.restore()});
+}
+function tBrain(ctx,L,lt,cells){var u=L.u,P=L.P,cx=P.x+P.w*0.5,cy=P.y+P.h*0.47,R=Math.min(P.w,P.h)*0.46;
+  var yaw=cells?0.30+0.10*Math.sin(lt*0.9):-0.55+0.21*lt;
+  var proj=brain(ctx,cx,cy,R,yaw,u,lin(lt,0,0.4),cells?1:e3(lin(lt,0,1.6)));
+  scanRing(ctx,proj,lt*2.4+1.5,u,0.9);reticle(ctx,cx,cy,R*1.17,lt*1.5,u,0.42*lin(lt,0.1,0.8));
+  var tc=tumour3d(ctx,proj,R,lt*1.8,u,cells?1:e3(lin(lt,1.5,2.1)));
+  if(!cells)callout(ctx,tc[0],tc[1]-R*0.13,cx+R*0.34,cy-R*0.90,"TUMOUR",lt,2.1,u,C.ro);
+  else{var st=proj(SITE);ctx.save();A(ctx,1);ctx.strokeStyle=C.wh;ctx.lineWidth=Math.max(1,0.18*u);ctx.beginPath();ctx.arc(st[0],st[1],0.8*u,0,TAU);ctx.stroke();ctx.restore();
+    ctx.save();ctx.globalCompositeOperation="lighter";
+    for(var i=0;i<34;i++){var d=0.15+i*0.055,an=hash(i,5)*TAU,el=(hash(i,9)-0.5)*1.6,rad=0.135;
+      var end=[TUMOUR[0]+rad*Math.cos(an)*Math.cos(el),TUMOUR[1]+rad*Math.sin(el),TUMOUR[2]+rad*Math.sin(an)*Math.cos(el)],mid=[(SITE[0]+end[0])/2+(hash(i,3)-0.5)*0.30,(SITE[1]+end[1])/2+0.25+(hash(i,7)-0.5)*0.30,0.36];
+      for(var k=0;k<5;k++){var pr=ss((lt-d)/2.6)-k*0.03;if(lt<d||pr<=0)continue;var m=1-pr,q=proj([m*m*SITE[0]+2*m*pr*mid[0]+pr*pr*end[0],m*m*SITE[1]+2*m*pr*mid[1]+pr*pr*end[1],m*m*SITE[2]+2*m*pr*mid[2]+pr*pr*end[2]]);
+        A(ctx,(k?0.36-0.07*k:1));ctx.fillStyle=C.cy;if(!k)glow(ctx,u);else noglow(ctx);ctx.beginPath();ctx.arc(q[0],q[1],(k?0.28:0.46)*u,0,TAU);ctx.fill()}}
+    ctx.restore();
+    callout(ctx,st[0],st[1]+0.9*u,cx-R*0.92,cy+R*0.96,"ENGINEERED STEM CELLS",lt,0.5,u,C.cy)}
+  ctx.save();A(ctx,1);label(ctx,"ILLUSTRATION // NOT A PATIENT SCAN",P.x+1.2*u,P.y+P.h-0.4*u,lt,0.3,u,C.mu,1.15);ctx.restore();
+}
+function tTest(ctx,L,lt,k){var c=TCUT[k],u=L.u,x=L.tx,y=L.ty,big=L.ts*2.6*u,yn=y+3*u+big*0.78;
+  c[2](ctx,L.P,c[3]+lt,u,L);
+  ctx.save();A(ctx,1);ctx.font="500 "+1.7*u+"px "+F.mono;ctx.fillStyle=C.cy;ctx.letterSpacing=0.45*u+"px";ctx.fillText("TEST "+c[0]+" / 05",x,y);ctx.letterSpacing="0px";
+  var q=e3(lin(lt,0,0.2));A(ctx,q);ctx.font="700 "+big+"px "+F.disp;ctx.strokeStyle=C.cy;ctx.lineWidth=Math.max(1.5,0.22*u);ctx.shadowColor=C.cy;ctx.shadowBlur=u*(1+4*(1-q));ctx.strokeText(c[0],x,yn);ctx.fillStyle="rgba(70,240,224,0.12)";ctx.fillText(c[0],x,yn);ctx.restore();
+  ctx.save();ctx.font="600 "+L.ts*u+"px "+F.disp;slam(ctx,wrap(ctx,c[1],L.tw),x,yn+L.ts*1.35*u,L.ts*1.14*u,lt,0.06,u);ctx.restore();
+}
+function tVerdicts(ctx,L,lt){vResults(ctx,L.P,lt*1.7,L.u);tText(ctx,L,lt,"THE RESULT","It did not pass them all.",1.5)}
+function tReport(ctx,L,lt){vT5(ctx,L.P,9.6+lt,L.u);var yb=tText(ctx,L,lt,"PRE-REGISTERED","Every result is reported. Including the failures.",0.25);tChips(ctx,L,lt,yb+L.ts*1.25*L.u+2.6*L.u,1.5)}
+function tTitle(ctx,w,h,lt,u,L){
+  var cx=w/2,cy=h*(L.land?0.42:0.40),R=Math.min(w,h)*0.40;
+  brain(ctx,cx,cy,R,0.5*Math.sin(lt*0.3+1.2),u,0.30*lin(lt,0,0.6),1);reticle(ctx,cx,cy,R*1.05,lt,u,0.22);
+  ctx.save();A(ctx,0.9);ctx.translate(cx,cy+7*u);ctx.scale(1,0.56);var pg=ctx.createRadialGradient(0,0,0,0,0,54*u);pg.addColorStop(0,"rgba(2,10,14,0.93)");pg.addColorStop(0.62,"rgba(2,10,14,0.82)");pg.addColorStop(1,"rgba(2,10,14,0)");ctx.fillStyle=pg;ctx.fillRect(-54*u,-54*u,108*u,108*u);ctx.restore();
+  ctx.save();A(ctx,1);ctx.font="500 "+1.6*u+"px "+F.mono;ctx.fillStyle=C.cy;ctx.letterSpacing=0.5*u+"px";decode(ctx,"PRE-REGISTERED STUDY",cx,cy-8.4*u,lt,0.12,0.35,"center");
+  ctx.font="700 "+11.5*u+"px "+F.disp;ctx.letterSpacing=0.25*u+"px";ctx.fillStyle=C.wh;ctx.shadowColor=C.cy;ctx.shadowBlur=u*(1.6+5*(1-e3(lin(lt,0.2,1.0))));decode(ctx,"GLIOSTRATA",cx,cy+2.2*u,lt,0.15,0.45,"center");noglow(ctx);
+  var s1="WATCH THE FULL BREAKDOWN ON YOUTUBE";ctx.font="500 "+(L.land?2.2:2.4)*u+"px "+F.mono;ctx.letterSpacing=0.22*u+"px";ctx.fillStyle=C.wh;typeLine(ctx,s1,cx-ctx.measureText(s1).width/2,cy+9.6*u,lt,1.1,60,false);ctx.letterSpacing="0px";
+  var link=(DATA.url||DATA.channel||"").toUpperCase(),fs=3.0;ctx.font="500 "+fs*u+"px "+F.mono;while(ctx.measureText(link).width>w-22*u&&fs>1.4){fs-=0.1;ctx.font="500 "+fs*u+"px "+F.mono}
+  if(link&&lt>1.9){var lw=ctx.measureText(link).width,bw=lw+6*u,bh=6.2*u,bx=cx-bw/2,by=cy+12.4*u,p=e3(lin(lt,1.9,2.4)),pulse=0.5+0.5*Math.sin((lt-1.9)*4.2);
+    ctx.save();A(ctx,p);ctx.fillStyle="rgba(70,240,224,"+(0.06+0.05*pulse)+")";ctx.fillRect(bx,by,bw*p,bh);ctx.strokeStyle=C.cy;ctx.lineWidth=Math.max(1.5,0.22*u);ctx.shadowColor=C.cy;ctx.shadowBlur=u*(0.8+1.4*pulse);brackets(ctx,bx,by,bw,bh,1.6*u);ctx.restore();
+    ctx.fillStyle=C.cy;typeLine(ctx,link,cx-lw/2,by+bh/2+fs*u*0.36,lt,2.1,70,false);
+    if(lt>3.0){var q=e3(lin(lt,3.0,3.4)),bob=0.5*u*Math.sin((lt-3.0)*5),ay=by+bh+3.4*u+bob,s2="LINK BELOW";ctx.save();A(ctx,q);ctx.font="500 "+1.7*u+"px "+F.mono;ctx.letterSpacing=0.4*u+"px";ctx.fillStyle=C.wh;var w2=ctx.measureText(s2).width;ctx.fillText(s2,cx-w2/2,ay-bob);
+      ctx.strokeStyle=C.cy;ctx.lineWidth=Math.max(1.5,0.25*u);ctx.beginPath();ctx.moveTo(cx-1.3*u,ay+1.6*u);ctx.lineTo(cx,ay+2.9*u);ctx.lineTo(cx+1.3*u,ay+1.6*u);ctx.stroke();ctx.restore()}}
+  ctx.restore();
+}
+function tHud(ctx,w,h,t,u,L){
+  ctx.save();A(ctx,1);ctx.strokeStyle="rgba(70,240,224,0.6)";ctx.lineWidth=Math.max(1.5,0.2*u);brackets(ctx,3*u,3*u,w-6*u,h-6*u,4*u);
+  ctx.font=1.3*u+"px "+F.mono;ctx.fillStyle=C.mu;ctx.letterSpacing=0.22*u+"px";ctx.fillText(L.land?"GLIOSTRATA // STEM-CELL-DELIVERED THERAPY IN GLIOBLASTOMA // TRAILER":"GLIOSTRATA // TRAILER",7*u,6.6*u);
+  ctx.fillStyle="rgba(70,240,224,0.18)";ctx.fillRect(7*u,8*u,w-14*u,1);ctx.fillStyle=C.cy;ctx.fillRect(7*u,8*u-0.5,(w-14*u)*t/TR.dur,2);
+  ctx.fillStyle=C.am;ctx.fillText("COMPUTER MODEL // NO PATIENT WAS TREATED",7*u,h-4.3*u);
+  var tc="T+00:"+("0"+Math.floor(t)).slice(-2)+"."+("0"+Math.floor((t%1)*100)).slice(-2);ctx.fillStyle=C.mu;ctx.fillText(tc,w-7*u-ctx.measureText(tc).width,h-4.3*u);
+  ctx.restore();
+}
+function renderTrailer(ctx,cv,t,w,h){
+  t=clamp(t,0,TR.dur-1e-4);var k=0;while(k<TR.cuts.length-1&&t>=TR.cuts[k+1])k++;
+  var lt=t-TR.cuts[k],len=(k<TR.cuts.length-1?TR.cuts[k+1]:TR.dur)-TR.cuts[k],L=tLayout(w,h),u=L.u;
+  ctx.setTransform(1,0,0,1,0,0);ctx.textBaseline="alphabetic";ctx.textAlign="left";ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.setLineDash([]);ctx.globalCompositeOperation="source-over";ctx.letterSpacing="0px";
+  drawBg(ctx,w,h,t,u);SA=1;tHud(ctx,w,h,t,u,L);
+  SA=e3(lin(lt,0,0.10))*(k===8?1-lin(lt,len-0.16,len):1)*(k===10?1-lin(lt,len-0.7,len-0.1):1);
+  var z=1+0.03*lt/len;ctx.save();ctx.translate(w/2,h/2);ctx.scale(z,z);ctx.translate(-w/2,-h/2);
+  if(k===0){tBrain(ctx,L,lt,false);tText(ctx,L,lt,"GLIOBLASTOMA","The most common malignant tumour that starts in the adult brain.",0.4)}
+  else if(k===1){tBrain(ctx,L,lt,true);tText(ctx,L,lt,"THE IDEA","Engineered stem cells could carry a therapy straight to it.",0.3)}
+  else if(k<=6)tTest(ctx,L,lt,k-2);
+  else if(k===7)tVerdicts(ctx,L,lt);
+  else if(k===8)tReport(ctx,L,lt);
+  else if(k===9){var p=lin(lt,0.18,0.5);ctx.save();A(ctx,p);ctx.fillStyle=C.cy;ctx.shadowColor=C.cy;ctx.shadowBlur=u*2;ctx.fillRect(w/2-w*0.5*p*p,h*0.5-1,w*p*p,2);ctx.restore()}
+  else tTitle(ctx,w,h,lt,u,L);
+  ctx.restore();
+  SA=1;ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";noglow(ctx);
+  if(k>0&&lt<0.14){ctx.fillStyle="rgba(190,255,250,"+0.20*(1-lt/0.14)+")";ctx.fillRect(0,0,w,h)}
+  glitch(ctx,cv,w,h,t,k,lt,u);drawOverlay(ctx,w,h,t,u);
+}
+if(MODE==="trailer"){DUR=TR.dur;render=renderTrailer}
 
 var fontsReady=Promise.all([document.fonts.load('600 40px "IBM Plex Sans"'),document.fonts.load('400 40px "IBM Plex Sans"'),document.fonts.load('700 40px "IBM Plex Sans"'),document.fonts.load('400 40px "IBM Plex Mono"'),document.fonts.load('500 40px "IBM Plex Mono"')]).then(function(){return document.fonts.ready}).catch(function(){});
 

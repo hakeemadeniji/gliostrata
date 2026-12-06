@@ -7,10 +7,14 @@ registered results into the page, so that no number on screen is typed by hand, 
 
     python scripts/video/build_video.py                 # the 16:9 video, no audio
     python scripts/video/build_video.py --stills 12,40  # PNG stills at those seconds
+    python scripts/video/build_video.py --trailer --url youtube.com/@yourchannel
+                                                        # the 30-second trailer
+    python scripts/video/build_video.py --trailer --width 1080 --height 1920
+                                                        # the same, vertical
 
 Needs Node 22 or later, Google Chrome and ffmpeg. Output goes to docs/video/, which is not
-committed. This writes the picture only; `make_audio.py` adds the narration and score as a
-second file beside it.
+committed. This writes the picture only; `make_audio.py` (the full video) and
+`make_trailer_audio.py` (the trailer) add the narration and score as a second file beside it.
 """
 
 from __future__ import annotations
@@ -114,15 +118,16 @@ def collect() -> dict:
     }
 
 
-def build_page() -> Path:
+def build_page(mode: str = "full", url: str = "", channel: str = "") -> Path:
     BUILD.mkdir(parents=True, exist_ok=True)
     template = (HERE / "gliostrata-signal.html").read_text(encoding="utf-8")
-    marker = "var DATA=/*DATA*/null;"
-    if template.count(marker) != 1:
-        raise SystemExit("the page's data marker is missing or repeated")
-    page = BUILD / "gliostrata-signal.html"
-    page.write_text(template.replace(marker, "var DATA=" + json.dumps(collect()) + ";"),
-                    encoding="utf-8")
+    marker, mode_marker = "var DATA=/*DATA*/null;", 'var MODE=/*MODE*/"full";'
+    if template.count(marker) != 1 or template.count(mode_marker) != 1:
+        raise SystemExit("the page's data or mode marker is missing or repeated")
+    data = collect() | {"url": url, "channel": channel}
+    page = BUILD / f"gliostrata-{'trailer' if mode == 'trailer' else 'signal'}.html"
+    page.write_text(template.replace(marker, "var DATA=" + json.dumps(data) + ";")
+                    .replace(mode_marker, "var MODE=" + json.dumps(mode) + ";"), encoding="utf-8")
     fonts = BUILD / "fonts"
     if fonts.exists():
         shutil.rmtree(fonts)
@@ -135,10 +140,16 @@ def main(argv=None) -> None:
     parser.add_argument("--stills", help="comma-separated seconds; writes PNG stills only")
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
-    parser.add_argument("--out", type=Path, default=OUT / "gliostrata_explainer.mp4")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--trailer", action="store_true", help="render the 30-second trailer")
+    parser.add_argument("--url", default="", help="the link the trailer's last card shows")
+    parser.add_argument("--channel", default="Healthcare with Dream",
+                        help="shown on the trailer's last card when no --url is given")
     args = parser.parse_args(argv)
+    name = "gliostrata_trailer.mp4" if args.trailer else "gliostrata_explainer.mp4"
+    args.out = args.out or OUT / name
 
-    page = build_page()
+    page = build_page("trailer" if args.trailer else "full", args.url, args.channel)
     command = ["node", str(HERE / "render.mjs"), str(page)]
     if args.stills:
         command += [str(OUT / "stills"), str(args.width), str(args.height),
